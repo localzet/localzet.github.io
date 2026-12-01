@@ -346,11 +346,11 @@
     }
   },
   "forecast_source": "Open-Meteo operational snapshots; captured_at != model initialized_at",
-  "generated_at": "2026-11-30T16:08:26+00:00",
+  "generated_at": "2026-12-01T23:07:19+00:00",
   "minimum_distinct_days": 5,
   "minimum_samples": 20,
   "observation_source": "NOAA NCEI GHCNh, temperature QC=1",
   "schema_version": 1,
-  "snapshot_count": 40,
+  "snapshot_count": 41,
   "status": "insufficient_data"
 }
