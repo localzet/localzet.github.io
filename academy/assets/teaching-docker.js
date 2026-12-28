@@ -360,6 +360,7 @@
         '<span class="docker-step-number">' + (index + 1) + '</span><strong>' + esc(step[0]) + '</strong><small>' + esc(step[1]) + '</small></button>'
       ).join("");
       return panel(key, flow.title,
+        (key === "docker-images-cache" ? '<figure class="docker-cache-figure"><img src="./assets/illustrations/docker-cache.svg" alt="Сравнение двух порядков сборки: при изменении только app.py установка зависимостей может остаться в кэше, если COPY requirements.txt и RUN идут до COPY исходников."><figcaption>Схема условной сборки; кэш доступен лишь при неизменных входах шага и предыдущих зависимостях.</figcaption></figure>' : "") +
         '<div class="docker-flow" role="group" aria-label="' + esc(flow.title) + '">' + buttons + '</div>' +
         '<p class="docker-flow-detail" data-docker-detail aria-live="polite"></p>' +
         '<div class="teach-actions">' +

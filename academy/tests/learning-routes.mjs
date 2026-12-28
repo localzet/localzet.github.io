@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const base=new URL('../',import.meta.url), load=p=>readFileSync(new URL(p,base),'utf8');
+const window={addEventListener(){},scrollTo(){},matchMedia:()=>({matches:false}),ATLAS_THEME:{current:()=>"dark"}};
+const root={innerHTML:'',querySelector:()=>null,querySelectorAll:()=>[]};const listeners={};const location={hash:'#/'};const state={};
+const document={querySelector:s=>s==='#app'?root:null,addEventListener:(event,fn)=>listeners[event]=fn};
+const localStorage={getItem:k=>state[k]??null,setItem:(k,v)=>state[k]=v};
+window.addEventListener=(event,fn)=>listeners[event]=fn;
+const context=vm.createContext({window,document,location,localStorage,console,setTimeout});
+for(const m of load('index.html').matchAll(/<script defer src="\.\/([^"?]+)(?:\?[^"]*)?"><\/script>/g))new vm.Script(load(m[1]),{filename:m[1]}).runInContext(context);
+const {ATLAS_DATA:D,ATLAS_LEVELS:L}=window;const names=['junior','middle','senior','god'];
+const go=hash=>{location.hash=hash;listeners.hashchange();return root.innerHTML};
+const extract=html=>[...html.matchAll(/class="lesson-row" href="([^"]+)"/g)].map(m=>m[1]);
+const resume=html=>html.match(/data-route-resume href="([^"]+)"/)[1];
+let html=go('#/');assert.equal((html.match(/class="course-card atlas-course-card"/g)||[]).length,11);assert.equal((html.match(/atlas-status-guided/g)||[]).length,3);assert(html.includes('Практические статьи'));assert(html.includes('aria-label="Разделы атласа"'));assert(!html.includes('4</strong><span>уровня обучения'));
+assert(!html.includes('Преподавателям'));assert(!html.includes('#/teaching'));
+let routes=0;for(const c of D.courses){let prev=[];for(const [n,key] of names.entries()){html=go(`#/course/${c.id}/${key}`);const links=extract(html);assert(links.length);assert(html.includes('aria-current="page"'));assert(!html.includes("NaN мин"),c.id+" "+key);assert.equal(new Set(links).size,links.length);assert.equal(resume(html),links[0]);assert(prev.every(id=>links.map(x=>x.split('/')[2]).includes(id)));if(n===3)assert(html.includes('исследовательский трек в разработке'));prev=links.map(x=>x.split('/')[2]);routes++;}}
+// Change progress through the actual app handler; no private data or browser state.
+html=go('#/course/linux/junior');const [first,second]=extract(html);const lesson=first.split('/')[2];go(first);listeners.click({target:{closest:s=>s==='[data-complete]'?{dataset:{complete:lesson,readingLevel:'0'}}:null}});html=go('#/course/linux/junior');assert.equal(resume(html),second);assert(html.includes('Продолжить маршрут'));assert.equal(resume(go('#/')),second);
+html=go('#/course/linux/middle');assert.equal(resume(html),extract(html)[0]);
+// Every explicitly linked term targets an existing lesson, with the appropriate minimum level.
+const texts=D.lessons.flatMap(l=>[l.body,L.junior[l.id]?.body||"",L.advanced[l.id]||""]);let crosslinks=0;
+for(const body of texts)for(const m of body.matchAll(/\[([^\]]+)\]\(atlas:([a-z0-9-]+)\)/g)){assert(D.lessons.some(l=>l.id===m[2]),m[2]);crosslinks++;}assert(crosslinks>=5);
+html=go('#/lesson/docker-isolation/middle');assert(html.includes('class="atlas-term-link" href="#/lesson/linux-cgroups/'));assert(html.includes('href="#/lesson/linux-seccomp-landlock/senior"'));
+html=go('#/lesson/linux-seccomp-landlock/senior');assert(html.includes('href="#/lesson/linux-tracing/senior"'));
+console.log(`PASS: ${routes} real course-level routes, home, subject navigation, progress and level separation (VM, not browser)`);

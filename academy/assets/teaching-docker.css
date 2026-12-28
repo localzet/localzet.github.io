@@ -24,3 +24,5 @@
 .docker-progress{font-weight:650}
 @media(max-width:700px){.docker-flow{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.docker-flow{grid-template-columns:1fr}.docker-flow-step{grid-template-columns:auto 1fr}}
+
+.docker-cache-figure{margin:0 0 18px}.docker-cache-figure img{display:block;width:100%;height:auto;border-radius:10px}.docker-cache-figure figcaption{font-size:13px;color:var(--sub);margin-top:8px}
