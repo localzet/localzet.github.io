@@ -15,8 +15,8 @@ const base='http://127.0.0.1:8765/academy/';
     const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
     const theme=()=>page.locator('html').getAttribute('data-theme');
     const checkWidth=async()=>{const dims=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));assert(dims.scroll<=dims.viewport+1,'Horizontal overflow '+JSON.stringify(view)+' '+JSON.stringify(dims));};
-    await page.goto(base);await page.locator('.course-card').first().waitFor();assert.equal(await theme(),scheme);
-    await checkWidth();await page.locator('.course-card').first().click();await page.locator('.lesson-row').first().waitFor();assert.equal(await theme(),scheme);
+    await page.goto(base);await page.locator('.course-card').first().waitFor();assert.equal(await theme(),scheme);assert.equal(await page.locator('.atlas-subject-nav a').count(),11);
+    await checkWidth();await page.locator('.course-card').first().click();await page.locator('.lesson-row').first().waitFor();assert.equal(await theme(),scheme);assert.equal(await page.locator('.atlas-subject-nav [aria-current=page]').count(),1);assert.equal(await page.locator('[data-route-resume]').getAttribute('href'),await page.locator('.lesson-row').first().getAttribute('href'));
     await checkWidth();await page.locator('.lesson-row').first().click();await page.locator('.reader h1').waitFor();assert.equal(await theme(),scheme);
     assert.equal(await page.locator('button[data-level-choice="0"]').getAttribute('aria-pressed'),'true');
     await page.locator('button[data-level-choice="1"]').click();await page.waitForURL('**/middle');await page.locator('.base-reading').waitFor();
@@ -34,6 +34,7 @@ const base='http://127.0.0.1:8765/academy/';
     await page.reload();await page.locator('.reader h1').waitFor();assert.equal(await theme(),changed,'Theme must persist reload');
     await page.emulateMedia({colorScheme:scheme});assert.equal(await theme(),changed,'Explicit choice must override OS');
     await page.locator('[data-complete]').click();assert.equal(await theme(),changed);assert(await page.locator('[data-complete]').textContent().then(t=>t.includes('Прочитано')));
+    const completedLesson=page.url();await page.goto(base+'#/course/linux/junior');await page.locator('[data-route-resume]').waitFor();assert.equal(await page.locator('[data-route-resume]').getAttribute('href'),await page.locator('.lesson-row').nth(1).getAttribute('href'));await page.goto(completedLesson);await page.locator('.reader h1').waitFor();
     await page.locator('[data-search]').click();await page.locator('.search-field').fill('DNSSEC');await page.locator('.search-result').first().waitFor();await page.locator('.search-field').press('Escape');assert.equal(await page.locator('.search-modal').count(),0);assert.equal(await theme(),changed);
     await page.goto(base+'#/reference');await page.locator('[data-reference-search]').fill('rebase');assert(await page.locator('.ref-item:visible').count()>0);await checkWidth();
     // Cumulative route coverage and independent course preferences.
