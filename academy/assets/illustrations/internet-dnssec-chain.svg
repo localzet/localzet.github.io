@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="320" viewBox="0 0 840 320" role="img" aria-labelledby="title desc">
+  <title id="title">DNSSEC: от опоры доверия до набора записей</title>
+  <desc id="desc">Доверенный корневой ключ проверяет набор ключей родителя; подписанная родителем запись DS соответствует DNSKEY ребёнка. Подписанный набор DNSKEY ребёнка позволяет проверить RRSIG над набором адресов. Подмена ключа или адреса нарушает цепочку.</desc>
+  <rect x="1" y="1" width="838" height="318" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#172554">
+    <text x="420" y="33" font-size="21" font-weight="700">DNSSEC: доверие к ключу до проверки данных</text>
+    <rect x="24" y="62" width="244" height="88" rx="12" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="146" y="86" font-size="16" font-weight="700">Опора доверия</text><text x="146" y="108" font-size="13">Корневой KSK → DNSKEY</text><text x="146" y="130" font-size="13">проверенный ключ родителя</text>
+    <rect x="298" y="62" width="244" height="88" rx="12" fill="#e0e7ff" stroke="#a5b4fc"/>
+    <text x="420" y="86" font-size="16" font-weight="700">Подписанный DS</text><text x="420" y="108" font-size="13">родитель утверждает</text><text x="420" y="130" font-size="13">дайджест ключа ребёнка</text>
+    <rect x="572" y="62" width="244" height="88" rx="12" fill="#dcfce7" stroke="#86efac"/>
+    <text x="694" y="86" font-size="16" font-weight="700">DNSKEY ребёнка</text><text x="694" y="108" font-size="13">DS совпал с ключом</text><text x="694" y="130" font-size="13">проверен набор DNSKEY</text>
+    <path d="M268 106H291L284 99M291 106L284 113M542 106H565L558 99M565 106L558 113" stroke="#2563eb" fill="none" stroke-width="2.5"/>
+    <path d="M694 150V185H550L557 178M550 185L557 192" stroke="#15803d" fill="none" stroke-width="2.5"/>
+    <rect x="298" y="170" width="244" height="76" rx="12" fill="#dcfce7" stroke="#86efac"/>
+    <text x="420" y="197" font-size="16" font-weight="700">A RRset + RRSIG</text><text x="420" y="220" font-size="13">www.school.example.</text><text x="420" y="237" font-size="12">192.0.2.10</text>
+    <rect x="24" y="170" width="244" height="76" rx="12" fill="#fee2e2" stroke="#fca5a5"/><text x="146" y="197" font-size="16" font-weight="700" fill="#991b1b">Подменённый адрес</text><text x="146" y="221" font-size="13" fill="#991b1b">192.0.2.99 → bogus</text>
+    <path d="M268 208H288M280 201L294 215M280 215L294 201" stroke="#b91c1c" fill="none" stroke-width="2.5"/>
+    <rect x="24" y="266" width="791" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b"/><text x="420" y="288" font-size="14" font-weight="700" fill="#92400e">Проверяемая подпись не означает, что DNS-трафик зашифрован.</text>
+  </g>
+</svg>
