@@ -39,6 +39,7 @@ for(const level of ['junior','middle']){html=go('#/lesson/ai-quality/'+level);as
 for(const level of ['junior','middle']){html=go('#/lesson/asm-binary/'+level);assert(html.includes('asm-bits-endian.svg'));assert(html.includes('255+1: 00 CF=1 OF=0'));assert(!html.includes('/tmp/atlas-bytes.bin'));}html=go('#/lesson/asm-binary/middle');assert(html.includes('href="#/lesson/asm-functions/'));
 for(const level of ['junior','middle']){html=go('#/lesson/asm-first/'+level);assert(html.includes('asm-register-instruction.svg'));assert(html.includes('exit=42'));assert(html.includes('href="#/lesson/asm-binary/'));}
 for(const level of ['junior','middle']){html=go('#/lesson/asm-functions/'+level);assert(html.includes('asm-call-stack.svg'));assert(html.includes('PASS: 3 nested calls'));assert(html.includes('href="#/lesson/asm-first/'));}html=go('#/lesson/asm-stack/middle');assert(html.includes('href="#/lesson/asm-functions/'));
+for(const level of ['junior','middle']){html=go('#/lesson/asm-addressing/'+level);assert(html.includes('asm-array-address.svg'));assert(html.includes('PASS: 9 cases'));assert(html.includes('href="#/lesson/asm-functions/'));}
 for(const level of ['junior','middle']){html=go('#/lesson/asm-control-flow/'+level);assert(html.includes('asm-branch-loop.svg'));assert(html.includes('PASS: 65536 comparisons'));assert(html.includes('href="#/lesson/asm-binary/'));}
 // The TOC is built from rendered headings, not headings inside fenced examples.
 const fixture=D.lessons.find(l=>l.id==='docker-networking'),original=fixture.body;
