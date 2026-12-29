@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="360" viewBox="0 0 920 360" role="img" aria-labelledby="title desc">
+  <title id="title">Инструкции и технические разрешения</title>
+  <desc id="desc">Проектные инструкции и задача направляют агента. Отдельная граница разрешений пропускает допустимый локальный тест и запрещает доступ к защищённому ресурсу. Результат после этого проверяют независимыми тестами.</desc>
+  <rect x="1" y="1" width="918" height="358" rx="24" fill="#101a22" stroke="#334552" stroke-width="2"/>
+  <g font-family="system-ui,sans-serif" fill="#eaf4f5" font-size="16">
+    <text x="34" y="38" font-size="22" font-weight="700">Два разных уровня контроля</text>
+    <rect x="34" y="65" width="244" height="108" rx="14" fill="#20333f" stroke="#577581"/>
+    <text x="51" y="95" fill="#94dce1" font-size="19" font-weight="700">Контекст</text>
+    <text x="51" y="121">AGENTS.md / CLAUDE.md</text>
+    <text x="51" y="145">Цель, правила, границы задачи</text>
+    <rect x="337" y="65" width="192" height="108" rx="14" fill="#20333f" stroke="#577581"/>
+    <text x="355" y="95" fill="#94dce1" font-size="19" font-weight="700">Агент</text>
+    <text x="355" y="121">Предлагает</text><text x="355" y="145">операцию</text>
+    <path d="M278 119H326 M529 119H575" stroke="#80cfd3" stroke-width="3"/><path d="M326 119l-10-6v12z M575 119l-10-6v12z" fill="#80cfd3"/>
+    <rect x="586" y="65" width="300" height="108" rx="14" fill="#293741" stroke="#b7c1d0" stroke-width="2"/>
+    <text x="604" y="95" fill="#dbe9f5" font-size="19" font-weight="700">Граница разрешений</text>
+    <text x="604" y="121">Правила инструментов, sandbox</text>
+    <text x="604" y="145">Проверяются независимо от текста</text>
+    <rect x="507" y="218" width="379" height="50" rx="11" fill="#1d382e" stroke="#70b58e"/>
+    <text x="524" y="249" fill="#b9f4ce" font-weight="700">Разрешённый локальный тест</text>
+    <rect x="34" y="218" width="379" height="50" rx="11" fill="#3c2b21" stroke="#d7a073"/>
+    <text x="51" y="249" fill="#f3c898" font-weight="700">Доступ запрещён: остановиться</text>
+    <path d="M736 173V207" stroke="#70b58e" stroke-width="3"/><path d="M736 207l-6-10h12z" fill="#70b58e"/>
+    <path d="M586 194H224V207" stroke="#d7a073" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/><path d="M224 207l-6-10h12z" fill="#d7a073"/>
+    <text x="34" y="310" fill="#a9c2ca" font-size="16">После разрешённых действий: сверяем фактический diff и результаты тестов.</text>
+    <text x="34" y="336" fill="#a9c2ca" font-size="16">Файл инструкций — не ключ от закрытого шкафа.</text>
+  </g>
+</svg>
