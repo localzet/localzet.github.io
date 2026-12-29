@@ -65,6 +65,8 @@ const renderMd=(md,diagram,id)=>{
   if(code!==null){if((trim.startsWith("```")||trim.startsWith("~~~"))){out.push("<pre><code>"+safe(code.join("\n"))+"</code></pre>");code=null;}else code.push(line);continue}
   if((trim.startsWith("```")||trim.startsWith("~~~"))){flushP();flushL();flushQ();code=[];continue}
   if(!trim){flushP();flushL();flushQ();continue}
+  const illustration=/^!\[([^\]]+)\]\(\.\/assets\/illustrations\/([a-z0-9-]+\.svg)\)$/.exec(trim);
+  if(illustration){flushP();flushL();flushQ();out.push('<figure class="atlas-illustration"><img loading="lazy" src="./assets/illustrations/'+illustration[2]+'" alt="'+safe(illustration[1])+'"><figcaption>'+safe(illustration[1])+'</figcaption></figure>');continue;}
   const teaching=/^:::learn ([a-z0-9-]+)$/.exec(trim);
   if(teaching&&window.ATLAS_TEACHING){flushP();flushL();flushQ();out.push(window.ATLAS_TEACHING.render(teaching[1]));continue;}
   const h=/^(#{2,3})\s+(.+)$/.exec(trim);

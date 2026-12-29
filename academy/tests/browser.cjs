@@ -795,6 +795,7 @@ const base='http://127.0.0.1:8765/academy/';
     }
     for(const [id,key,choice,needle] of [['linux-tracing','linux-trace-evidence',1,'verifier'],['linux-upstream','linux-upstream-patch',2,'Совпадает дерево']]){
       await page.goto(base+'#/lesson/'+id+'/senior');
+      if(id==='linux-tracing'){const image=page.locator('.atlas-illustration img');await image.scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelector('.atlas-illustration img')?.naturalWidth>0);assert(await image.getAttribute('alt'));assert.equal(await page.locator('.reader a.atlas-term-link[href*="linux-elf"]').count(),1);}
       const panel=page.locator('.reader > .prose > [data-teach="'+key+'"]');
       await panel.locator('[data-linux-next="'+choice+'"]').click();
       assert((await panel.locator('[data-linux-next-view]').textContent()).includes(needle));
