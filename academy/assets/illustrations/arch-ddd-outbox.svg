@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+  <title id="title">Изменение заказа и событие в одной транзакции</title>
+  <desc id="desc">Правила агрегата разрешают переход pending в paid, но запрещают cancelled. Заказ и событие outbox записываются вместе. Доставщик после коммита может повторно переслать событие кухне, которая должна учитывать идентификатор.</desc>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#76d5d0"/></marker></defs>
+  <rect x="1" y="1" width="758" height="338" rx="18" fill="#101a2b" stroke="#334966"/>
+  <g font-family="system-ui,sans-serif" fill="#eaf3ff" font-size="16">
+    <text x="28" y="38" font-weight="700" font-size="22">Одна транзакция, независимая доставка</text>
+    <rect x="26" y="60" width="440" height="210" rx="12" fill="#192d3e" stroke="#76d5d0"/>
+    <text x="44" y="87" font-weight="700">Граница транзакции SQLite</text>
+    <rect x="44" y="105" width="170" height="65" rx="8" fill="#273b56"/>
+    <rect x="262" y="105" width="184" height="65" rx="8" fill="#12505b"/>
+    <g text-anchor="middle">
+      <text x="129" y="130" font-weight="700">Заказ №1</text><text x="129" y="153" font-size="14">pending → paid</text>
+      <text x="354" y="130" font-weight="700">Outbox</text><text x="354" y="153" font-size="14">paid:1</text>
+    </g>
+    <path d="M216 136H253" stroke="#76d5d0" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="44" y="198" font-size="14" fill="#f3a6a6">cancelled → отказ</text>
+    <text x="44" y="225" font-size="14">COMMIT: сохраняются обе записи</text>
+    <text x="44" y="247" font-size="14">ROLLBACK: ни одна не остаётся</text>
+    <path d="M467 137H493" stroke="#76d5d0" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="501" y="103" width="229" height="67" rx="9" fill="#273b56"/>
+    <text x="615" y="129" text-anchor="middle" font-weight="700">Доставщик</text><text x="615" y="151" text-anchor="middle" font-size="14">после коммита</text>
+    <path d="M615 171V190" stroke="#76d5d0" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="501" y="198" width="229" height="72" rx="9" fill="#12505b"/>
+    <text x="615" y="222" text-anchor="middle" font-weight="700">Кухня</text><text x="615" y="245" text-anchor="middle" font-size="14">один эффект на paid:1</text>
+    <text x="28" y="309" font-size="13" fill="#b9c9dd">Повтор доставки возможен: получатель учитывает идентификатор события.</text>
+  </g>
+</svg>
