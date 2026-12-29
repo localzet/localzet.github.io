@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="410" viewBox="0 0 960 410" role="img" aria-labelledby="title desc">
+  <title id="title">От симптома к проверяемым гипотезам</title>
+  <desc id="desc">От недоступного сайта три диагностические ветви: процесс остановлен — статус и журнал; процесс работает — адрес, порт и маршрут; сайт возвращает 503 — готовность зависимостей.</desc>
+  <rect x="1" y="1" width="958" height="408" rx="18" fill="#121d2b" stroke="#33465c"/>
+  <g font-family="system-ui,sans-serif" fill="#edf4ff" text-anchor="middle">
+    <rect x="308" y="24" width="344" height="66" rx="12" fill="#283c54" stroke="#8eb5df"/>
+    <text x="480" y="51" font-size="21" font-weight="600">Сайт не отвечает</text>
+    <text x="480" y="75" font-size="14" fill="#bed4e8">Зафиксировать симптом и время</text>
+    <path d="M480 90 V112 H170 V142 M480 112 V142 M480 112 H790 V142" fill="none" stroke="#8eb5df" stroke-width="2.5"/>
+    <g>
+      <rect x="24" y="142" width="292" height="104" rx="12" fill="#302b3b" stroke="#ef9a9a"/>
+      <text x="170" y="171" font-size="19" font-weight="600">Процесс остановлен</text>
+      <text x="170" y="200" font-size="15">State.ExitCode</text>
+      <text x="170" y="224" font-size="15">журнал + OOMKilled</text>
+      <rect x="334" y="142" width="292" height="104" rx="12" fill="#223f3c" stroke="#95dbc1"/>
+      <text x="480" y="171" font-size="19" font-weight="600">Процесс работает</text>
+      <text x="480" y="200" font-size="15">адрес и порт внутри</text>
+      <text x="480" y="224" font-size="15">маршрут с клиента</text>
+      <rect x="644" y="142" width="292" height="104" rx="12" fill="#3c3727" stroke="#f0cc82"/>
+      <text x="790" y="171" font-size="19" font-weight="600">Сервер отвечает 503</text>
+      <text x="790" y="200" font-size="15">healthcheck</text>
+      <text x="790" y="224" font-size="15">готовность зависимостей</text>
+    </g>
+    <path d="M170 246 V270 H480 M480 246 V300 M790 246 V270 H480" fill="none" stroke="#8eb5df" stroke-width="2.5"/>
+    <rect x="210" y="300" width="540" height="82" rx="12" fill="#283c54" stroke="#8eb5df"/>
+    <text x="480" y="331" font-size="19" font-weight="600">Выбрать действие по доказательствам</text>
+    <text x="480" y="357" font-size="15" fill="#bed4e8">Проверить результат, а не лишь отсутствие ошибки</text>
+  </g>
+</svg>
