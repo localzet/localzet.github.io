@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+  <title id="title">Пространственная локальность при обходе массива</title>
+  <desc id="desc">Слева горизонтальная стрелка проходит по соседним элементам одной строки памяти, справа вертикальная стрелка проходит по первым элементам разных строк. В линейной памяти второй обход имеет больший шаг.</desc>
+  <rect x="1" y="1" width="758" height="338" rx="18" fill="#101a2b" stroke="#334966"/>
+  <defs>
+    <g id="row"><rect width="272" height="42" rx="6" fill="#273b56"/><path d="M68 0V42 M136 0V42 M204 0V42" stroke="#7287a5"/></g>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#76d5d0"/></marker>
+  </defs>
+  <g font-family="system-ui,sans-serif" fill="#eaf3ff" font-size="16">
+    <text x="28" y="38" font-weight="700" font-size="22">Массив построчно лежит в линейной памяти</text>
+    <text x="50" y="76" font-weight="700">По строкам: шаг 1</text>
+    <text x="415" y="76" font-weight="700">По столбцам: шаг 16</text>
+    <g transform="translate(50 95)">
+      <use href="#row"/><use href="#row" y="46"/><use href="#row" y="92"/><use href="#row" y="138"/>
+      <rect x="0" y="0" width="272" height="42" rx="6" fill="#12505b" opacity=".8"/>
+      <path d="M26 21H245" stroke="#76d5d0" stroke-width="4" marker-end="url(#arrow)"/>
+    </g>
+    <g transform="translate(415 95)">
+      <use href="#row"/><use href="#row" y="46"/><use href="#row" y="92"/><use href="#row" y="138"/>
+      <rect x="0" y="0" width="68" height="180" rx="6" fill="#12505b" opacity=".8"/>
+      <path d="M34 20V160" stroke="#76d5d0" stroke-width="4" marker-end="url(#arrow)"/>
+    </g>
+    <text x="50" y="310" fill="#b9c9dd">1 промах + 3 попадания</text>
+    <text x="415" y="310" fill="#b9c9dd">4 промаха в нашей модели</text>
+    <text x="50" y="330" fill="#b9c9dd" font-size="12">Показаны только первые 4 элемента каждой строки массива 16 × 16.</text>
+  </g>
+</svg>
