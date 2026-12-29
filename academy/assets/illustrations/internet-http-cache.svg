@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="360" viewBox="0 0 840 360" role="img" aria-labelledby="title desc">
+  <title id="title">Условный GET и метка ETag</title>
+  <desc id="desc">Браузер получает расписание и метку v1. При повторном запросе с v1 сервер возвращает 304 без тела. После изменения расписания сервер выдаёт 200 и новое тело с меткой v2.</desc>
+  <rect x="1" y="1" width="838" height="358" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#172554">
+    <text x="420" y="30" font-size="21" font-weight="700">Сохранённое тело можно использовать повторно</text>
+    <rect x="28" y="47" width="185" height="40" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="120" y="72" font-size="15" font-weight="700">Браузер</text>
+    <rect x="627" y="47" width="185" height="40" rx="8" fill="#dcfce7" stroke="#86efac"/>
+    <text x="720" y="72" font-size="15" font-weight="700">Сервер</text>
+    <path d="M120 87V329M720 87V329" stroke="#94a3b8" stroke-dasharray="5 5"/>
+    <g font-size="14" stroke-width="2.2">
+      <path d="M120 106H715M707 100L715 106L707 112" fill="none" stroke="#2563eb"/>
+      <text x="420" y="102">GET /schedule</text>
+      <path d="M720 145H125M133 139L125 145L133 151" fill="none" stroke="#15803d"/>
+      <text x="420" y="139" font-weight="700">200 · ETag "v1" · расписание 9:00</text>
+      <path d="M120 185H715M707 179L715 185L707 191" fill="none" stroke="#2563eb"/>
+      <text x="420" y="180">GET · If-None-Match: "v1"</text>
+      <path d="M720 220H125M133 214L125 220L133 226" fill="none" stroke="#15803d"/>
+      <text x="420" y="215" font-weight="700">304 · без тела · сохранить 9:00</text>
+      <rect x="602" y="237" width="227" height="28" rx="7" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="715" y="256" fill="#92400e">Расписание изменилось</text>
+      <path d="M120 286H715M707 280L715 286L707 292" fill="none" stroke="#2563eb"/>
+      <text x="420" y="280">GET · If-None-Match: "v1"</text>
+      <path d="M720 322H125M133 316L125 322L133 328" fill="none" stroke="#15803d"/>
+      <text x="420" y="316" font-weight="700">200 · ETag "v2" · расписание 10:00</text>
+    </g>
+    <text x="420" y="345" font-size="12">Упрощённая схема условных запросов после проверки свежести.</text>
+  </g>
+</svg>
