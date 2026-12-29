@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="380" viewBox="0 0 840 380" role="img" aria-labelledby="title desc">
+  <title id="title">Один билет, два клиента: старый остаток и условная запись</title>
+  <desc id="desc">Два клиента читают остаток один. Слева каждый пишет сохранённое значение ноль, подтверждены две покупки. Справа первая операция меняет остаток с одного до нуля, вторая условная команда не меняет ни одной строки; подтверждён один билет.</desc>
+  <rect x="1" y="1" width="838" height="378" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" fill="#172554">
+    <text x="420" y="33" font-size="21" font-weight="700" text-anchor="middle">Оба клиента прочитали остаток 1</text>
+    <rect x="24" y="57" width="384" height="296" rx="14" fill="#fff" stroke="#fecaca"/>
+    <rect x="432" y="57" width="384" height="296" rx="14" fill="#fff" stroke="#86efac"/>
+    <text x="216" y="84" text-anchor="middle" font-size="18" font-weight="600" fill="#991b1b">Запись старого значения</text>
+    <text x="624" y="84" text-anchor="middle" font-size="18" font-weight="600" fill="#166534">Условное обновление</text>
+    <g font-size="16"><text x="46" y="122">A: прочитал 1 → записал 0</text><text x="46" y="155">✓ Билет A, остаток 0</text><text x="46" y="206">B: прочитал 1 → записал 0</text><text x="46" y="239">✓ Билет B, остаток 0</text><text x="454" y="122">A: WHERE quantity &gt; 0</text><text x="454" y="155">✓ 1 строка, билет A, остаток 0</text><text x="454" y="206">B: WHERE quantity &gt; 0</text><text x="454" y="239">0 строк, билет не выдан</text></g>
+    <path d="M47 176H384M454 176H792" stroke="#cbd5e1"/>
+    <rect x="45" y="274" width="340" height="56" rx="9" fill="#fee2e2"/><text x="215" y="296" font-size="15" font-weight="700" text-anchor="middle" fill="#991b1b">Остаток 0, билетов 2</text><text x="215" y="316" font-size="13" text-anchor="middle">Инвариант нарушен</text>
+    <rect x="454" y="274" width="340" height="56" rx="9" fill="#dcfce7"/><text x="624" y="296" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">Остаток 0, билет 1</text><text x="624" y="316" font-size="13" text-anchor="middle">Инвариант соблюдён</text>
+  </g>
+</svg>
