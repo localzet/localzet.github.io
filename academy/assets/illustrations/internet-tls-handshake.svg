@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="355" viewBox="0 0 840 355" role="img" aria-labelledby="title desc">
+  <title id="title">Упрощённое согласование TLS 1.3 с сертификатом</title>
+  <desc id="desc">Клиент и сервер обмениваются параметрами и временными открытыми ключами. Сервер предъявляет сертификат и подписывает историю согласования. Клиент проверяет доверие и имя. После Finished стороны обмениваются защищёнными данными.</desc>
+  <rect x="1" y="1" width="838" height="353" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#172554">
+    <text x="420" y="30" font-size="21" font-weight="700">Сначала согласовать и проверить, потом обмениваться</text>
+    <rect x="25" y="47" width="180" height="40" rx="8" fill="#dbeafe" stroke="#93c5fd"/><text x="115" y="72" font-size="15" font-weight="700">Клиент</text>
+    <rect x="635" y="47" width="180" height="40" rx="8" fill="#dcfce7" stroke="#86efac"/><text x="725" y="72" font-size="15" font-weight="700">Сервер</text>
+    <path d="M115 87V329M725 87V329" stroke="#94a3b8" stroke-dasharray="5 5"/>
+    <g font-size="14" stroke-width="2.2">
+      <path d="M115 112H720M712 106L720 112L712 118" fill="none" stroke="#2563eb"/><text x="420" y="106">ClientHello · параметры, открытый key share</text>
+      <path d="M725 150H120M128 144L120 150L128 156" fill="none" stroke="#15803d"/><text x="420" y="144">ServerHello · выбранные параметры, key share</text>
+      <rect x="254" y="161" width="332" height="27" rx="8" fill="#e0e7ff" stroke="#a5b4fc"/><text x="420" y="180" font-weight="700">Обе стороны выводят ключи handshake</text>
+      <path d="M725 217H120M128 211L120 217L128 223" fill="none" stroke="#15803d"/><text x="420" y="211">Зашифровано: сертификат, подпись, Finished</text>
+      <rect x="13" y="233" width="225" height="31" rx="8" fill="#fef3c7" stroke="#f59e0b"/><text x="125" y="253" fill="#92400e">Проверить цепочку и имя</text>
+      <path d="M115 281H720M712 275L720 281L712 287" fill="none" stroke="#2563eb"/><text x="420" y="275">Finished клиента</text>
+      <path d="M120 320H720M128 314L120 320L128 326M712 314L720 320L712 326" fill="none" stroke="#15803d"/><text x="420" y="313" font-weight="700">Защищённые прикладные сообщения</text>
+    </g>
+    <text x="420" y="344" font-size="12">Упрощение: без PSK, клиентского сертификата, 0-RTT и повторного согласования.</text>
+  </g>
+</svg>
