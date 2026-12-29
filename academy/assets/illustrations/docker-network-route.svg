@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" role="img" aria-labelledby="title description">
+  <title id="title">Два сетевых маршрута в Docker</title>
+  <desc id="description">Браузер на хосте обращается к порту 8080, который Docker направляет через bridge к web на порт 80. Web обращается к db на порт 5432 по общей пользовательской сети, без публикации порта БД.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#087e99"/></marker>
+    <marker id="arrow2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#27674e"/></marker>
+  </defs>
+  <rect x="2" y="2" width="756" height="406" rx="20" fill="#f3f6fa" stroke="#aab9cb" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif" fill="#1e3347">
+    <text x="27" y="34" font-weight="700" font-size="18">Хост Linux · типичная bridge-сеть с NAT</text>
+    <rect x="25" y="51" width="710" height="105" rx="14" fill="#fff" stroke="#adbfcc"/>
+    <rect x="43" y="76" width="243" height="57" rx="10" fill="#e1f3fa" stroke="#57a6bd"/>
+    <text x="59" y="98" font-weight="700" font-size="15">Браузер хоста</text><text x="59" y="120" font-size="16">127.0.0.1:8080</text>
+    <path d="M286 104H335" stroke="#087e99" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="344" y="76" width="372" height="57" rx="10" fill="#e1f3fa" stroke="#57a6bd"/>
+    <text x="361" y="98" font-weight="700" font-size="15">Публикация 8080 → web:80</text><text x="361" y="120" font-size="14">127.0.0.1:8080:80</text>
+    <rect x="25" y="178" width="710" height="207" rx="14" stroke-dasharray="7 5" fill="#ecf1f7" stroke="#8fa4ba" stroke-width="2"/>
+    <text x="43" y="204" font-weight="700" font-size="16">Общая user-defined bridge-сеть</text>
+    <path d="M530 133V217" stroke="#087e99" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <rect x="43" y="226" width="674" height="35" rx="9" fill="#d0dfed" stroke="#9ab2c9"/>
+    <text x="380" y="249" text-anchor="middle" font-weight="700" font-size="15">Виртуальный коммутатор (bridge)</text>
+    <path d="M206 261V281" stroke="#087e99" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M560 261V281" stroke="#7894a7" stroke-width="2"/>
+    <rect x="43" y="288" width="316" height="78" rx="12" fill="#fff" stroke="#9fbdce"/>
+    <text x="59" y="311" font-weight="700" font-size="16">Контейнер web</text><text x="59" y="333" font-size="15">Сервер :80</text><text x="59" y="353" font-size="14">Клиент БД → db:5432</text>
+    <rect x="409" y="288" width="309" height="78" rx="12" fill="#fff" stroke="#9fbdce"/>
+    <text x="425" y="311" font-weight="700" font-size="16">Контейнер db</text><text x="425" y="333" font-size="15">Сервер :5432</text><text x="425" y="353" font-size="14">Порт хоста не опубликован</text>
+    <path d="M359 332H399" stroke="#27674e" stroke-width="3" marker-end="url(#arrow2)"/>
+  </g>
+</svg>
