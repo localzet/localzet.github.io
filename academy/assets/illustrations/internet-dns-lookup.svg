@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
+  <title id="title">Холодный поиск DNS и кэш</title>
+  <desc id="desc">Приложение обращается к резолверу. Резолвер последовательно получает делегирования от корня и верхней зоны, затем запись от авторитетного сервера. До окончания TTL он может ответить из кэша.</desc>
+  <rect x="1" y="1" width="838" height="338" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" fill="#172554" text-anchor="middle">
+    <text x="420" y="32" font-size="21" font-weight="700">Где резолвер ищет адрес?</text>
+    <rect x="26" y="65" width="205" height="76" rx="12" fill="#fff" stroke="#94a3b8"/>
+    <text x="128" y="93" font-size="16" font-weight="700">Приложение</text><text x="128" y="119" font-size="13">www.school.example.</text>
+    <rect x="302" y="65" width="224" height="76" rx="12" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="414" y="93" font-size="16" font-weight="700">Резолвер</text><text x="414" y="119" font-size="13">рекурсивный поиск</text>
+    <path d="M231 103H296 M288 97L296 103L288 109" stroke="#64748b" stroke-width="2.5" fill="none"/>
+    <g font-size="14">
+      <rect x="600" y="49" width="216" height="55" rx="10" fill="#fff" stroke="#94a3b8"/><text x="708" y="72" font-weight="700">1. Корень (.)</text><text x="708" y="91">куда идти дальше</text>
+      <rect x="600" y="121" width="216" height="55" rx="10" fill="#fff" stroke="#94a3b8"/><text x="708" y="144" font-weight="700">2. Зона example.</text><text x="708" y="163">NS учебной школы</text>
+      <rect x="600" y="193" width="216" height="68" rx="10" fill="#dcfce7" stroke="#86efac"/><text x="708" y="217" font-weight="700">3. school.example.</text><text x="708" y="240">A 192.0.2.10, TTL 60</text>
+      <path d="M526 85H596 M590 79L598 85L590 91 M526 103H565V149H596 M590 143L598 149L590 155 M526 123H552V227H596 M590 221L598 227L590 233" stroke="#64748b" stroke-width="2.2" fill="none"/>
+      <rect x="302" y="203" width="224" height="68" rx="10" fill="#fef3c7" stroke="#f59e0b"/><text x="414" y="229" font-weight="700">Кэш резолвера</text><text x="414" y="252">ответ до истечения TTL</text>
+      <path d="M414 141V196 M408 189L414 197L420 189" stroke="#64748b" stroke-width="2.2" fill="none"/>
+      <text x="420" y="310" font-size="14">Повторный запрос может не обращаться к авторитетным серверам.</text>
+    </g>
+  </g>
+</svg>
