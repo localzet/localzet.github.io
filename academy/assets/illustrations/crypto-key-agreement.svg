@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="350" viewBox="0 0 840 350" role="img" aria-labelledby="title desc">
+  <title id="title">RSA-OAEP и X25519 решают разные задачи</title>
+  <desc id="desc">RSA: отправитель шифрует короткие данные открытым ключом получателя, расшифровывает только закрытый ключ. X25519: два собеседника обмениваются публичными ключами, сохраняя закрытые у себя, получают одинаковый секрет для KDF.</desc>
+  <rect x="1" y="1" width="838" height="348" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#172554">
+    <text x="420" y="32" font-size="21" font-weight="700">Передача сообщения ≠ согласование ключа</text>
+    <rect x="22" y="50" width="796" height="124" rx="12" fill="#fff" stroke="#cbd5e1"/>
+    <text x="420" y="72" font-size="16" font-weight="700">RSA-OAEP</text>
+    <rect x="40" y="85" width="224" height="64" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="152" y="109" font-size="14" font-weight="700">Отправитель</text><text x="152" y="132" font-size="13">открытый ключ получателя</text>
+    <rect x="310" y="85" width="220" height="64" rx="10" fill="#e0e7ff" stroke="#a5b4fc"/><text x="420" y="110" font-size="15" font-weight="700">Шифротекст</text><text x="420" y="132" font-size="13">короткое сообщение</text>
+    <rect x="576" y="85" width="224" height="64" rx="10" fill="#dcfce7" stroke="#86efac"/><text x="688" y="109" font-size="14" font-weight="700">Получатель</text><text x="688" y="132" font-size="13">свой закрытый ключ</text>
+    <path d="M264 116H304L297 109M304 116L297 123M530 116H570L563 109M570 116L563 123" stroke="#2563eb" fill="none" stroke-width="2.5"/>
+    <rect x="22" y="184" width="796" height="148" rx="12" fill="#fff" stroke="#cbd5e1"/><text x="420" y="206" font-size="16" font-weight="700">X25519</text>
+    <rect x="40" y="220" width="224" height="66" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="152" y="244" font-size="14" font-weight="700">Алиса: a, A</text><text x="152" y="266" font-size="13">X25519(a, B)</text>
+    <rect x="576" y="220" width="224" height="66" rx="10" fill="#dcfce7" stroke="#86efac"/><text x="688" y="244" font-size="14" font-weight="700">Борис: b, B</text><text x="688" y="266" font-size="13">X25519(b, A)</text>
+    <path d="M264 239H570L563 232M570 239L563 246M576 267H270L277 260M270 267L277 274" stroke="#2563eb" fill="none" stroke-width="2.5"/>
+    <text x="420" y="233" font-size="12">Публичный A</text><text x="420" y="283" font-size="12">Публичный B</text>
+    <rect x="238" y="296" width="364" height="26" rx="8" fill="#fef3c7" stroke="#f59e0b"/><text x="420" y="314" font-size="13" font-weight="700" fill="#92400e">Одинаковый секрет → KDF; нужна аутентификация</text>
+  </g>
+</svg>
