@@ -1,3 +1,4 @@
+import {verifyDockerVolumes} from './docker-volumes.mjs';
 import {verifyDockerDiagnostics} from './docker-diagnostics.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -234,3 +235,5 @@ console.log('Editorial: %d chapters; command index: %d entries.',Object.keys(edi
 console.log('Atlas validated: %d courses, %d lessons, %d words, %d roadmap topics, %d sources.', d.courses.length, d.lessons.length, words, roadmapTopics, Object.keys(d.sources).length);
 
 verifyDockerDiagnostics(win.ATLAS_DATA.lessons.find(l => l.id === 'docker-diagnostics').body);
+
+verifyDockerVolumes(win.ATLAS_DATA.lessons.find(l => l.id === 'docker-volumes').body);
