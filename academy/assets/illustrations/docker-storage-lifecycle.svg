@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 408" role="img" aria-labelledby="title desc">
+  <title id="title">Хранилища и жизненный цикл контейнера</title>
+  <desc id="desc">Слева изменяемый слой исчезает при удалении экземпляра. В центре новый контейнер использует тот же том. Справа каталог хоста сохраняется независимо. Резервная копия — отдельный ресурс.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#087e99"/></marker></defs>
+  <rect x="2" y="2" width="756" height="404" rx="20" fill="#f3f6fa" stroke="#aab9cb" stroke-width="2"/>
+  <g font-family="system-ui,sans-serif" fill="#1e3347">
+    <text x="26" y="33" font-weight="700" font-size="18">Один путь /data, три разных жизненных цикла</text>
+    <g font-size="14" text-anchor="middle">
+      <rect x="22" y="53" width="226" height="60" rx="10" fill="#fff" stroke="#9fbdce"/>
+      <text x="135" y="78" font-weight="700">Слой контейнера A</text><text x="135" y="98">/data/journal.txt</text>
+      <rect x="267" y="53" width="226" height="60" rx="10" fill="#fff" stroke="#9fbdce"/>
+      <text x="380" y="78" font-weight="700">Контейнер A</text><text x="380" y="98">/data/journal.txt</text>
+      <rect x="512" y="53" width="226" height="60" rx="10" fill="#fff" stroke="#9fbdce"/>
+      <text x="625" y="78" font-weight="700">Контейнер A</text><text x="625" y="98">/data/journal.txt</text>
+      <text x="135" y="138" fill="#a33b44" font-weight="700">Удаление A</text>
+      <path d="M135 146V166" stroke="#a33b44" stroke-width="2"/>
+      <rect x="22" y="174" width="226" height="69" rx="10" fill="#fbe8e8" stroke="#c88286" stroke-dasharray="6 4"/>
+      <text x="135" y="202" fill="#a33b44" font-weight="700">Слой удалён</text><text x="135" y="222">Файл не сохранён</text>
+      <path d="M380 113V168M625 113V168" stroke="#087e99" stroke-width="3" marker-end="url(#arrow)"/>
+      <rect x="267" y="174" width="226" height="69" rx="10" fill="#e1f3fa" stroke="#57a6bd"/>
+      <text x="380" y="202" font-weight="700">Volume journal</text><text x="380" y="222">Файл сохранён</text>
+      <rect x="512" y="174" width="226" height="69" rx="10" fill="#e1f3fa" stroke="#57a6bd"/>
+      <text x="625" y="202" font-weight="700">Каталог хоста</text><text x="625" y="222">Файл сохранён</text>
+      <path d="M380 243V268M625 243V268" stroke="#087e99" stroke-width="3" marker-end="url(#arrow)"/>
+      <rect x="22" y="276" width="226" height="52" rx="10" fill="#fff" stroke="#9fbdce"/>
+      <text x="135" y="307" font-weight="700">Новый B: нет файла</text>
+      <rect x="267" y="276" width="226" height="52" rx="10" fill="#fff" stroke="#9fbdce"/>
+      <text x="380" y="297" font-weight="700">Новый B</text><text x="380" y="316">Тот же том</text>
+      <rect x="512" y="276" width="226" height="52" rx="10" fill="#fff" stroke="#9fbdce"/>
+      <text x="625" y="297" font-weight="700">Новый B</text><text x="625" y="316">Тот же каталог</text>
+      <rect x="22" y="344" width="716" height="42" rx="10" fill="#edf6e9" stroke="#83a77b"/>
+      <text x="380" y="370" font-weight="700">Резервная копия — отдельно от рабочего хранилища</text>
+    </g>
+  </g>
+</svg>

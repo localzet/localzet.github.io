@@ -872,8 +872,9 @@ const base='http://127.0.0.1:8765/academy/';
       ];
       for(const [route,flowKey,step,needle,quizKey,wrong,correct,checkKey] of dockerCases){
         await page.goto(base+'#/lesson/'+route);
-        if(route==='docker-networking/junior'){
-          const illustration=page.locator('.atlas-illustration img[src$="docker-network-route.svg"]');
+        if(['docker-networking/junior','docker-volumes/junior'].includes(route)){
+          const image=route.startsWith('docker-networking')?'docker-network-route.svg':'docker-storage-lifecycle.svg';
+          const illustration=page.locator('.atlas-illustration img[src$="'+image+'"]');
           await illustration.scrollIntoViewIfNeeded();
           await illustration.evaluate(img=>img.decode());
           assert((await illustration.evaluate(img=>img.naturalWidth))>0);
