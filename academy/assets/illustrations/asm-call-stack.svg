@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 343" role="img" aria-labelledby="title desc">
+  <title id="title">Стек вложенных вызовов</title><desc id="desc">До вызова RSP выровнен на 16. После CALL адрес возврата C находится на стеке; PUSH RBX добавляет сохранённый регистр; второй CALL добавляет адрес возврата из increment. RET и POP удаляют записи в обратном порядке.</desc>
+  <rect x="1" y="1" width="758" height="341" rx="18" fill="#101a2b" stroke="#334966"/>
+  <g font-family="system-ui,sans-serif" fill="#eaf3ff" font-size="15">
+    <text x="28" y="37" font-size="23" font-weight="700">Как стек растёт при вложенном CALL</text>
+    <text x="28" y="66" fill="#b9c9dd">Меньшие адреса ↑ · каждый блок 8 байтов</text>
+    <g text-anchor="middle">
+      <text x="145" y="102" font-weight="700">1. Вход в sum</text>
+      <rect x="45" y="196" width="200" height="45" rx="7" fill="#12505b"/><text x="145" y="224">возврат в C</text>
+      <text x="145" y="184" fill="#93dad5">RSP →</text><text x="145" y="263" fill="#c4d2e3">RSP mod 16 = 8</text>
+      <text x="380" y="102" font-weight="700">2. PUSH RBX</text>
+      <rect x="280" y="196" width="200" height="45" rx="7" fill="#12505b"/><text x="380" y="224">возврат в C</text>
+      <rect x="280" y="149" width="200" height="45" rx="7" fill="#2b4969"/><text x="380" y="177">прежний RBX</text>
+      <text x="380" y="137" fill="#93dad5">RSP →</text><text x="380" y="263" fill="#c4d2e3">RSP mod 16 = 0</text>
+      <text x="615" y="102" font-weight="700">3. CALL increment</text>
+      <rect x="515" y="196" width="200" height="45" rx="7" fill="#12505b"/><text x="615" y="224">возврат в C</text>
+      <rect x="515" y="149" width="200" height="45" rx="7" fill="#2b4969"/><text x="615" y="177">прежний RBX</text>
+      <rect x="515" y="111" width="200" height="36" rx="7" fill="#176b70"/><text x="615" y="134">возврат в sum</text>
+      <text x="615" y="263" fill="#c4d2e3">RSP mod 16 = 8</text>
+    </g>
+    <path d="M66 286H692" stroke="#4c667d" stroke-width="1"/>
+    <text x="380" y="315" text-anchor="middle" fill="#91dcd9" font-size="16">Назад: RET → POP RBX → RET</text>
+  </g>
+</svg>

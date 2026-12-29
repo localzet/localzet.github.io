@@ -32,7 +32,7 @@ let model=labs.gitInitial(); for(const action of ['edit','add','edit','commit'])
 assert.equal(model.head,'V1');assert.equal(model.work,'V2');assert.equal(labs.gitStatus(model),' M');
 let tcp=labs.tcpStep({},'reset');tcp=labs.tcpStep(tcp,'next');tcp=labs.tcpStep(tcp,'drop');assert(tcp.lost);tcp=labs.tcpStep(tcp,'next');assert.equal(tcp.step,1);assert(!tcp.lost);for(let i=0;i<6;i++)tcp=labs.tcpStep(tcp,'next');assert.equal(tcp.step,7);
 for (const path of ['editorial.js', 'reference.js', 'levels.js', 'figures.js']) new vm.Script(load(path), {filename:path}).runInNewContext({window:win});
-for(const path of ['subjects/programming.js','subjects/linux-admin.js','subjects/linux-memory.js','subjects/linux-boot.js','subjects/linux-security.js','subjects/linux-kernel.js','subjects/linux-projects.js','subjects/linux-review.js','subjects/git-foundations.js','subjects/git-internals.js','subjects/git-branching.js','subjects/git-recovery.js','subjects/git-remotes-lab.js','subjects/git-team.js','subjects/git-teaching-pilot.js','subjects/git-teaching-start.js','subjects/git-teaching-history.js','subjects/git-teaching-branches.js','subjects/git-teaching-merge.js','subjects/git-teaching-remotes.js','subjects/git-teaching-safety.js','subjects/git-teaching-reset.js','subjects/git-junior-project.js','subjects/git-teaching-objects.js','subjects/git-teaching-index.js','subjects/git-teaching-rewrite.js','subjects/git-teaching-diagnostics.js','subjects/git-teaching-release.js','subjects/git-teaching-dependencies.js','subjects/git-middle-project.js','subjects/git-teaching-review.js','subjects/git-teaching-storage.js','subjects/git-teaching-worktrees.js','subjects/git-teaching-transport.js','subjects/git-teaching-maintenance.js','subjects/git-senior-project.js','subjects/git-teaching-audit.js','subjects/linux-teaching-start.js','subjects/linux-tracing-explained.js','subjects/docker-teaching-start.js','subjects/docker-teaching.js','subjects/docker-networking-explained.js','subjects/docker-persistence-explained.js','subjects/docker-diagnostics-explained.js','subjects/docker-compose-explained.js','subjects/docker-health-explained.js','subjects/devops-slo-explained.js','subjects/devops-observability-explained.js','subjects/devops-cicd-explained.js','subjects/ai-task-explained.js','subjects/ai-instructions-explained.js','subjects/ai-multiagent-explained.js','subjects/ai-quality-explained.js','subjects/asm-binary-explained.js','subjects/asm-first-explained.js','articles.js'])new vm.Script(load(path),{filename:path}).runInNewContext({window:win});
+for(const path of ['subjects/programming.js','subjects/linux-admin.js','subjects/linux-memory.js','subjects/linux-boot.js','subjects/linux-security.js','subjects/linux-kernel.js','subjects/linux-projects.js','subjects/linux-review.js','subjects/git-foundations.js','subjects/git-internals.js','subjects/git-branching.js','subjects/git-recovery.js','subjects/git-remotes-lab.js','subjects/git-team.js','subjects/git-teaching-pilot.js','subjects/git-teaching-start.js','subjects/git-teaching-history.js','subjects/git-teaching-branches.js','subjects/git-teaching-merge.js','subjects/git-teaching-remotes.js','subjects/git-teaching-safety.js','subjects/git-teaching-reset.js','subjects/git-junior-project.js','subjects/git-teaching-objects.js','subjects/git-teaching-index.js','subjects/git-teaching-rewrite.js','subjects/git-teaching-diagnostics.js','subjects/git-teaching-release.js','subjects/git-teaching-dependencies.js','subjects/git-middle-project.js','subjects/git-teaching-review.js','subjects/git-teaching-storage.js','subjects/git-teaching-worktrees.js','subjects/git-teaching-transport.js','subjects/git-teaching-maintenance.js','subjects/git-senior-project.js','subjects/git-teaching-audit.js','subjects/linux-teaching-start.js','subjects/linux-tracing-explained.js','subjects/docker-teaching-start.js','subjects/docker-teaching.js','subjects/docker-networking-explained.js','subjects/docker-persistence-explained.js','subjects/docker-diagnostics-explained.js','subjects/docker-compose-explained.js','subjects/docker-health-explained.js','subjects/devops-slo-explained.js','subjects/devops-observability-explained.js','subjects/devops-cicd-explained.js','subjects/ai-task-explained.js','subjects/ai-instructions-explained.js','subjects/ai-multiagent-explained.js','subjects/ai-quality-explained.js','subjects/asm-binary-explained.js','subjects/asm-first-explained.js','subjects/asm-functions-explained.js','articles.js'])new vm.Script(load(path),{filename:path}).runInNewContext({window:win});
 new vm.Script(load('assets/teaching.js'),{filename:'assets/teaching.js'}).runInNewContext({window:win});
 new vm.Script(load('assets/teaching-start.js'),{filename:'assets/teaching-start.js'}).runInNewContext({window:win});
 new vm.Script(load('assets/teaching-history.js'),{filename:'assets/teaching-history.js'}).runInNewContext({window:win});
@@ -341,4 +341,23 @@ if(process.platform==='linux' && process.arch==='x64' && ['as','ld','objdump','r
   console.log('PASS: actual GNU as/ld ELF, instruction bytes, relocation, register alias and exit');
 }else{
   console.log('SKIP: native ELF exercise requires Linux x86-64 and GNU binutils');
+}
+
+const asmFunctions=win.ATLAS_DATA.lessons.find(l=>l.id==='asm-functions').body;
+const nestedExample=asmFunctions.match(/~~~bash\n([\s\S]+?)\n~~~/)?.[1];
+assert(nestedExample);
+assert.equal(spawnSync('bash',['-n'],{input:nestedExample,encoding:'utf8',timeout:3000}).status,0);
+if(process.platform==='linux' && process.arch==='x64' && ['as','cc'].every(cmd=>spawnSync(cmd,['--version'],{encoding:'utf8',timeout:3000}).status===0)){
+  const nested=spawnSync('bash',['-c',nestedExample],{encoding:'utf8',timeout:15000});
+  assert.equal(nested.status,0,nested.stderr);
+  assert.equal(nested.stdout.trim(),'10 + 20 + 1 = 31\n0 + 0 + 1 = 1\n40 + 1 + 1 = 42\nPASS: 3 nested calls');
+  // Deliberate, balanced extra stack reservation: the inner check must fail.
+  const bad=nestedExample.replace('    call increment','    sub rsp, 8\n    call increment\n    add rsp, 8');
+  assert.notEqual(bad,nestedExample);
+  const refused=spawnSync('bash',['-c',bad],{encoding:'utf8',timeout:15000});
+  assert.equal(refused.status,1,refused.stderr);
+  assert(refused.stderr.includes('FAIL: case 0'));
+  console.log('PASS: actual C/asm nested calls and negative stack-alignment regression');
+}else{
+  console.log('SKIP: native function exercise requires Linux x86-64, GNU as and C compiler');
 }
