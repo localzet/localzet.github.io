@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="390" viewBox="0 0 840 390" role="img" aria-labelledby="title desc">
+  <title id="title">Очередь длиннее, если приток превосходит ёмкость</title>
+  <desc id="desc">Четыре такта по три заявки, обработчик выполняет две за такт. Без ограничения после обработки остаются одна, две, три, четыре заявки. При пределе четыре записи до обработки остаются одна, две, две, две; две новые заявки отклонены суммарно.</desc>
+  <rect x="1" y="1" width="838" height="388" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" fill="#172554">
+    <text x="420" y="33" font-size="21" font-weight="700" text-anchor="middle">Приток: 3, обработка: 2 за такт</text>
+    <text x="45" y="75" font-size="15" font-weight="600">После обработки:</text>
+    <g font-size="15" text-anchor="middle"><text x="290" y="75">Такт 1</text><text x="440" y="75">Такт 2</text><text x="590" y="75">Такт 3</text><text x="740" y="75">Такт 4</text></g>
+    <text x="45" y="122" font-size="16" font-weight="600">Без предела</text>
+    <g fill="#bfdbfe" stroke="#60a5fa"><rect x="256" y="95" width="22" height="28" rx="4"/><rect x="406" y="95" width="22" height="28" rx="4"/><rect x="432" y="95" width="22" height="28" rx="4"/><rect x="556" y="95" width="22" height="28" rx="4"/><rect x="582" y="95" width="22" height="28" rx="4"/><rect x="608" y="95" width="22" height="28" rx="4"/><rect x="686" y="95" width="22" height="28" rx="4"/><rect x="712" y="95" width="22" height="28" rx="4"/><rect x="738" y="95" width="22" height="28" rx="4"/><rect x="764" y="95" width="22" height="28" rx="4"/></g>
+    <g font-size="14" text-anchor="middle"><text x="290" y="151">1 ждёт</text><text x="440" y="151">2 ждут</text><text x="590" y="151">3 ждут</text><text x="740" y="151">4 ждут</text></g>
+    <path d="M36 177H804" stroke="#cbd5e1"/>
+    <text x="45" y="222" font-size="16" font-weight="600">Предел 4</text>
+    <text x="45" y="242" font-size="12">до обработки</text>
+    <g fill="#dcfce7" stroke="#86efac"><rect x="256" y="195" width="22" height="28" rx="4"/><rect x="406" y="195" width="22" height="28" rx="4"/><rect x="432" y="195" width="22" height="28" rx="4"/><rect x="556" y="195" width="22" height="28" rx="4"/><rect x="582" y="195" width="22" height="28" rx="4"/><rect x="706" y="195" width="22" height="28" rx="4"/><rect x="732" y="195" width="22" height="28" rx="4"/></g>
+    <g stroke="#b91c1c" stroke-width="3"><path d="M616 199l17 20m0-20l-17 20"/><path d="M766 199l17 20m0-20l-17 20"/></g>
+    <g font-size="14" text-anchor="middle"><text x="290" y="251">1 ждёт</text><text x="440" y="251">2 ждут</text><text x="590" y="251">2 ждут, 1 отказ</text><text x="740" y="251">2 ждут, 1 отказ</text></g>
+    <rect x="36" y="282" width="768" height="80" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="420" y="310" text-anchor="middle" font-size="16" font-weight="600">Ограничение защищает очередь, но не создаёт новую ёмкость</text>
+    <text x="420" y="338" text-anchor="middle" font-size="14">Считаем и задержку успешных операций, и число отказов.</text>
+  </g>
+</svg>

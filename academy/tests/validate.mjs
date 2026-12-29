@@ -32,7 +32,7 @@ let model=labs.gitInitial(); for(const action of ['edit','add','edit','commit'])
 assert.equal(model.head,'V1');assert.equal(model.work,'V2');assert.equal(labs.gitStatus(model),' M');
 let tcp=labs.tcpStep({},'reset');tcp=labs.tcpStep(tcp,'next');tcp=labs.tcpStep(tcp,'drop');assert(tcp.lost);tcp=labs.tcpStep(tcp,'next');assert.equal(tcp.step,1);assert(!tcp.lost);for(let i=0;i<6;i++)tcp=labs.tcpStep(tcp,'next');assert.equal(tcp.step,7);
 for (const path of ['editorial.js', 'reference.js', 'levels.js', 'figures.js']) new vm.Script(load(path), {filename:path}).runInNewContext({window:win});
-for(const path of ['subjects/programming.js','subjects/linux-admin.js','subjects/linux-memory.js','subjects/linux-boot.js','subjects/linux-security.js','subjects/linux-kernel.js','subjects/linux-projects.js','subjects/linux-review.js','subjects/git-foundations.js','subjects/git-internals.js','subjects/git-branching.js','subjects/git-recovery.js','subjects/git-remotes-lab.js','subjects/git-team.js','subjects/git-teaching-pilot.js','subjects/git-teaching-start.js','subjects/git-teaching-history.js','subjects/git-teaching-branches.js','subjects/git-teaching-merge.js','subjects/git-teaching-remotes.js','subjects/git-teaching-safety.js','subjects/git-teaching-reset.js','subjects/git-junior-project.js','subjects/git-teaching-objects.js','subjects/git-teaching-index.js','subjects/git-teaching-rewrite.js','subjects/git-teaching-diagnostics.js','subjects/git-teaching-release.js','subjects/git-teaching-dependencies.js','subjects/git-middle-project.js','subjects/git-teaching-review.js','subjects/git-teaching-storage.js','subjects/git-teaching-worktrees.js','subjects/git-teaching-transport.js','subjects/git-teaching-maintenance.js','subjects/git-senior-project.js','subjects/git-teaching-audit.js','subjects/linux-teaching-start.js','subjects/linux-tracing-explained.js','subjects/docker-teaching-start.js','subjects/docker-teaching.js','subjects/docker-networking-explained.js','subjects/docker-persistence-explained.js','subjects/docker-diagnostics-explained.js','subjects/docker-compose-explained.js','subjects/docker-health-explained.js','subjects/devops-slo-explained.js','subjects/devops-observability-explained.js','subjects/devops-cicd-explained.js','subjects/ai-task-explained.js','subjects/ai-instructions-explained.js','subjects/ai-multiagent-explained.js','subjects/ai-quality-explained.js','subjects/asm-binary-explained.js','subjects/asm-first-explained.js','subjects/asm-functions-explained.js','subjects/asm-control-flow-explained.js','subjects/asm-addressing-explained.js','subjects/asm-bitwise-explained.js','subjects/asm-stack-explained.js','subjects/asm-performance-explained.js','subjects/asm-instructions-explained.js','subjects/asm-history-explained.js','subjects/arch-contracts-explained.js','subjects/arch-ddd-explained.js','subjects/arch-purpose-explained.js','subjects/arch-distributed-explained.js','subjects/arch-monolith-explained.js','articles.js'])new vm.Script(load(path),{filename:path}).runInNewContext({window:win});
+for(const path of ['subjects/programming.js','subjects/linux-admin.js','subjects/linux-memory.js','subjects/linux-boot.js','subjects/linux-security.js','subjects/linux-kernel.js','subjects/linux-projects.js','subjects/linux-review.js','subjects/git-foundations.js','subjects/git-internals.js','subjects/git-branching.js','subjects/git-recovery.js','subjects/git-remotes-lab.js','subjects/git-team.js','subjects/git-teaching-pilot.js','subjects/git-teaching-start.js','subjects/git-teaching-history.js','subjects/git-teaching-branches.js','subjects/git-teaching-merge.js','subjects/git-teaching-remotes.js','subjects/git-teaching-safety.js','subjects/git-teaching-reset.js','subjects/git-junior-project.js','subjects/git-teaching-objects.js','subjects/git-teaching-index.js','subjects/git-teaching-rewrite.js','subjects/git-teaching-diagnostics.js','subjects/git-teaching-release.js','subjects/git-teaching-dependencies.js','subjects/git-middle-project.js','subjects/git-teaching-review.js','subjects/git-teaching-storage.js','subjects/git-teaching-worktrees.js','subjects/git-teaching-transport.js','subjects/git-teaching-maintenance.js','subjects/git-senior-project.js','subjects/git-teaching-audit.js','subjects/linux-teaching-start.js','subjects/linux-tracing-explained.js','subjects/docker-teaching-start.js','subjects/docker-teaching.js','subjects/docker-networking-explained.js','subjects/docker-persistence-explained.js','subjects/docker-diagnostics-explained.js','subjects/docker-compose-explained.js','subjects/docker-health-explained.js','subjects/devops-slo-explained.js','subjects/devops-observability-explained.js','subjects/devops-cicd-explained.js','subjects/ai-task-explained.js','subjects/ai-instructions-explained.js','subjects/ai-multiagent-explained.js','subjects/ai-quality-explained.js','subjects/asm-binary-explained.js','subjects/asm-first-explained.js','subjects/asm-functions-explained.js','subjects/asm-control-flow-explained.js','subjects/asm-addressing-explained.js','subjects/asm-bitwise-explained.js','subjects/asm-stack-explained.js','subjects/asm-performance-explained.js','subjects/asm-instructions-explained.js','subjects/asm-history-explained.js','subjects/arch-contracts-explained.js','subjects/arch-ddd-explained.js','subjects/arch-purpose-explained.js','subjects/arch-distributed-explained.js','subjects/arch-monolith-explained.js','subjects/arch-performance-explained.js','articles.js'])new vm.Script(load(path),{filename:path}).runInNewContext({window:win});
 new vm.Script(load('assets/teaching.js'),{filename:'assets/teaching.js'}).runInNewContext({window:win});
 new vm.Script(load('assets/teaching-start.js'),{filename:'assets/teaching-start.js'}).runInNewContext({window:win});
 new vm.Script(load('assets/teaching-history.js'),{filename:'assets/teaching-history.js'}).runInNewContext({window:win});
@@ -588,4 +588,28 @@ if(spawnSync('python3',['--version'],{encoding:'utf8',timeout:3000}).status===0)
   console.log('PASS: module behavior, static dependency boundaries and loose-rule regression');
 }else{
   console.log('SKIP: modular architecture exercise requires Python 3');
+}
+
+const archPerformance=win.ATLAS_DATA.lessons.find(l=>l.id==='arch-performance').body;
+const queueExample=archPerformance.match(/~~~python\n([\s\S]+?)\n~~~/)?.[1];
+assert(queueExample);
+if(spawnSync('python3',['--version'],{encoding:'utf8',timeout:3000}).status===0){
+  const run=spawnSync('python3',['-c',queueExample],{encoding:'utf8',timeout:10000});
+  assert.equal(run.status,0,run.stderr);
+  assert.equal(run.stdout.trim(),['unbounded 12 0 6 3','bounded 10 2 4 2','extra capacity 12 0 3 1','no arrivals 0 0 0 None'].join('\n'));
+  for(const [old,replacement,error] of [
+    ['len(queue) >= limit','len(queue) > limit',"'bounded'"],
+    ['tick - start + 1','1',"'unbounded'"],
+    ['rejected += 1','rejected += 0','lost request']
+  ]){
+    const wrong=queueExample.replace(old,replacement);
+    assert.notEqual(wrong,queueExample);
+    const fail=spawnSync('python3',['-c',wrong],{encoding:'utf8',timeout:10000});
+    assert.equal(fail.status,1,fail.stderr);
+    assert(fail.stderr.includes('AssertionError'));
+    assert(fail.stderr.includes(error));
+  }
+  console.log('PASS: bounded queue, rejected work, p95 and three mutations');
+}else{
+  console.log('SKIP: queue exercise requires Python 3');
 }
