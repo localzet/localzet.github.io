@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="420" viewBox="0 0 840 420" role="img" aria-labelledby="title desc">
+  <title id="title">Две ветки и один проверяемый результат</title>
+  <desc id="desc">Один базовый коммит разделяется на рабочий каталог разработчика и рабочий каталог тестировщика. Тест обнаруживает дефект базовой версии. Интегратор объединяет оба коммита в отдельной ветке, повторяет тест; main не меняется.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#6a8da4"/></marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="418" rx="18" fill="#132331" stroke="#456179"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#eaf4fc">
+    <text x="420" y="30" font-size="16" font-weight="700">Независимые изменения, общая проверка</text>
+    <rect x="310" y="49" width="220" height="51" rx="10" fill="#283f54" stroke="#9cb1c4"/>
+    <text x="420" y="71" font-size="15" font-weight="700">Базовый коммит</text><text x="420" y="89" font-size="12">согласованный контракт</text>
+    <g fill="none" stroke="#6a8da4" stroke-width="2.5" marker-end="url(#arrow)">
+      <path d="M420 101 V117 H213 V135"/><path d="M420 101 V117 H627 V135"/>
+      <path d="M213 248 V267 H420 V289"/><path d="M627 248 V267 H420 V289"/>
+    </g>
+    <rect x="56" y="139" width="314" height="110" rx="12" fill="#163d40" stroke="#65c7bb"/>
+    <text x="213" y="166" font-size="17" font-weight="700">Разработчик · dev</text>
+    <text x="213" y="189" font-size="14">свой worktree</text><text x="213" y="211" font-size="14">notes.cjs → исправление</text>
+    <text x="213" y="234" font-size="13" fill="#aaf3e7">коммит D</text>
+    <rect x="470" y="139" width="314" height="110" rx="12" fill="#4a342b" stroke="#ffc28e"/>
+    <text x="627" y="166" font-size="17" font-weight="700">Тестировщик · qa</text>
+    <text x="627" y="189" font-size="14">свой worktree</text><text x="627" y="211" font-size="14">test.cjs → контракт</text>
+    <text x="627" y="234" font-size="13" fill="#ffd7aa">коммит T · базовый тест FAIL</text>
+    <rect x="229" y="292" width="382" height="82" rx="12" fill="#274561" stroke="#91beed"/>
+    <text x="420" y="319" font-size="16" font-weight="700">Интеграционный кандидат · D + T</text>
+    <text x="420" y="343" font-size="14">Повторяем тест на объединённом коде</text>
+    <text x="420" y="362" font-size="13" fill="#aaf3e7">PASS · исходная main неизменна</text>
+    <text x="420" y="399" font-size="12" fill="#b9cddd">Разные каталоги не означают разные права, БД или сетевые порты.</text>
+  </g>
+</svg>
