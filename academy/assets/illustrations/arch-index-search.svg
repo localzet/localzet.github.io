@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
+  <title id="title">Сканирование таблицы и поиск по индексу</title>
+  <desc id="desc">Слева проверяются все группы; справа корень дерева направляет к листу ключей группы 17, затем к трём целевым строкам.</desc>
+  <rect x="1" y="1" width="838" height="338" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" fill="#172554">
+    <text x="420" y="32" text-anchor="middle" font-size="21" font-weight="700">Найти группу 17, номера 10–12</text>
+    <rect x="23" y="55" width="380" height="263" rx="12" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="437" y="55" width="380" height="263" rx="12" fill="#fff" stroke="#93c5fd"/>
+    <text x="213" y="82" text-anchor="middle" font-size="17" font-weight="700">Сканирование таблицы</text>
+    <text x="627" y="82" text-anchor="middle" font-size="17" font-weight="700">Упорядоченное дерево</text>
+    <g font-size="15" text-anchor="middle">
+      <rect x="46" y="103" width="334" height="44" rx="7" fill="#e2e8f0"/><text x="213" y="130">Группы 0–16 — проверить</text>
+      <rect x="46" y="157" width="334" height="44" rx="7" fill="#dcfce7"/><text x="213" y="184">Группа 17 — 3 совпадения</text>
+      <rect x="46" y="211" width="334" height="44" rx="7" fill="#e2e8f0"/><text x="213" y="238">Группы 18–99 — проверить</text>
+      <text x="213" y="288" font-size="13">Чтение и фильтрация строк</text>
+      <rect x="540" y="101" width="174" height="37" rx="7" fill="#dbeafe"/><text x="627" y="125">Верхняя страница</text>
+      <path d="M627 138V150H504V161M627 150V161M627 150H750V161" stroke="#64748b" stroke-width="2" fill="none"/>
+      <rect x="454" y="161" width="100" height="43" rx="7" fill="#e2e8f0"/><text x="504" y="187">0–16</text>
+      <rect x="577" y="161" width="100" height="43" rx="7" fill="#dcfce7" stroke="#86efac"/><text x="627" y="187">17</text>
+      <rect x="700" y="161" width="100" height="43" rx="7" fill="#e2e8f0"/><text x="750" y="187">18–99</text>
+      <path d="M627 204V226" stroke="#166534" stroke-width="2.5"/><rect x="469" y="226" width="316" height="45" rx="7" fill="#dcfce7"/><text x="627" y="254">Ключи (17, 10), (17, 11), (17, 12)</text>
+      <text x="627" y="291" font-size="13">Три целевые строки, схема упрощена</text>
+    </g>
+  </g>
+</svg>
