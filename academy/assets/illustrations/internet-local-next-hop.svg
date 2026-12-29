@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330" role="img" aria-labelledby="title desc">
+  <title id="title">Выбор адреса следующего Ethernet-узла</title>
+  <desc id="desc">Компьютер с адресом 192.0.2.10 отправляет локальному принтеру кадр с MAC принтера. К удалённому сервису 203.0.113.8 используется MAC шлюза 192.0.2.1, но IP назначения остаётся адресом сервиса.</desc>
+  <rect x="1" y="1" width="838" height="328" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#172554">
+    <text x="420" y="32" font-size="21" font-weight="700">Сначала маршрут, затем MAC следующего узла</text>
+    <rect x="24" y="49" width="528" height="215" rx="12" fill="#fff" stroke="#94a3b8" stroke-dasharray="6 4"/>
+    <text x="288" y="69" font-size="13">Локальный сегмент 192.0.2.0/24</text>
+    <rect x="42" y="117" width="178" height="72" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="131" y="141" font-size="16" font-weight="700">Компьютер</text><text x="131" y="164" font-size="14">192.0.2.10</text>
+    <rect x="367" y="80" width="166" height="68" rx="10" fill="#dcfce7" stroke="#86efac"/><text x="450" y="104" font-size="16" font-weight="700">Принтер</text><text x="450" y="127" font-size="14">192.0.2.20</text>
+    <rect x="367" y="180" width="166" height="68" rx="10" fill="#e0e7ff" stroke="#a5b4fc"/><text x="450" y="204" font-size="16" font-weight="700">Шлюз</text><text x="450" y="227" font-size="14">192.0.2.1</text>
+    <path d="M220 130H361L352 123M361 130L352 137" stroke="#15803d" fill="none" stroke-width="2.5"/><text x="290" y="115" font-size="13">MAC принтера</text>
+    <path d="M220 174H286V214H361L352 207M361 214L352 221" stroke="#2563eb" fill="none" stroke-width="2.5"/><text x="291" y="239" font-size="13">MAC шлюза</text>
+    <rect x="632" y="180" width="183" height="68" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="723" y="204" font-size="16" font-weight="700">Сервис</text><text x="723" y="227" font-size="14">203.0.113.8</text>
+    <path d="M533 214H627L618 207M627 214L618 221" stroke="#2563eb" fill="none" stroke-width="2.5"/><text x="580" y="200" font-size="12">Далее</text>
+    <rect x="24" y="275" width="791" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b"/><text x="419" y="298" font-size="14" font-weight="700" fill="#92400e">IP удалённого назначения = 203.0.113.8; первый кадр адресован шлюзу.</text>
+    <text x="660" y="104" font-size="13">Вне локального сегмента</text><text x="660" y="126" font-size="12">Канальный адрес меняется</text><text x="660" y="143" font-size="12">на маршрутизируемых участках</text>
+  </g>
+</svg>
