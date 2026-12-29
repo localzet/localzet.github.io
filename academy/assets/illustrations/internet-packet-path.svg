@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
+  <title id="title">IP-пакет проходит несколько канальных участков</title>
+  <desc id="desc">Ноутбук, два маршрутизатора и сервер соединены тремя участками. MAC-адреса кадров отличаются, IPv4 адрес назначения сохраняется, TTL уменьшается на каждом маршрутизаторе в этой модели.</desc>
+  <rect x="1" y="1" width="838" height="338" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" fill="#172554" text-anchor="middle">
+    <text x="420" y="33" font-size="21" font-weight="700">Один IP-пакет, три канальных участка</text>
+    <g font-size="15" font-weight="700">
+      <rect x="18" y="65" width="148" height="57" rx="10" fill="#fff" stroke="#cbd5e1"/><text x="92" y="100">Ноутбук</text>
+      <rect x="236" y="65" width="148" height="57" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="310" y="100">Роутер 1</text>
+      <rect x="456" y="65" width="148" height="57" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="530" y="100">Роутер 2</text>
+      <rect x="674" y="65" width="148" height="57" rx="10" fill="#fff" stroke="#cbd5e1"/><text x="748" y="100">Сервер</text>
+    </g>
+    <path d="M166 93H231 M384 93H451 M604 93H669" stroke="#64748b" stroke-width="2.5"/><path d="M224 87L232 93L224 99 M444 87L452 93L444 99 M662 87L670 93L662 99" stroke="#64748b" stroke-width="2.5" fill="none"/>
+    <g font-size="13">
+      <rect x="25" y="157" width="252" height="110" rx="10" fill="#fff" stroke="#94a3b8"/><text x="151" y="179" font-weight="700">Кадр 1: MAC шлюза</text>
+      <rect x="40" y="190" width="222" height="59" rx="7" fill="#dcfce7"/><text x="151" y="213">IP: 192.0.2.200</text><text x="151" y="236">TTL: 64</text>
+      <rect x="294" y="157" width="252" height="110" rx="10" fill="#fff" stroke="#94a3b8"/><text x="420" y="179" font-weight="700">Кадр 2: MAC роутера 2</text>
+      <rect x="309" y="190" width="222" height="59" rx="7" fill="#dcfce7"/><text x="420" y="213">IP: 192.0.2.200</text><text x="420" y="236">TTL: 63</text>
+      <rect x="563" y="157" width="252" height="110" rx="10" fill="#fff" stroke="#94a3b8"/><text x="689" y="179" font-weight="700">Кадр 3: MAC сервера</text>
+      <rect x="578" y="190" width="222" height="59" rx="7" fill="#dcfce7"/><text x="689" y="213">IP: 192.0.2.200</text><text x="689" y="236">TTL: 62</text>
+      <text x="420" y="303" font-size="14">Маршрутизация без NAT; адрес назначения неизменен.</text>
+    </g>
+  </g>
+</svg>
