@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="375" viewBox="0 0 840 375" role="img" aria-labelledby="title desc">
+  <title id="title">Накопительное подтверждение TCP</title>
+  <desc id="desc">Отправитель посылает ABC 100–102, DEF 103–105 и GHI 106–108. DEF потерян. Получатель подтверждает ACK 103 даже после получения GHI. После повторной передачи DEF он может подтвердить ACK 109.</desc>
+  <rect x="1" y="1" width="838" height="373" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" fill="#172554" text-anchor="middle">
+    <text x="420" y="32" font-size="21" font-weight="700">Номер ACK — первый ещё не полученный байт</text>
+    <rect x="27" y="51" width="180" height="39" rx="8" fill="#dbeafe" stroke="#93c5fd"/><text x="117" y="76" font-weight="700" font-size="15">Отправитель</text>
+    <rect x="633" y="51" width="180" height="39" rx="8" fill="#dcfce7" stroke="#86efac"/><text x="723" y="76" font-weight="700" font-size="15">Получатель</text>
+    <path d="M117 90V337 M723 90V337" stroke="#94a3b8" stroke-dasharray="5 5" />
+    <g font-size="14">
+      <path d="M117 115L718 133 M710 126L718 133L710 139" stroke="#2563eb" stroke-width="2.3" fill="none"/><text x="420" y="111" font-weight="700">ABC · SEQ 100</text>
+      <path d="M723 147L122 165 M130 159L122 165L130 171" stroke="#15803d" stroke-width="2.3" fill="none"/><text x="420" y="144">ACK 103</text>
+      <path d="M117 178L408 192" stroke="#dc2626" stroke-dasharray="7 5" stroke-width="2.3"/><path d="M402 186L414 198M414 186L402 198" stroke="#dc2626" stroke-width="3"/><text x="420" y="182" fill="#991b1b">DEF · SEQ 103 потерян</text>
+      <path d="M117 211L718 229 M710 222L718 229L710 235" stroke="#2563eb" stroke-width="2.3" fill="none"/><text x="420" y="208" font-weight="700">GHI · SEQ 106</text>
+      <path d="M723 241L122 259 M130 253L122 259L130 265" stroke="#15803d" stroke-width="2.3" fill="none"/><text x="420" y="238">ACK 103 · всё ещё есть пропуск</text>
+      <path d="M117 272L718 290 M710 283L718 290L710 296" stroke="#2563eb" stroke-width="2.3" fill="none"/><text x="420" y="269" font-weight="700">Повтор DEF · SEQ 103</text>
+      <path d="M723 306L122 324 M130 318L122 324L130 330" stroke="#15803d" stroke-width="2.3" fill="none"/><text x="420" y="302" font-weight="700">ACK 109 · ABCDEFGHI</text>
+    </g>
+    <text x="420" y="357" font-size="13">Упрощённая схема: приёмник сохранил поздний сегмент в буфере.</text>
+  </g>
+</svg>
