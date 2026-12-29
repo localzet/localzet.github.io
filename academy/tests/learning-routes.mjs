@@ -27,4 +27,16 @@ html=go('#/lesson/linux-seccomp-landlock/senior');assert(html.includes('href="#/
 html=go('#/lesson/linux-tracing/senior');assert(html.includes('class="atlas-illustration"'));assert(html.includes('assets/illustrations/linux-ebpf-path.svg'));assert(html.includes('href="#/lesson/linux-elf/'));assert(html.includes('Verifier'));
 for(const level of ['junior','middle']){html=go('#/lesson/docker-networking/'+level);assert(html.includes('docker-network-route.svg'));assert(html.includes('href="#/lesson/linux-sockets/'));assert(html.includes('127.0.0.1:5432'));}
 for(const body of texts)for(const m of body.matchAll(/^!\[[^\]]+\]\(\.\/assets\/illustrations\/([a-z0-9-]+\.svg)\)$/gm)){assert(existsSync(new URL('assets/illustrations/'+m[1],base)),m[1]);}
+// The TOC is built from rendered headings, not headings inside fenced examples.
+const fixture=D.lessons.find(l=>l.id==='docker-networking'),original=fixture.body;
+fixture.body='## Повтор\n\n```bash\n## Комментарий в коде\n```\n\n### Повтор\n\n  ## Вложенный заголовок\n\n## Повтор-2\n\n## Повтор';
+html=go('#/lesson/docker-networking/middle');
+const tocTargets=[...html.matchAll(/data-toc="([^"]+)"/g)].map(m=>m[1]);
+const uniqueTargets=[...new Set(tocTargets)];
+assert.equal(uniqueTargets.length,5);assert.equal(tocTargets.length,10);
+assert(!tocTargets.some(id=>id.includes('комментарий')));
+for(const id of uniqueTargets)assert.equal(html.split('id="'+id+'"').length-1,1,id);
+assert(html.includes('class="current" aria-current="page"'));
+assert(html.includes('class="toc-depth-3"'));
+fixture.body=original;
 console.log(`PASS: ${routes} real course-level routes, home, subject navigation, progress and level separation (VM, not browser)`);
