@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+  <title id="title">Резервная копия с ограниченным сроком</title>
+  <desc id="desc">Источник доступен: обе архитектуры используют его ответ. Если он не отвечает, вариант A возвращает недоступность, вариант B показывает помеченную копию только при возрасте от 0 до 60 секунд включительно.</desc>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#76d5d0"/></marker></defs>
+  <rect x="1" y="1" width="758" height="338" rx="18" fill="#101a2b" stroke="#334966"/>
+  <g font-family="system-ui,sans-serif" fill="#eaf3ff" font-size="16">
+    <text x="28" y="40" font-weight="700" font-size="22">Два решения для одного требования</text>
+    <rect x="280" y="58" width="200" height="53" rx="8" fill="#273b56"/>
+    <text x="380" y="80" text-anchor="middle" font-weight="700">Источник</text><text x="380" y="100" text-anchor="middle" font-size="13">тайм-аут</text>
+    <path d="M380 112V126H186V143M380 126H575V143" fill="none" stroke="#76d5d0" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="28" y="150" width="318" height="73" rx="10" fill="#273b56"/>
+    <rect x="414" y="150" width="318" height="73" rx="10" fill="#12505b"/>
+    <text x="46" y="176" font-weight="700">A • Только источник</text><text x="46" y="200" font-size="14">Честная недоступность</text>
+    <text x="432" y="176" font-weight="700">B • Резервная копия</text><text x="432" y="200" font-size="14">Только если 0 ≤ возраст ≤ 60 с</text>
+    <path d="M450 260H696" stroke="#f3a6a6" stroke-width="5"/><path d="M482 260H624" stroke="#76d5d0" stroke-width="7"/>
+    <circle cx="482" cy="260" r="5" fill="#76d5d0"/><circle cx="624" cy="260" r="5" fill="#76d5d0"/>
+    <text x="482" y="282" font-size="13" text-anchor="middle">0</text><text x="624" y="282" font-size="13" text-anchor="middle">60</text><text x="681" y="282" font-size="13" text-anchor="middle">61+</text>
+    <text x="28" y="312" font-size="14" fill="#b9c9dd">При доступном источнике оба варианта возвращают актуальный ответ.</text>
+  </g>
+</svg>
