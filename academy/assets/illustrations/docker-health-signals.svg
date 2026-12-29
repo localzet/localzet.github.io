@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title description">
+  <title id="title">Живость, готовность и состояние Docker</title>
+  <desc id="description">На оси времени процесс всё время работает. Сервис сначала запускается, становится готовым, временно теряет зависимость, затем восстанавливается. Docker healthcheck имеет отдельное состояние.</desc>
+  <rect x="10" y="10" width="820" height="320" rx="18" fill="#121c29"/>
+  <g font-family="system-ui,sans-serif" fill="#eaf0f6" font-size="15">
+    <text x="34" y="45" font-weight="600" font-size="18">Один процесс, несколько сигналов</text>
+    <g fill="#b9c9d8" text-anchor="middle"><text x="255" y="78">Запуск</text><text x="405" y="78">Готов</text><text x="555" y="78">Отказ БД</text><text x="705" y="78">Восстановление</text></g>
+    <text x="32" y="122">Процесс</text><text x="32" y="174">Readiness</text><text x="32" y="226">Healthcheck*</text>
+    <rect x="182" y="98" width="600" height="35" rx="7" fill="#245b51"/>
+    <text x="482" y="121" text-anchor="middle">running</text>
+    <rect x="182" y="150" width="150" height="35" rx="7" fill="#4a4140"/><rect x="332" y="150" width="150" height="35" rx="7" fill="#245b51"/><rect x="482" y="150" width="150" height="35" rx="7" fill="#694143"/><rect x="632" y="150" width="150" height="35" rx="7" fill="#245b51"/>
+    <g text-anchor="middle"><text x="257" y="173">нет</text><text x="407" y="173">да</text><text x="557" y="173">нет</text><text x="707" y="173">да</text></g>
+    <rect x="182" y="202" width="150" height="35" rx="7" fill="#4a4140"/><rect x="332" y="202" width="205" height="35" rx="7" fill="#245b51"/><rect x="537" y="202" width="95" height="35" rx="7" fill="#694143"/><rect x="632" y="202" width="150" height="35" rx="7" fill="#245b51"/>
+    <g text-anchor="middle"><text x="257" y="225">starting</text><text x="434" y="225">healthy</text><text x="584" y="225">unhealthy</text><text x="707" y="225">healthy</text></g>
+    <text x="34" y="270" fill="#bacbda">* Если probe действительно проверяет готовность.</text>
+    <text x="34" y="296" fill="#bacbda">Схема условная, не шкала времени реального Docker.</text>
+  </g>
+</svg>
