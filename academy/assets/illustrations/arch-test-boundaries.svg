@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="360" viewBox="0 0 840 360" role="img" aria-labelledby="title desc">
+  <title id="title">Уровни проверки библиотечной выдачи</title>
+  <desc id="desc">Четыре уровня: правило срока, реальная база, контракт результата и пользовательский путь. Каждый следующий тест затрагивает дополнительные границы.</desc>
+  <rect x="1" y="1" width="838" height="358" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" fill="#172554">
+    <text x="420" y="35" text-anchor="middle" font-size="21" font-weight="700">Одна выдача — четыре разных вопроса</text>
+    <g font-size="16">
+      <rect x="25" y="62" width="790" height="61" rx="10" fill="#fff" stroke="#94a3b8"/><text x="43" y="87" font-weight="700">Модульный</text><text x="230" y="87">Срок больше нуля?</text><text x="230" y="108" font-size="13">Чистая функция, без базы</text>
+      <rect x="25" y="133" width="790" height="61" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="43" y="158" font-weight="700">Интеграционный</text><text x="230" y="158">База отклоняет выдачу неизвестному читателю?</text><text x="230" y="179" font-size="13">Настоящий SQL, настоящее ограничение, новое подключение</text>
+      <rect x="25" y="204" width="790" height="61" rx="10" fill="#e0e7ff" stroke="#a5b4fc"/><text x="43" y="229" font-weight="700">Контрактный</text><text x="230" y="229">Клиент получил согласованную ошибку?</text><text x="230" y="250" font-size="13">Спецификация входа, результата и отказа</text>
+      <rect x="25" y="275" width="790" height="61" rx="10" fill="#dcfce7" stroke="#86efac"/><text x="43" y="300" font-weight="700">Сквозной</text><text x="230" y="300">Пользователь выдал книгу и увидел запись?</text><text x="230" y="321" font-size="13">Реальный путь через интерфейс и сервисы</text>
+    </g>
+  </g>
+</svg>
