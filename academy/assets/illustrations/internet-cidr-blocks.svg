@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330" role="img" aria-labelledby="title desc">
+  <title id="title">Деление одной IPv4-сети на четыре подсети</title>
+  <desc id="desc">Сеть 192.0.2.0/24 содержит 256 значений. Четыре равных блока /26 выделяют диапазоны 0–63, 64–127, 128–191 и 192–255. Адрес 130 принадлежит третьему блоку.</desc>
+  <rect x="1" y="1" width="838" height="328" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" fill="#172554" text-anchor="middle">
+    <text x="420" y="34" font-size="21" font-weight="700">256 адресных значений → 4 блока по 64</text>
+    <rect x="24" y="57" width="792" height="47" rx="8" fill="#fff" stroke="#94a3b8"/>
+    <text x="420" y="86" font-size="17" font-weight="700">192.0.2.0/24</text>
+    <g font-size="13">
+      <rect x="24" y="133" width="198" height="92" fill="#e0e7ff" stroke="#818cf8"/>
+      <text x="123" y="163" font-weight="700">192.0.2.0/26</text><text x="123" y="185">0–63</text><text x="123" y="206">00xxxxxx</text>
+      <rect x="222" y="133" width="198" height="92" fill="#dbeafe" stroke="#60a5fa"/>
+      <text x="321" y="163" font-weight="700">192.0.2.64/26</text><text x="321" y="185">64–127</text><text x="321" y="206">01xxxxxx</text>
+      <rect x="420" y="133" width="198" height="92" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+      <text x="519" y="163" font-weight="700">192.0.2.128/26</text><text x="519" y="185">128–191</text><text x="519" y="206">10xxxxxx</text>
+      <rect x="618" y="133" width="198" height="92" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="717" y="163" font-weight="700">192.0.2.192/26</text><text x="717" y="185">192–255</text><text x="717" y="206">11xxxxxx</text>
+    </g>
+    <path d="M519 225V251 M513 243L519 251L525 243" stroke="#166534" stroke-width="2.4" fill="none"/>
+    <rect x="317" y="258" width="404" height="45" rx="8" fill="#fff" stroke="#86efac"/>
+    <text x="519" y="285" font-size="15" font-weight="700">130 = 10000010 → третий блок</text>
+  </g>
+</svg>
