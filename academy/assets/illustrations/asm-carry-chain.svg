@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 305" role="img" aria-labelledby="title desc">
+  <title id="title">Перенос между 64-битными словами</title><desc id="desc">Число с нулевым старшим словом и младшим FFFFFFFFFFFFFFFF плюс 1. ADD записывает ноль в младшее слово, CF равен единице. ADC добавляет перенос к старшему слову, получается один блок 2 в степени 64.</desc>
+  <rect x="1" y="1" width="758" height="303" rx="18" fill="#101a2b" stroke="#334966"/>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#76d5d0"/></marker></defs>
+  <g font-family="system-ui,sans-serif" fill="#eaf3ff" font-size="16">
+    <text x="28" y="38" font-weight="700" font-size="22">FFFF…FFFF + 1 выходит за границу 64 бит</text>
+    <text x="220" y="72" text-anchor="middle" fill="#b9c9dd">старшие 64 бита</text><text x="540" y="72" text-anchor="middle" fill="#b9c9dd">младшие 64 бита</text>
+    <rect x="80" y="88" width="280" height="50" rx="8" fill="#273b56"/>
+    <rect x="400" y="88" width="280" height="50" rx="8" fill="#273b56"/>
+    <g text-anchor="middle" font-family="monospace" font-size="18"><text x="220" y="120">0000000000000000</text><text x="540" y="120">FFFFFFFFFFFFFFFF</text></g>
+    <path d="M540 141V193" stroke="#76d5d0" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="552" y="169" fill="#76d5d0">ADD + 1</text>
+    <path d="M495 165H255" stroke="#76d5d0" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="370" y="157" fill="#76d5d0" text-anchor="middle">CF = 1</text>
+    <path d="M220 141V193" stroke="#76d5d0" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="117" y="169" fill="#76d5d0">ADC + 0</text>
+    <rect x="80" y="200" width="280" height="50" rx="8" fill="#12505b" stroke="#76d5d0"/>
+    <rect x="400" y="200" width="280" height="50" rx="8" fill="#12505b" stroke="#76d5d0"/>
+    <g text-anchor="middle" font-family="monospace" font-size="18"><text x="220" y="232">0000000000000001</text><text x="540" y="232">0000000000000000</text></g>
+    <text x="80" y="282" fill="#b9c9dd">Результат 2⁶⁴; финальный CF = 0 (в 128 бит помещается).</text>
+  </g>
+</svg>
