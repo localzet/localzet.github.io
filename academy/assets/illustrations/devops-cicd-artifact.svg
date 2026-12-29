@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title description">
+  <title id="title">Конвейер поставки проверяет конкретный артефакт</title>
+  <desc id="description">Исходный код проверяется и собирается в артефакт. Далее проверяются digest и работоспособность. Если хотя бы одна проверка неудачна, продвижение останавливается.</desc>
+  <rect x="10" y="10" width="820" height="320" rx="18" fill="#121c29"/>
+  <g font-family="system-ui,sans-serif" fill="#f3f6f9">
+    <text x="34" y="49" font-size="21" font-weight="600">Проверить и передать те же байты</text>
+    <g font-size="16" text-anchor="middle">
+      <rect x="32" y="84" width="168" height="92" rx="10" fill="#21364a" stroke="#719ebc"/>
+      <text x="116" y="120">Исходники</text><text x="116" y="147" font-size="14">Тесты кода</text>
+      <rect x="232" y="84" width="168" height="92" rx="10" fill="#21364a" stroke="#719ebc"/>
+      <text x="316" y="120">Сборка</text><text x="316" y="147" font-size="14">Artifact + digest</text>
+      <rect x="432" y="84" width="168" height="92" rx="10" fill="#253b36" stroke="#78ab9a"/>
+      <text x="516" y="120">Контроль</text><text x="516" y="147" font-size="14">Хеш и smoke</text>
+      <rect x="632" y="84" width="168" height="92" rx="10" fill="#253b36" stroke="#78ab9a"/>
+      <text x="716" y="120">Выпуск</text><text x="716" y="147" font-size="14">Тот же artifact</text>
+      <rect x="432" y="232" width="168" height="64" rx="10" fill="#694143" stroke="#c88585"/>
+      <text x="516" y="259">Остановиться</text><text x="516" y="279" font-size="13">Найти причину</text>
+    </g>
+    <g fill="#c1d9e8" stroke="#c1d9e8" stroke-width="2.5"><path d="M202 130h27m-8-5 8 5-8 5M402 130h27m-8-5 8 5-8 5M602 130h27m-8-5 8 5-8 5"/></g>
+    <path d="M516 178v50m-6-8 6 8 6-8" stroke="#e39494" stroke-width="2.5" fill="none"/>
+    <text x="530" y="210" font-size="14" fill="#e7b5b5">FAIL</text>
+    <text x="34" y="271" font-size="14" fill="#b9c9d8">Хеш ≠ качество.</text><text x="34" y="294" font-size="14" fill="#b9c9d8">Нужны обе проверки.</text>
+  </g>
+</svg>
