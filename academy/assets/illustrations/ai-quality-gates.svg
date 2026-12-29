@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="420" viewBox="0 0 840 420" role="img" aria-labelledby="title desc">
+  <title id="title">От контракта к доказательствам качества</title>
+  <desc id="desc">Единый контракт задаёт требования к реализации и независимым проверкам. Реализация и тесты сходятся в проверке точной версии; при ошибке или отсутствии обязательного теста — возврат к исправлению, при успехе — отдельное решение о выпуске.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#87a6bd"/></marker></defs>
+  <rect x="1" y="1" width="838" height="418" rx="18" fill="#132331" stroke="#456179"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#eaf4fc">
+    <text x="420" y="31" font-size="16" font-weight="700">Контракт → измерение → решение</text>
+    <rect x="309" y="49" width="222" height="51" rx="10" fill="#283f54" stroke="#9cb1c4"/>
+    <text x="420" y="71" font-size="16" font-weight="700">Контракт</text><text x="420" y="90" font-size="12">согласованные требования</text>
+    <g fill="none" stroke="#87a6bd" stroke-width="2.5" marker-end="url(#arrow)">
+      <path d="M420 101 V117 H213 V133"/><path d="M420 101 V117 H627 V133"/>
+      <path d="M213 208 V224 H420 V243"/><path d="M627 208 V224 H420 V243"/>
+      <path d="M420 309 V325 H213 V343"/><path d="M420 309 V325 H627 V343"/>
+    </g>
+    <rect x="57" y="136" width="312" height="72" rx="11" fill="#163d40" stroke="#65c7bb"/>
+    <text x="213" y="163" font-size="16" font-weight="700">Реализация кандидата</text><text x="213" y="188" font-size="14">diff · коммит · сборка</text>
+    <rect x="471" y="136" width="312" height="72" rx="11" fill="#274561" stroke="#91beed"/>
+    <text x="627" y="163" font-size="16" font-weight="700">Независимые проверки</text><text x="627" y="188" font-size="14">обычные и ошибочные случаи</text>
+    <rect x="247" y="246" width="346" height="63" rx="12" fill="#35465b" stroke="#abc2d7"/>
+    <text x="420" y="273" font-size="16" font-weight="700">Тестируем точную версию</text><text x="420" y="294" font-size="13">реальный вывод, PASS / FAIL / SKIP</text>
+    <rect x="57" y="347" width="312" height="54" rx="10" fill="#4a342b" stroke="#ffc28e"/>
+    <text x="213" y="368" font-size="14" font-weight="700">Ошибка или обязательный SKIP</text><text x="213" y="388" font-size="13">исправить / устранить блокер</text>
+    <rect x="471" y="347" width="312" height="54" rx="10" fill="#163d40" stroke="#65c7bb"/>
+    <text x="627" y="368" font-size="14" font-weight="700">Обязательные проверки PASS</text><text x="627" y="388" font-size="13">отдельное решение о выпуске</text>
+  </g>
+</svg>
