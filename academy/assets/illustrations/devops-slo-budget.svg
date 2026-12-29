@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title description">
+  <title id="title">Бюджет ошибок в количестве запросов</title>
+  <desc id="description">Из 11000 попыток 10981 успешная и 19 неудачных. Цель 99,9 процента допускает 11 ошибок. Фактически 19, на 8 больше допустимого.</desc>
+  <rect x="10" y="10" width="820" height="320" rx="18" fill="#121c29"/>
+  <g font-family="system-ui,sans-serif" fill="#f3f6f9">
+    <text x="40" y="53" font-size="21" font-weight="600">11 000 попыток за измеренное окно</text>
+    <rect x="40" y="78" width="365" height="76" rx="10" fill="#245b51"/>
+    <rect x="435" y="78" width="365" height="76" rx="10" fill="#694143"/>
+    <g text-anchor="middle"><text x="222" y="109" font-size="17">Успешные</text><text x="222" y="136" font-size="22" font-weight="600">10 981</text><text x="617" y="109" font-size="17">Неудачные</text><text x="617" y="136" font-size="22" font-weight="600">19</text></g>
+    <text x="40" y="184" font-size="16">SLI 99,827% • цель SLO 99,9%</text>
+    <text x="40" y="210" font-size="15" fill="#b9c9d8">Бюджет 11 ошибок</text>
+    <rect x="40" y="223" width="418" height="36" rx="7" fill="#94704a"/>
+    <rect x="458" y="223" width="304" height="36" rx="7" fill="#8f4245"/>
+    <g text-anchor="middle" font-size="15"><text x="249" y="246">11 допустимых</text><text x="610" y="246">8 сверх бюджета</text></g>
+    <path d="M458 213v55" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="40" y="296" font-size="15" fill="#cacfd7">Схема бюджета; верхние карточки не являются пропорциональной диаграммой.</text>
+  </g>
+</svg>
