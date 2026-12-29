@@ -4,6 +4,7 @@ import {verifyDockerDiagnostics} from './docker-diagnostics.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
+import {spawnSync} from 'node:child_process';
 
 const root = new URL('../', import.meta.url);
 const subjects = ['linux', 'git', 'docker', 'devops', 'architecture', 'assembly', 'internet', 'cryptography', 'commands', 'deepening'];
@@ -31,7 +32,7 @@ let model=labs.gitInitial(); for(const action of ['edit','add','edit','commit'])
 assert.equal(model.head,'V1');assert.equal(model.work,'V2');assert.equal(labs.gitStatus(model),' M');
 let tcp=labs.tcpStep({},'reset');tcp=labs.tcpStep(tcp,'next');tcp=labs.tcpStep(tcp,'drop');assert(tcp.lost);tcp=labs.tcpStep(tcp,'next');assert.equal(tcp.step,1);assert(!tcp.lost);for(let i=0;i<6;i++)tcp=labs.tcpStep(tcp,'next');assert.equal(tcp.step,7);
 for (const path of ['editorial.js', 'reference.js', 'levels.js', 'figures.js']) new vm.Script(load(path), {filename:path}).runInNewContext({window:win});
-for(const path of ['subjects/programming.js','subjects/linux-admin.js','subjects/linux-memory.js','subjects/linux-boot.js','subjects/linux-security.js','subjects/linux-kernel.js','subjects/linux-projects.js','subjects/linux-review.js','subjects/git-foundations.js','subjects/git-internals.js','subjects/git-branching.js','subjects/git-recovery.js','subjects/git-remotes-lab.js','subjects/git-team.js','subjects/git-teaching-pilot.js','subjects/git-teaching-start.js','subjects/git-teaching-history.js','subjects/git-teaching-branches.js','subjects/git-teaching-merge.js','subjects/git-teaching-remotes.js','subjects/git-teaching-safety.js','subjects/git-teaching-reset.js','subjects/git-junior-project.js','subjects/git-teaching-objects.js','subjects/git-teaching-index.js','subjects/git-teaching-rewrite.js','subjects/git-teaching-diagnostics.js','subjects/git-teaching-release.js','subjects/git-teaching-dependencies.js','subjects/git-middle-project.js','subjects/git-teaching-review.js','subjects/git-teaching-storage.js','subjects/git-teaching-worktrees.js','subjects/git-teaching-transport.js','subjects/git-teaching-maintenance.js','subjects/git-senior-project.js','subjects/git-teaching-audit.js','subjects/linux-teaching-start.js','subjects/linux-tracing-explained.js','subjects/docker-teaching-start.js','subjects/docker-teaching.js','subjects/docker-networking-explained.js','subjects/docker-persistence-explained.js','subjects/docker-diagnostics-explained.js','subjects/docker-compose-explained.js','articles.js'])new vm.Script(load(path),{filename:path}).runInNewContext({window:win});
+for(const path of ['subjects/programming.js','subjects/linux-admin.js','subjects/linux-memory.js','subjects/linux-boot.js','subjects/linux-security.js','subjects/linux-kernel.js','subjects/linux-projects.js','subjects/linux-review.js','subjects/git-foundations.js','subjects/git-internals.js','subjects/git-branching.js','subjects/git-recovery.js','subjects/git-remotes-lab.js','subjects/git-team.js','subjects/git-teaching-pilot.js','subjects/git-teaching-start.js','subjects/git-teaching-history.js','subjects/git-teaching-branches.js','subjects/git-teaching-merge.js','subjects/git-teaching-remotes.js','subjects/git-teaching-safety.js','subjects/git-teaching-reset.js','subjects/git-junior-project.js','subjects/git-teaching-objects.js','subjects/git-teaching-index.js','subjects/git-teaching-rewrite.js','subjects/git-teaching-diagnostics.js','subjects/git-teaching-release.js','subjects/git-teaching-dependencies.js','subjects/git-middle-project.js','subjects/git-teaching-review.js','subjects/git-teaching-storage.js','subjects/git-teaching-worktrees.js','subjects/git-teaching-transport.js','subjects/git-teaching-maintenance.js','subjects/git-senior-project.js','subjects/git-teaching-audit.js','subjects/linux-teaching-start.js','subjects/linux-tracing-explained.js','subjects/docker-teaching-start.js','subjects/docker-teaching.js','subjects/docker-networking-explained.js','subjects/docker-persistence-explained.js','subjects/docker-diagnostics-explained.js','subjects/docker-compose-explained.js','subjects/docker-health-explained.js','articles.js'])new vm.Script(load(path),{filename:path}).runInNewContext({window:win});
 new vm.Script(load('assets/teaching.js'),{filename:'assets/teaching.js'}).runInNewContext({window:win});
 new vm.Script(load('assets/teaching-start.js'),{filename:'assets/teaching-start.js'}).runInNewContext({window:win});
 new vm.Script(load('assets/teaching-history.js'),{filename:'assets/teaching-history.js'}).runInNewContext({window:win});
@@ -240,3 +241,11 @@ verifyDockerDiagnostics(win.ATLAS_DATA.lessons.find(l => l.id === 'docker-diagno
 verifyDockerVolumes(win.ATLAS_DATA.lessons.find(l => l.id === 'docker-volumes').body);
 
 verifyDockerCompose(win.ATLAS_DATA.lessons.find(l => l.id === 'docker-compose').body);
+
+const health=win.ATLAS_DATA.lessons.find(l=>l.id==='docker-health').body;
+const healthExample=health.match(/~~~javascript\n([\s\S]+?)\n~~~/)?.[1];
+assert(healthExample);
+const probe=spawnSync(process.execPath,['-e',healthExample],{encoding:'utf8',timeout:3000});
+assert.equal(probe.status,0,probe.stderr);
+assert.equal(probe.stdout.trim(),'starting healthy healthy healthy healthy healthy healthy unhealthy healthy');
+console.log('PASS: published health state example runs in Node, no Engine');
