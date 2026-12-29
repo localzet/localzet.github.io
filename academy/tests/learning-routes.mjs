@@ -28,6 +28,7 @@ html=go('#/lesson/linux-tracing/senior');assert(html.includes('class="atlas-illu
 for(const level of ['junior','middle']){html=go('#/lesson/docker-networking/'+level);assert(html.includes('docker-network-route.svg'));assert(html.includes('href="#/lesson/linux-sockets/'));assert(html.includes('127.0.0.1:5432'));}
 for(const level of ['junior','middle']){html=go('#/lesson/docker-volumes/'+level);assert(html.includes('docker-storage-lifecycle.svg'));assert(html.includes('href="#/lesson/linux-mount-overlay/'));assert(html.includes('restore_volume'));}
 for(const level of ['junior','middle']){html=go('#/lesson/docker-diagnostics/'+level);assert(html.includes('docker-diagnostic-path.svg'));assert(html.includes('href="#/lesson/linux-signals/'));assert(!html.includes('--name atlas-failure'));}
+for(const level of ['junior','middle']){html=go('#/lesson/docker-compose/'+level);assert(html.includes('docker-compose-readiness.svg'));assert(html.includes('http://web:8080/'));assert(html.includes('href="#/lesson/docker-health/'));assert(!html.includes('example/api:1.0'));}
 for(const body of texts)for(const m of body.matchAll(/^!\[[^\]]+\]\(\.\/assets\/illustrations\/([a-z0-9-]+\.svg)\)$/gm)){assert(existsSync(new URL('assets/illustrations/'+m[1],base)),m[1]);}
 // The TOC is built from rendered headings, not headings inside fenced examples.
 const fixture=D.lessons.find(l=>l.id==='docker-networking'),original=fixture.body;

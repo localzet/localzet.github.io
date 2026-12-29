@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="300" viewBox="0 0 840 300" role="img" aria-labelledby="title description">
+  <title id="title">От запуска до готовности</title>
+  <desc id="description">Compose запускает web, повторяет HTTP healthcheck до успеха, затем запускает client. Клиент проверяет ответ через внутреннюю сеть.</desc>
+  <rect x="10" y="10" width="820" height="280" rx="18" fill="#121c29"/>
+  <rect x="38" y="50" width="218" height="190" rx="12" fill="#21364a" stroke="#719ebc"/>
+  <rect x="311" y="50" width="218" height="190" rx="12" fill="#253b36" stroke="#78ab9a"/>
+  <rect x="584" y="50" width="218" height="190" rx="12" fill="#21364a" stroke="#719ebc"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#f3f6f9">
+    <g font-size="16"><text x="147" y="82">1. Запуск</text><text x="420" y="82">2. Healthcheck</text><text x="693" y="82">3. Клиент</text></g>
+    <g font-size="24" font-weight="600"><text x="147" y="136">web</text><text x="420" y="136">healthy</text><text x="693" y="136">client</text></g>
+    <g font-size="15" fill="#ccdae8"><text x="147" y="169">HTTP :8080</text><text x="420" y="169">127.0.0.1:8080</text><text x="693" y="169">http://web:8080</text><text x="147" y="203">Running ≠ ready</text><text x="420" y="203">Проверка успешна</text><text x="693" y="203">Ответ atlas-ready</text></g>
+    <text x="420" y="272" font-size="15" fill="#a5bacd">Внутренняя сеть проекта · нет опубликованных портов</text>
+  </g>
+  <g stroke="#c1d9e8" stroke-width="2.5" fill="#c1d9e8"><path d="M259 146H300"/><path d="M301 146l-9-5v10z"/><path d="M532 146H573"/><path d="M574 146l-9-5v10z"/></g>
+</svg>
