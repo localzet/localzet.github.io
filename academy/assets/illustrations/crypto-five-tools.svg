@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="354" viewBox="0 0 840 354" role="img" aria-labelledby="title desc">
+  <title id="title">Разные криптографические задачи</title>
+  <desc id="desc">Пять строк от сообщения к результату: Base64 обратим без ключа, SHA-256 вычисляет отпечаток, HMAC проверяется общим секретом, цифровая подпись проверяется публичным ключом, AEAD скрывает и защищает сообщение.</desc>
+  <rect x="1" y="1" width="838" height="352" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#172554">
+    <text x="420" y="32" font-size="21" font-weight="700">Выбираем механизм по задаче</text>
+    <g font-size="14" text-anchor="start">
+      <rect x="22" y="50" width="796" height="48" rx="10" fill="#fff" stroke="#cbd5e1"/><text x="38" y="79" font-weight="700">Base64</text><text x="206" y="79">байты → текст</text><text x="496" y="79">обратно без секрета</text>
+      <rect x="22" y="108" width="796" height="48" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="38" y="137" font-weight="700">SHA-256</text><text x="206" y="137">байты → отпечаток</text><text x="496" y="137">доверенный ожидаемый хеш</text>
+      <rect x="22" y="166" width="796" height="48" rx="10" fill="#e0e7ff" stroke="#a5b4fc"/><text x="38" y="195" font-weight="700">HMAC</text><text x="206" y="195">байты + ключ → тег</text><text x="496" y="195">общий секрет для проверки</text>
+      <rect x="22" y="224" width="796" height="48" rx="10" fill="#dcfce7" stroke="#86efac"/><text x="38" y="253" font-weight="700">Подпись</text><text x="206" y="253">байты + закрытый ключ</text><text x="496" y="253">проверка открытым ключом</text>
+      <rect x="22" y="282" width="796" height="48" rx="10" fill="#fef3c7" stroke="#f59e0b"/><text x="38" y="311" font-weight="700">AEAD</text><text x="206" y="311">байты + ключ + nonce</text><text x="496" y="311">скрытие и целостность</text>
+    </g>
+  </g>
+</svg>
