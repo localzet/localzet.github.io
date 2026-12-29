@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 const base=new URL('../',import.meta.url), load=p=>readFileSync(new URL(p,base),'utf8');
 const window={addEventListener(){},scrollTo(){},matchMedia:()=>({matches:false}),ATLAS_THEME:{current:()=>"dark"}};
 const root={innerHTML:'',querySelector:()=>null,querySelectorAll:()=>[]};const listeners={};const location={hash:'#/'};const state={};
@@ -24,4 +24,6 @@ const texts=D.lessons.flatMap(l=>[l.body,L.junior[l.id]?.body||"",L.advanced[l.i
 for(const body of texts)for(const m of body.matchAll(/\[([^\]]+)\]\(atlas:([a-z0-9-]+)\)/g)){assert(D.lessons.some(l=>l.id===m[2]),m[2]);crosslinks++;}assert(crosslinks>=5);
 html=go('#/lesson/docker-isolation/middle');assert(html.includes('class="atlas-term-link" href="#/lesson/linux-cgroups/'));assert(html.includes('href="#/lesson/linux-seccomp-landlock/senior"'));
 html=go('#/lesson/linux-seccomp-landlock/senior');assert(html.includes('href="#/lesson/linux-tracing/senior"'));
+html=go('#/lesson/linux-tracing/senior');assert(html.includes('class="atlas-illustration"'));assert(html.includes('assets/illustrations/linux-ebpf-path.svg'));assert(html.includes('href="#/lesson/linux-elf/'));assert(html.includes('Verifier'));
+for(const body of texts)for(const m of body.matchAll(/^!\[[^\]]+\]\(\.\/assets\/illustrations\/([a-z0-9-]+\.svg)\)$/gm)){assert(existsSync(new URL('assets/illustrations/'+m[1],base)),m[1]);}
 console.log(`PASS: ${routes} real course-level routes, home, subject navigation, progress and level separation (VM, not browser)`);
