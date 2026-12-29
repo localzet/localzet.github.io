@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="370" viewBox="0 0 920 370" role="img" aria-labelledby="title desc">
+  <title id="title">От просьбы к проверяемому результату</title>
+  <desc id="desc">Цель, контекст и ограничения передаются агенту. После реализации тесты и просмотр diff дают доказательства; если есть ошибка, уточняем задачу или исправляем код.</desc>
+  <rect x="1" y="1" width="918" height="368" rx="24" fill="#101a22" stroke="#334552" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="#eaf4f5">
+    <text x="34" y="39" font-size="22" font-weight="700">Где появляется доказательство</text>
+    <g fill="#20333f" stroke="#577581">
+      <rect x="34" y="70" width="246" height="109" rx="14"/>
+      <rect x="337" y="70" width="246" height="109" rx="14"/>
+      <rect x="640" y="70" width="246" height="109" rx="14"/>
+    </g>
+    <g font-weight="700" fill="#94dce1">
+      <text x="52" y="102">1. Задание</text><text x="355" y="102">2. Агент</text><text x="658" y="102">3. Приёмка</text>
+    </g>
+    <g font-size="16">
+      <text x="52" y="130">Цель + контекст + границы</text>
+      <text x="52" y="154">«Только свои заметки»</text>
+      <text x="355" y="130">Читает код, меняет фильтр</text>
+      <text x="355" y="154">Возвращает diff и тесты</text>
+      <text x="658" y="130">Чужая запись исключена?</text>
+      <text x="658" y="154">Тест реально выполнен?</text>
+    </g>
+    <path d="M280 124H325 M583 124H628" stroke="#80cfd3" stroke-width="3" fill="none"/>
+    <path d="M325 124l-10-6v12z M628 124l-10-6v12z" fill="#80cfd3"/>
+    <rect x="640" y="208" width="246" height="62" rx="11" fill="#1d382e" stroke="#70b58e"/>
+    <text x="658" y="245" fill="#b9f4ce" font-weight="700">PASS: проверено</text>
+    <path d="M763 179V201" stroke="#70b58e" stroke-width="3"/><path d="M763 201l-6-10h12z" fill="#70b58e"/>
+    <rect x="337" y="208" width="246" height="62" rx="11" fill="#3c2b21" stroke="#d7a073"/>
+    <text x="355" y="245" fill="#f3c898" font-weight="700">FAIL: выяснить причину</text>
+    <path d="M640 195H597V239H584 M460 208V189" stroke="#d7a073" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+    <path d="M584 239l10-6v12z M460 189l-6 10h12z" fill="#d7a073"/>
+    <text x="34" y="311" font-size="15" fill="#a9c2ca">Отчёт без тестов — утверждение. Точный тест и проверенный diff — evidence.</text>
+    <text x="34" y="339" font-size="15" fill="#a9c2ca">Ошибка не означает, что надо менять модель: сначала проверьте контракт и конкретную гипотезу.</text>
+  </g>
+</svg>
