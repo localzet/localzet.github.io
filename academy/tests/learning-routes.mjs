@@ -35,6 +35,7 @@ for(const level of ['junior','middle']){html=go('#/lesson/devops-observability/'
 for(const level of ['junior','middle']){html=go('#/lesson/devops-cicd/'+level);assert(html.includes('devops-cicd-artifact.svg'));assert(html.includes('modified artifact: HASH MISMATCH'));assert(html.includes('href="#/lesson/docker-health/'));}
 for(const body of texts)for(const m of body.matchAll(/^!\[[^\]]+\]\(\.\/assets\/illustrations\/([a-z0-9-]+\.svg)\)$/gm)){assert(existsSync(new URL('assets/illustrations/'+m[1],base)),m[1]);}
 for(const level of ['junior','middle']){html=go('#/lesson/ai-multiagent/'+level);assert(html.includes('ai-multiagent-worktrees.svg'));assert(html.includes('href="#/lesson/git-worktree-lab/'));assert(html.includes('INTEGRATION: PASS'));}
+for(const level of ['junior','middle']){html=go('#/lesson/ai-quality/'+level);assert(html.includes('ai-quality-gates.svg'));assert(html.includes('detected known defects: 3/3'));assert(html.includes('href="#/lesson/ai-instructions/'));}
 // The TOC is built from rendered headings, not headings inside fenced examples.
 const fixture=D.lessons.find(l=>l.id==='docker-networking'),original=fixture.body;
 fixture.body='## Повтор\n\n```bash\n## Комментарий в коде\n```\n\n### Повтор\n\n  ## Вложенный заголовок\n\n## Повтор-2\n\n## Повтор';
