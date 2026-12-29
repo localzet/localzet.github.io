@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="420" viewBox="0 0 840 420" role="img" aria-labelledby="title desc">
+  <title id="title">Биты, знаковая интерпретация и порядок байтов</title>
+  <desc id="desc">Байт 00001101: веса 8, 4 и 1 дают 13. Байт FF означает 255 без знака или минус 1 в дополнительном коде. У числа 12345678 байты по возрастанию адресов 78 56 34 12 little-endian, 12 34 56 78 big-endian.</desc>
+  <rect x="1" y="1" width="838" height="418" rx="18" fill="#132331" stroke="#456179"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#eaf4fc">
+    <text x="420" y="30" font-size="17" font-weight="700">Байт 00001101 = 13 = 0x0D</text>
+    <g font-size="12" fill="#b9cddd"><text x="112" y="55">128</text><text x="200" y="55">64</text><text x="288" y="55">32</text><text x="376" y="55">16</text><text x="464" y="55">8</text><text x="552" y="55">4</text><text x="640" y="55">2</text><text x="728" y="55">1</text></g>
+    <g stroke="#6b879b" fill="#283f54">
+      <rect x="76" y="64" width="72" height="48" rx="7"/><rect x="164" y="64" width="72" height="48" rx="7"/><rect x="252" y="64" width="72" height="48" rx="7"/><rect x="340" y="64" width="72" height="48" rx="7"/><rect x="604" y="64" width="72" height="48" rx="7"/>
+    </g>
+    <g stroke="#65c7bb" fill="#163d40"><rect x="428" y="64" width="72" height="48" rx="7"/><rect x="516" y="64" width="72" height="48" rx="7"/><rect x="692" y="64" width="72" height="48" rx="7"/></g>
+    <g font-size="20" font-weight="700"><text x="112" y="95">0</text><text x="200" y="95">0</text><text x="288" y="95">0</text><text x="376" y="95">0</text><text x="464" y="95">1</text><text x="552" y="95">1</text><text x="640" y="95">0</text><text x="728" y="95">1</text></g>
+    <rect x="164" y="132" width="512" height="58" rx="9" fill="#283f54" stroke="#9cb1c4"/>
+    <text x="420" y="154" font-size="16" font-weight="700">11111111 / FF — одни и те же биты</text><text x="420" y="177" font-size="14">unsigned: 255 · signed (two's complement): −1</text>
+    <text x="420" y="221" font-size="16" font-weight="700">Значение 0x12345678 в памяти</text>
+    <g font-size="12" fill="#b9cddd"><text x="281" y="248">0x1000</text><text x="417" y="248">0x1001</text><text x="553" y="248">0x1002</text><text x="689" y="248">0x1003</text></g>
+    <text x="112" y="283" font-size="14" font-weight="700">little-endian</text><text x="112" y="343" font-size="14" font-weight="700">big-endian</text>
+    <g fill="#274561" stroke="#91beed"><rect x="229" y="257" width="104" height="42" rx="7"/><rect x="365" y="257" width="104" height="42" rx="7"/><rect x="501" y="257" width="104" height="42" rx="7"/><rect x="637" y="257" width="104" height="42" rx="7"/><rect x="229" y="317" width="104" height="42" rx="7"/><rect x="365" y="317" width="104" height="42" rx="7"/><rect x="501" y="317" width="104" height="42" rx="7"/><rect x="637" y="317" width="104" height="42" rx="7"/></g>
+    <g font-size="20" font-weight="700"><text x="281" y="284">78</text><text x="417" y="284">56</text><text x="553" y="284">34</text><text x="689" y="284">12</text><text x="281" y="344">12</text><text x="417" y="344">34</text><text x="553" y="344">56</text><text x="689" y="344">78</text></g>
+    <text x="420" y="393" font-size="13" fill="#b9cddd">Адреса растут вправо; внутри байта порядок битов не меняется.</text>
+  </g>
+</svg>
