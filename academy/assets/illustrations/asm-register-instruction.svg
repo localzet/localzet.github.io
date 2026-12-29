@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+  <title id="title">От инструкции к байтам и регистрам</title>
+  <desc id="desc">MOV EAX,1 кодируется B8 01 00 00 00. RAX имеет 64 бита, EAX младшие 32, AX младшие 16, AL младшие 8. Запись EAX очищает старшую половину RAX.</desc>
+  <rect x="1" y="1" width="758" height="338" rx="18" fill="#101a2b" stroke="#334966"/>
+  <g font-family="system-ui,sans-serif" fill="#eaf3ff" font-size="16">
+    <text x="30" y="41" font-size="23" font-weight="700">Инструкция → машинные байты</text>
+    <rect x="30" y="61" width="230" height="58" rx="9" fill="#1e334b"/><text x="145" y="96" text-anchor="middle" font-family="monospace" font-size="22">mov eax, 1</text>
+    <text x="291" y="96" font-size="27" fill="#6ce2dc">→</text>
+    <g font-family="monospace" font-size="22" text-anchor="middle">
+      <rect x="340" y="61" width="65" height="58" rx="8" fill="#12505b"/><text x="372" y="96">B8</text>
+      <rect x="414" y="61" width="315" height="58" rx="8" fill="#273b56"/>
+      <text x="454" y="96">01</text><text x="532" y="96">00</text><text x="610" y="96">00</text><text x="688" y="96">00</text>
+    </g>
+    <text x="342" y="139" fill="#91dcd9" font-size="13">операция</text><text x="414" y="139" fill="#bdcde0" font-size="13">число 1: младший байт первым</text>
+    <text x="30" y="182" font-size="23" font-weight="700">RAX — 64 бита, один регистр</text>
+    <rect x="30" y="200" width="700" height="44" rx="8" fill="#2c3b4e" stroke="#7e8da3"/>
+    <path d="M380 200V244 M555 200V244 M642.5 200V244" stroke="#839db1" stroke-width="2"/>
+    <rect x="380" y="200" width="350" height="44" rx="5" fill="#12505b"/>
+    <rect x="555" y="204" width="175" height="36" rx="4" fill="#176b70"/>
+    <rect x="642.5" y="207" width="87.5" height="30" rx="3" fill="#238b86"/>
+    <text x="205" y="227" text-anchor="middle">старшие 32: обнуляются</text>
+    <text x="467" y="227" text-anchor="middle">EAX</text><text x="598" y="227" text-anchor="middle">AX</text><text x="686" y="227" text-anchor="middle">AL</text>
+    <g fill="#a3b7cd" font-size="13"><text x="30" y="263">бит 63</text><text x="380" y="263">31</text><text x="555" y="263">15</text><text x="642" y="263">7</text><text x="720" y="263">0</text></g>
+    <text x="30" y="304" font-size="16" fill="#91dcd9">MOV EAX, 1 → RAX = 0x0000000000000001</text>
+  </g>
+</svg>

@@ -37,6 +37,7 @@ for(const body of texts)for(const m of body.matchAll(/^!\[[^\]]+\]\(\.\/assets\/
 for(const level of ['junior','middle']){html=go('#/lesson/ai-multiagent/'+level);assert(html.includes('ai-multiagent-worktrees.svg'));assert(html.includes('href="#/lesson/git-worktree-lab/'));assert(html.includes('INTEGRATION: PASS'));}
 for(const level of ['junior','middle']){html=go('#/lesson/ai-quality/'+level);assert(html.includes('ai-quality-gates.svg'));assert(html.includes('detected known defects: 3/3'));assert(html.includes('href="#/lesson/ai-instructions/'));}
 for(const level of ['junior','middle']){html=go('#/lesson/asm-binary/'+level);assert(html.includes('asm-bits-endian.svg'));assert(html.includes('255+1: 00 CF=1 OF=0'));assert(!html.includes('/tmp/atlas-bytes.bin'));}html=go('#/lesson/asm-binary/middle');assert(html.includes('href="#/lesson/asm-functions/'));
+for(const level of ['junior','middle']){html=go('#/lesson/asm-first/'+level);assert(html.includes('asm-register-instruction.svg'));assert(html.includes('exit=42'));assert(html.includes('href="#/lesson/asm-binary/'));}
 // The TOC is built from rendered headings, not headings inside fenced examples.
 const fixture=D.lessons.find(l=>l.id==='docker-networking'),original=fixture.body;
 fixture.body='## Повтор\n\n```bash\n## Комментарий в коде\n```\n\n### Повтор\n\n  ## Вложенный заголовок\n\n## Повтор-2\n\n## Повтор';

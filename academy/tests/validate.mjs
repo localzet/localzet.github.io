@@ -32,7 +32,7 @@ let model=labs.gitInitial(); for(const action of ['edit','add','edit','commit'])
 assert.equal(model.head,'V1');assert.equal(model.work,'V2');assert.equal(labs.gitStatus(model),' M');
 let tcp=labs.tcpStep({},'reset');tcp=labs.tcpStep(tcp,'next');tcp=labs.tcpStep(tcp,'drop');assert(tcp.lost);tcp=labs.tcpStep(tcp,'next');assert.equal(tcp.step,1);assert(!tcp.lost);for(let i=0;i<6;i++)tcp=labs.tcpStep(tcp,'next');assert.equal(tcp.step,7);
 for (const path of ['editorial.js', 'reference.js', 'levels.js', 'figures.js']) new vm.Script(load(path), {filename:path}).runInNewContext({window:win});
-for(const path of ['subjects/programming.js','subjects/linux-admin.js','subjects/linux-memory.js','subjects/linux-boot.js','subjects/linux-security.js','subjects/linux-kernel.js','subjects/linux-projects.js','subjects/linux-review.js','subjects/git-foundations.js','subjects/git-internals.js','subjects/git-branching.js','subjects/git-recovery.js','subjects/git-remotes-lab.js','subjects/git-team.js','subjects/git-teaching-pilot.js','subjects/git-teaching-start.js','subjects/git-teaching-history.js','subjects/git-teaching-branches.js','subjects/git-teaching-merge.js','subjects/git-teaching-remotes.js','subjects/git-teaching-safety.js','subjects/git-teaching-reset.js','subjects/git-junior-project.js','subjects/git-teaching-objects.js','subjects/git-teaching-index.js','subjects/git-teaching-rewrite.js','subjects/git-teaching-diagnostics.js','subjects/git-teaching-release.js','subjects/git-teaching-dependencies.js','subjects/git-middle-project.js','subjects/git-teaching-review.js','subjects/git-teaching-storage.js','subjects/git-teaching-worktrees.js','subjects/git-teaching-transport.js','subjects/git-teaching-maintenance.js','subjects/git-senior-project.js','subjects/git-teaching-audit.js','subjects/linux-teaching-start.js','subjects/linux-tracing-explained.js','subjects/docker-teaching-start.js','subjects/docker-teaching.js','subjects/docker-networking-explained.js','subjects/docker-persistence-explained.js','subjects/docker-diagnostics-explained.js','subjects/docker-compose-explained.js','subjects/docker-health-explained.js','subjects/devops-slo-explained.js','subjects/devops-observability-explained.js','subjects/devops-cicd-explained.js','subjects/ai-task-explained.js','subjects/ai-instructions-explained.js','subjects/ai-multiagent-explained.js','subjects/ai-quality-explained.js','subjects/asm-binary-explained.js','articles.js'])new vm.Script(load(path),{filename:path}).runInNewContext({window:win});
+for(const path of ['subjects/programming.js','subjects/linux-admin.js','subjects/linux-memory.js','subjects/linux-boot.js','subjects/linux-security.js','subjects/linux-kernel.js','subjects/linux-projects.js','subjects/linux-review.js','subjects/git-foundations.js','subjects/git-internals.js','subjects/git-branching.js','subjects/git-recovery.js','subjects/git-remotes-lab.js','subjects/git-team.js','subjects/git-teaching-pilot.js','subjects/git-teaching-start.js','subjects/git-teaching-history.js','subjects/git-teaching-branches.js','subjects/git-teaching-merge.js','subjects/git-teaching-remotes.js','subjects/git-teaching-safety.js','subjects/git-teaching-reset.js','subjects/git-junior-project.js','subjects/git-teaching-objects.js','subjects/git-teaching-index.js','subjects/git-teaching-rewrite.js','subjects/git-teaching-diagnostics.js','subjects/git-teaching-release.js','subjects/git-teaching-dependencies.js','subjects/git-middle-project.js','subjects/git-teaching-review.js','subjects/git-teaching-storage.js','subjects/git-teaching-worktrees.js','subjects/git-teaching-transport.js','subjects/git-teaching-maintenance.js','subjects/git-senior-project.js','subjects/git-teaching-audit.js','subjects/linux-teaching-start.js','subjects/linux-tracing-explained.js','subjects/docker-teaching-start.js','subjects/docker-teaching.js','subjects/docker-networking-explained.js','subjects/docker-persistence-explained.js','subjects/docker-diagnostics-explained.js','subjects/docker-compose-explained.js','subjects/docker-health-explained.js','subjects/devops-slo-explained.js','subjects/devops-observability-explained.js','subjects/devops-cicd-explained.js','subjects/ai-task-explained.js','subjects/ai-instructions-explained.js','subjects/ai-multiagent-explained.js','subjects/ai-quality-explained.js','subjects/asm-binary-explained.js','subjects/asm-first-explained.js','articles.js'])new vm.Script(load(path),{filename:path}).runInNewContext({window:win});
 new vm.Script(load('assets/teaching.js'),{filename:'assets/teaching.js'}).runInNewContext({window:win});
 new vm.Script(load('assets/teaching-start.js'),{filename:'assets/teaching-start.js'}).runInNewContext({window:win});
 new vm.Script(load('assets/teaching-history.js'),{filename:'assets/teaching-history.js'}).runInNewContext({window:win});
@@ -324,4 +324,21 @@ if(process.platform==='linux' && process.arch==='x64' && spawnSync('cc',['--vers
   console.log('PASS: native x86-64 ADD/SETC/SETO flags match model');
 }else{
   console.log('SKIP: native x86-64 flag exercise requires Linux x86-64 and C compiler');
+}
+
+const asmFirst=win.ATLAS_DATA.lessons.find(l=>l.id==='asm-first').body;
+const elfExample=asmFirst.match(/~~~bash\n([\s\S]+?)\n~~~/)?.[1];
+assert(elfExample);
+assert.equal(spawnSync('bash',['-n'],{input:elfExample,encoding:'utf8',timeout:3000}).status,0);
+if(process.platform==='linux' && process.arch==='x64' && ['as','ld','objdump','readelf'].every(cmd=>spawnSync(cmd,['--version'],{encoding:'utf8',timeout:3000}).status===0)){
+  const elfRun=spawnSync('bash',['-c',elfExample],{encoding:'utf8',timeout:15000});
+  assert.equal(elfRun.status,0,elfRun.stderr);
+  assert(elfRun.stdout.includes('ELF64'));
+  assert(/b8 01 00 00 00\s+mov\s+eax,0x1/i.test(elfRun.stdout));
+  assert(/0f 05\s+syscall/i.test(elfRun.stdout));
+  assert(elfRun.stdout.includes('R_X86_64_PC32'));
+  assert(elfRun.stdout.trim().endsWith('Atlas\nexit=42'));
+  console.log('PASS: actual GNU as/ld ELF, instruction bytes, relocation, register alias and exit');
+}else{
+  console.log('SKIP: native ELF exercise requires Linux x86-64 and GNU binutils');
 }
