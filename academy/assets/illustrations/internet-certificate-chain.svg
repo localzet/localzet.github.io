@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="300" viewBox="0 0 840 300" role="img" aria-labelledby="title desc">
+  <title id="title">Три сертификата и источник доверия</title>
+  <desc id="desc">Сайт предъявляет конечный сертификат и промежуточный CA. Клиент проверяет подписи до корня, которому заранее доверяет. Имя, срок и назначение конечного сертификата проверяются отдельно.</desc>
+  <rect x="1" y="1" width="838" height="298" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#172554">
+    <text x="420" y="32" font-size="21" font-weight="700">Сайт не выбирает, кому доверяет клиент</text>
+    <rect x="32" y="57" width="234" height="95" rx="12" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="149" y="82" font-size="17" font-weight="700">Leaf</text>
+    <text x="149" y="105" font-size="15">atlas.test · serverAuth</text>
+    <text x="149" y="130" font-size="13">Открытый ключ сервиса</text>
+    <rect x="303" y="57" width="234" height="95" rx="12" fill="#e0e7ff" stroke="#a5b4fc"/>
+    <text x="420" y="82" font-size="17" font-weight="700">Intermediate CA</text>
+    <text x="420" y="105" font-size="15">CA: TRUE · pathlen: 0</text>
+    <text x="420" y="130" font-size="13">Подписывает leaf</text>
+    <rect x="574" y="57" width="234" height="95" rx="12" fill="#dcfce7" stroke="#86efac"/>
+    <text x="691" y="82" font-size="17" font-weight="700">Root CA</text>
+    <text x="691" y="105" font-size="15">Доверенный якорь</text>
+    <text x="691" y="130" font-size="13">Настройки клиента</text>
+    <path d="M266 105H298L289 98M298 105L289 112M537 105H569L560 98M569 105L560 112" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="420" y="178" font-size="14">Клиент проверяет подписи и ограничения по всей цепочке →</text>
+    <rect x="32" y="197" width="405" height="65" rx="10" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="234" y="221" font-size="15" font-weight="700" fill="#92400e">Проверить также конечный сертификат</text>
+    <text x="234" y="245" font-size="14" fill="#92400e">Имя в SAN · срок · назначение</text>
+    <rect x="458" y="197" width="350" height="65" rx="10" fill="#fff" stroke="#94a3b8"/>
+    <text x="633" y="221" font-size="15" font-weight="700">Доверие задаётся заранее</text>
+    <text x="633" y="245" font-size="14">Не самоподписанностью и не сетью</text>
+    <text x="420" y="284" font-size="12">Закрытые ключи не входят в сертификаты. Проверка отзыва и политика приложения — отдельные условия.</text>
+  </g>
+</svg>
