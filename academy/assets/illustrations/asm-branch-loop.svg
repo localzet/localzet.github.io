@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-labelledby="title desc">
+  <title id="title">Условное ветвление и цикл</title><desc id="desc">Сравнение FF и 01 даёт signed меньше, unsigned больше. Цикл суммы N проверяет границу и ноль, затем добавляет счётчик, уменьшает его и повторяется до нуля.</desc>
+  <rect x="1" y="1" width="758" height="358" rx="18" fill="#101a2b" stroke="#334966"/>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#76d5d0"/></marker></defs>
+  <g fill="#eaf3ff" font-family="system-ui,sans-serif" font-size="16"><text x="28" y="39" font-size="22" font-weight="700">Один CMP, два смысла</text>
+  <rect x="28" y="62" width="300" height="48" rx="8" fill="#24354c"/><text x="178" y="92" text-anchor="middle" font-family="monospace" font-size="20">CMP FF, 01</text>
+  <path d="M178 112V127M178 127H89V145M178 127H264V145" fill="none" stroke="#76d5d0" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="28" y="149" width="138" height="67" rx="8" fill="#12505b"/><text x="97" y="174" text-anchor="middle">со знаком</text><text x="97" y="200" text-anchor="middle" font-weight="700">−1 &lt; 1</text>
+  <rect x="190" y="149" width="138" height="67" rx="8" fill="#273b56"/><text x="259" y="174" text-anchor="middle">без знака</text><text x="259" y="200" text-anchor="middle" font-weight="700">255 &gt; 1</text>
+  <text x="28" y="246" fill="#b9c9dd">JL — истина, JB — ложь</text><text x="28" y="278" fill="#b9c9dd">Байты не изменились.</text>
+  <path d="M356 25V335" stroke="#3c5269"/>
+  <text x="382" y="39" font-size="22" font-weight="700">Цикл суммы 1…N</text>
+  <rect x="430" y="62" width="240" height="42" rx="8" fill="#273b56"/><text x="550" y="89" text-anchor="middle">0 ≤ N ≤ 1000?</text>
+  <path d="M550 104V124" stroke="#76d5d0" stroke-width="2" marker-end="url(#arrow)"/><text x="570" y="122" font-size="12">да</text>
+  <rect x="430" y="128" width="240" height="42" rx="8" fill="#12505b"/><text x="550" y="155" text-anchor="middle">счётчик = 0?</text>
+  <path d="M670 149H720V291H670" stroke="#76d5d0" stroke-width="2" fill="none" marker-end="url(#arrow)"/><text x="681" y="140" font-size="12">да</text>
+  <path d="M550 170V190" stroke="#76d5d0" stroke-width="2" marker-end="url(#arrow)"/><text x="570" y="187" font-size="12">нет</text>
+  <rect x="430" y="194" width="240" height="54" rx="8" fill="#273b56"/><text x="550" y="218" text-anchor="middle">прибавить счётчик</text><text x="550" y="238" text-anchor="middle">уменьшить его</text>
+  <path d="M430 221H400V149H430" stroke="#76d5d0" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <rect x="430" y="274" width="240" height="42" rx="8" fill="#12505b"/><text x="550" y="301" text-anchor="middle">вернуть сумму</text>
+  <text x="382" y="338" fill="#b9c9dd" font-size="12">Вне диапазона — отказ до начала цикла.</text></g>
+</svg>
