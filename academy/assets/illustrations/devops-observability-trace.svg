@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title description">
+  <title id="title">Трассировка медленного запроса</title>
+  <desc id="description">Запрос длится 900 миллисекунд, API с 20 до 890, ожидание соединения с 40 до 740, SQL с 745 до 845. Длительности вложенных операций не прибавляются к родителю.</desc>
+  <rect x="10" y="10" width="820" height="320" rx="18" fill="#121c29"/>
+  <g font-family="system-ui,sans-serif" fill="#eaf0f6" font-size="15">
+    <text x="34" y="45" font-size="20" font-weight="600">Trace demo-42 · условный пример</text>
+    <g fill="#bacbda" text-anchor="middle" font-size="13"><text x="190" y="77">0</text><text x="390" y="77">300</text><text x="590" y="77">600</text><text x="790" y="77">900 мс</text></g>
+    <g stroke="#475766" stroke-dasharray="3 5"><path d="M190 82V270M390 82V270M590 82V270M790 82V270"/></g>
+    <text x="34" y="117">Запрос</text><rect x="190" y="92" width="600" height="36" rx="7" fill="#294968"/><text x="490" y="115" text-anchor="middle">900 мс</text>
+    <text x="34" y="161">↳ API</text><rect x="203" y="136" width="580" height="36" rx="7" fill="#245b51"/><text x="493" y="159" text-anchor="middle">870 мс</text>
+    <text x="34" y="205">↳ Ожидание БД</text><rect x="217" y="180" width="467" height="36" rx="7" fill="#a07441"/><text x="450" y="203" text-anchor="middle">700 мс</text>
+    <text x="34" y="249">↳ SQL</text><rect x="687" y="224" width="67" height="36" rx="7" fill="#245b51"/><text x="720" y="247" text-anchor="middle" font-size="12">100</text>
+    <text x="34" y="291" fill="#c1d0dd">Дочерние операции не прибавляются к общей длительности.</text>
+    <text x="34" y="312" fill="#c1d0dd">Гипотеза: проверить очередь и использование соединений.</text>
+  </g>
+</svg>
