@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 366" role="img" aria-labelledby="title desc">
+  <title id="title">Кадр стека x86-64 после SUB RSP, 16</title>
+  <desc id="desc">Сверху адрес возврата RBP плюс 8, затем сохранённый RBP, затем данные a и b по RBP минус 8 и минус 16. RSP указывает на b. Стек растёт к меньшим адресам.</desc>
+  <rect x="1" y="1" width="758" height="364" rx="18" fill="#101a2b" stroke="#334966"/>
+  <g font-family="system-ui,sans-serif" fill="#eaf3ff" font-size="16">
+    <text x="28" y="39" font-size="22" font-weight="700">Кадр видим по одному адресу — RBP</text>
+    <text x="28" y="66" fill="#b9c9dd">Условный пример: четыре ячейки по 8 байт</text>
+    <g text-anchor="middle">
+      <rect x="250" y="88" width="280" height="53" rx="8" fill="#273b56"/>
+      <text x="390" y="120">Адрес возврата</text>
+      <rect x="250" y="144" width="280" height="53" rx="8" fill="#273b56"/>
+      <text x="390" y="176">Сохранённый RBP</text>
+      <rect x="250" y="200" width="280" height="53" rx="8" fill="#12505b" stroke="#76d5d0"/>
+      <text x="390" y="232">Локальная a = 13</text>
+      <rect x="250" y="256" width="280" height="53" rx="8" fill="#12505b" stroke="#76d5d0"/>
+      <text x="390" y="288">Локальная b = 5</text>
+    </g>
+    <g font-family="monospace" text-anchor="end">
+      <text x="230" y="120">RBP+8</text><text x="230" y="176">RBP</text>
+      <text x="230" y="232">RBP-8</text><text x="230" y="288">RBP-16</text>
+    </g>
+    <path d="M99 100V299m-7-10 7 11 7-11" stroke="#76d5d0" fill="none" stroke-width="2"/>
+    <text x="29" y="320" fill="#b9c9dd" font-size="12">меньше адрес</text>
+    <path d="M650 170H543m10-6-10 6 10 6M650 282H543m10-6-10 6 10 6" stroke="#76d5d0" fill="none" stroke-width="2"/>
+    <text x="657" y="175" font-weight="700" fill="#76d5d0">RBP</text>
+    <text x="657" y="287" font-weight="700" fill="#76d5d0">RSP</text>
+    <text x="250" y="342" font-size="14" fill="#b9c9dd">Бирюзовая область принадлежит текущему вызову.</text>
+  </g>
+</svg>
