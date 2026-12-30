@@ -55,3 +55,5 @@ assert(html.includes('class="current" aria-current="page"'));
 assert(html.includes('class="toc-depth-3"'));
 fixture.body=original;
 console.log(`PASS: ${routes} real course-level routes, home, subject navigation, progress and level separation (VM, not browser)`);
+
+html=go('#/lesson/arch-testing/junior');assert(html.includes('arch-junior-test.svg'));assert(html.includes('href="#/lesson/arch-contracts/'));

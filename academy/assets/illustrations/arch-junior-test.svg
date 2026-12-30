@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="280" viewBox="0 0 760 280" role="img" aria-labelledby="title desc">
+<title id="title">Тест: вход, действие, сравнение</title><desc id="desc">Три обеда передаются функции расчёта. Полученный результат сравнивается с независимо записанным ожиданием 240 рублей. Совпадение означает успех конкретной проверки; различие означает ошибку.</desc>
+<rect width="760" height="280" rx="20" fill="#152332"/>
+<g font-family="sans-serif" fill="#edf8ff" font-size="16"><text x="32" y="38" font-size="21" font-weight="bold">Три шага теста</text>
+<rect x="30" y="82" width="180" height="103" rx="13" fill="#294556"/><text x="49" y="111" fill="#badce5">1. Подготовить</text><text x="49" y="142">Количество: 3</text><text x="49" y="167">Ожидаем: 240</text>
+<rect x="260" y="82" width="200" height="103" rx="13" fill="#203c45" stroke="#7ee7d3" stroke-width="2"/><text x="279" y="111" fill="#7ee7d3">2. Выполнить</text><text x="279" y="142">total(3)</text><text x="279" y="167">Получили: 240</text>
+<rect x="510" y="82" width="220" height="103" rx="13" fill="#24605b"/><text x="530" y="111" font-weight="bold">3. Сравнить</text><text x="530" y="142">240 = 240</text><text x="530" y="167">Проверка пройдена</text>
+<path d="M216 134h37m-9-8 9 8-9 8M466 134h37m-9-8 9 8-9 8" stroke="#bce9e9" stroke-width="3" fill="none"/>
+<text x="32" y="238" fill="#badce5">Если ожидание и результат отличаются — тест сообщает об ошибке.</text></g></svg>
