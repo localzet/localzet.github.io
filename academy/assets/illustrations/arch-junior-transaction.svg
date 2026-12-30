@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="280" viewBox="0 0 760 280" role="img" aria-labelledby="title desc">
+<title id="title">Транзакция: подтверждение или отмена</title><desc id="desc">Состояние до операции, две связанные записи в открытой транзакции, затем либо подтверждённое новое состояние, либо исходное состояние после отмены.</desc>
+<rect width="760" height="280" rx="20" fill="#152332"/>
+<g font-family="sans-serif" fill="#edf8ff" font-size="16"><text x="35" y="35" font-size="21" font-weight="bold">Две записи, одно решение</text>
+<rect x="30" y="91" width="145" height="81" rx="12" fill="#294556"/><text x="54" y="123">До операции</text><text x="51" y="148" fill="#badce5">Книга в наличии</text>
+<rect x="225" y="69" width="252" height="128" rx="14" fill="#203c45" stroke="#7ee7d3" stroke-width="2"/><text x="246" y="94" fill="#7ee7d3">BEGIN</text><text x="246" y="128">1. Книга выдана</text><text x="246" y="158">2. Читатель записан</text><text x="246" y="183" fill="#badce5">Ещё не подтверждено</text>
+<rect x="535" y="66" width="194" height="75" rx="12" fill="#24605b"/><text x="552" y="95" font-weight="bold">COMMIT</text><text x="552" y="121">Обе записи остаются</text>
+<rect x="535" y="169" width="194" height="75" rx="12" fill="#665347"/><text x="552" y="198" font-weight="bold">ROLLBACK</text><text x="552" y="224">Исходное состояние</text>
+<path d="M183 131h33m-8-7 8 7-8 7M483 121l44-18-10-2m10 2-6 7M483 161l44 46-2-10m2 10-10-2" stroke="#bce9e9" stroke-width="3" fill="none"/></g></svg>
