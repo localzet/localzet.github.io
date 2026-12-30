@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="320" viewBox="0 0 840 320" role="img" aria-labelledby="title desc">
+  <title id="title">Цифровая подпись: доверие к открытому ключу</title>
+  <desc id="desc">Закрытый ключ подписывает документ, получатель получает документ и подпись и проверяет их заранее доверенным открытым ключом. Подмена ключа может дать математически верную подпись другого автора; повтор тоже требует отдельной проверки.</desc>
+  <rect x="1" y="1" width="838" height="318" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#172554">
+    <text x="420" y="32" font-size="21" font-weight="700">Подпись ≠ доверие к любому ключу</text>
+    <rect x="24" y="56" width="240" height="104" rx="12" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="144" y="84" font-size="16" font-weight="700">Подписывающий</text>
+    <text x="144" y="108" font-size="13">документ + закрытый ключ</text><text x="144" y="134" font-size="13">ключ остаётся у владельца</text>
+    <rect x="296" y="56" width="248" height="104" rx="12" fill="#e0e7ff" stroke="#a5b4fc"/>
+    <text x="420" y="84" font-size="16" font-weight="700">Передача</text><text x="420" y="108" font-size="13">точные байты документа</text><text x="420" y="134" font-size="13">+ цифровая подпись</text>
+    <rect x="576" y="56" width="240" height="104" rx="12" fill="#dcfce7" stroke="#86efac"/>
+    <text x="696" y="84" font-size="16" font-weight="700">Проверяющий</text><text x="696" y="108" font-size="13">заранее доверенный ключ</text><text x="696" y="134" font-size="13">проверка байтов и подписи</text>
+    <path d="M264 108H290L283 101M290 108L283 115M544 108H570L563 101M570 108L563 115" stroke="#2563eb" fill="none" stroke-width="2.5"/>
+    <rect x="24" y="180" width="382" height="75" rx="12" fill="#fee2e2" stroke="#fca5a5"/>
+    <text x="215" y="208" font-size="15" font-weight="700" fill="#991b1b">Подмена байта или подписи</text><text x="215" y="232" font-size="13" fill="#991b1b">проверка не проходит</text>
+    <rect x="434" y="180" width="382" height="75" rx="12" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="625" y="208" font-size="15" font-weight="700" fill="#92400e">Подмена и ключа</text><text x="625" y="232" font-size="13" fill="#92400e">чужая подпись может быть корректной</text>
+    <text x="420" y="290" font-size="14" font-weight="700">Проверяем также назначение, срок, права и повтор.</text>
+  </g>
+</svg>
