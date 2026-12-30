@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" role="img" aria-labelledby="title desc">
+<title id="title">Обратный прокси и внутренние приложения</title><desc id="desc">Браузер обращается к обратному прокси по HTTPS. Прокси устанавливает отдельное соединение с внутренним приложением и передаёт ответ.</desc>
+<rect width="760" height="250" rx="20" fill="#152332"/>
+<g font-family="sans-serif" font-size="16" fill="#edf8ff"><text x="35" y="34" font-weight="bold" font-size="21">Два соединения, одна внешняя точка входа</text>
+<rect x="28" y="79" width="165" height="76" rx="12" fill="#294556"/><text x="60" y="110">Браузер</text><text x="49" y="135" fill="#b9dbe6">Клиентский HTTP</text>
+<rect x="297" y="79" width="166" height="76" rx="12" fill="#24605b"/><text x="319" y="110">Reverse proxy</text><text x="330" y="135" fill="#bff6df">Точка входа</text>
+<rect x="565" y="79" width="167" height="76" rx="12" fill="#294556"/><text x="578" y="110">Внутренний API</text><text x="608" y="135" fill="#b9dbe6">Upstream</text>
+<g fill="none" stroke="#78d8c3" stroke-width="3"><path d="M193 117 H297 l-11 -7 m11 7 l-11 7"/><path d="M463 117 H565 l-11 -7 m11 7 l-11 7"/></g>
+<text x="212" y="101" font-size="13">HTTPS</text><text x="474" y="101" font-size="13">HTTP/TLS</text><text x="35" y="202" fill="#b9dbe6">Сроки и ошибки каждого звена измеряются отдельно.</text></g></svg>
