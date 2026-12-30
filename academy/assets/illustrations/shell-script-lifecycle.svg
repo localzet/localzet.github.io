@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
+  <title id="title">Жизненный цикл сценария с временным каталогом</title><desc id="desc">Сценарий проверяет аргумент, создаёт временный каталог и регистрирует очистку. Сортирует, выводит частоты и очищает известный файл и каталог. Ошибки до создания каталога завершаются сразу; ошибка после создания также проходит очистку.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+  <rect x="4" y="4" width="832" height="332" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="420" y="34" font-size="21" font-weight="700">Сценарий: вход, обработка, завершение</text>
+    <g fill="#e0f2fe" stroke="#0284c7"><rect x="65" y="66" width="210" height="53" rx="9"/><rect x="315" y="66" width="210" height="53" rx="9"/><rect x="565" y="66" width="210" height="53" rx="9"/></g>
+    <text x="170" y="88" font-size="15" font-weight="700">1. Проверка входа</text><text x="170" y="107" font-size="12">один читаемый файл</text>
+    <text x="420" y="88" font-size="15" font-weight="700">2. mktemp + trap</text><text x="420" y="107" font-size="12">новый каталог</text>
+    <text x="670" y="88" font-size="15" font-weight="700">3. sort / uniq</text><text x="670" y="107" font-size="12">вывод частот</text>
+    <g stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)" fill="none"><path d="M275 92H313"/><path d="M525 92H563"/><path d="M170 119V170"/><path d="M670 119V170"/><path d="M670 224V256H420V275"/></g>
+    <rect x="65" y="172" width="210" height="52" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+    <text x="170" y="193" font-size="14" font-weight="700">Не прошла проверка</text><text x="170" y="211" font-size="12">stderr, код 1 или 2</text>
+    <rect x="565" y="172" width="210" height="52" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+    <text x="670" y="193" font-size="14" font-weight="700">Успех или ошибка</text><text x="670" y="211" font-size="12">сохранить код завершения</text>
+    <rect x="306" y="277" width="228" height="40" rx="8" fill="#fff" stroke="#64748b"/>
+    <text x="420" y="301" font-size="14">4. Очистка, затем выход</text>
+    <text x="420" y="155" font-size="13">Ничего не удаляем из исходного пути</text>
+  </g>
+</svg>
