@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+<title id="title">Виртуальные страницы и RAM</title><desc id="desc">Две программы видят одинаковые виртуальные номера, но их страницы сопоставлены разным физическим блокам.</desc>
+<rect width="760" height="340" rx="20" fill="#152332"/>
+<g font-family="sans-serif" font-size="16" fill="#eef8ff">
+<text x="30" y="39" font-size="22" font-weight="bold">Адрес программы — не номер ячейки RAM</text>
+<text x="30" y="77" fill="#bfd0dc">Процесс A</text><text x="30" y="174" fill="#bfd0dc">Процесс B</text>
+<rect x="30" y="92" width="144" height="52" rx="8" fill="#20463f" stroke="#7ee7d3"/><text x="43" y="124">Адрес 0x1000</text>
+<rect x="30" y="188" width="144" height="52" rx="8" fill="#284563" stroke="#79b9ff"/><text x="43" y="220">Адрес 0x1000</text>
+<rect x="211" y="92" width="185" height="148" rx="14" fill="#233745" stroke="#779eae"/>
+<text x="230" y="130" font-weight="bold">Таблицы страниц</text><text x="230" y="163">Каждый процесс</text><text x="230" y="185">имеет своё</text><text x="230" y="207">отображение</text>
+<path d="M182 118h21m-7-6 7 6-7 6M182 214h21m-7-6 7 6-7 6" fill="none" stroke="#bfd0dc" stroke-width="2.5"/>
+<rect x="496" y="75" width="234" height="222" rx="14" fill="#233745" stroke="#779eae"/>
+<text x="515" y="102" font-weight="bold">Физическая RAM</text>
+<rect x="515" y="117" width="196" height="43" rx="7" fill="#20463f" stroke="#7ee7d3"/><text x="528" y="144">Страница A</text>
+<rect x="515" y="174" width="196" height="43" rx="7" fill="#284563" stroke="#79b9ff"/><text x="528" y="201">Страница B</text>
+<rect x="515" y="231" width="196" height="43" rx="7" fill="#172632" stroke="#779eae" stroke-dasharray="5 5"/><text x="528" y="258">Другие страницы</text>
+<path d="M405 118h38v20h63m-8-7 8 7-8 7" fill="none" stroke="#7ee7d3" stroke-width="3"/>
+<path d="M405 214h38v-18h63m-8-7 8 7-8 7" fill="none" stroke="#79b9ff" stroke-width="3"/>
+<text x="30" y="318" font-size="14" fill="#bfd0dc">Одинаковый виртуальный адрес может указывать на разные физические страницы.</text>
+</g></svg>
