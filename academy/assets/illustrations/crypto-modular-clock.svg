@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="320" viewBox="0 0 840 320" role="img" aria-labelledby="title desc">
+  <title id="title">Модульная арифметика: часы и степени</title>
+  <desc id="desc">Часы демонстрируют переход от 10 к 3 через пять часов с остатком по модулю 12. Справа повторное возведение в квадрат даёт остатки 3,2,4,2 по модулю 7 и позволяет вычислить степень 13 произведением степеней 8,4,1.</desc>
+  <rect x="1" y="1" width="838" height="318" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" fill="#172554" text-anchor="middle">
+    <text x="420" y="32" font-size="21" font-weight="700">Считаем остатки вместо огромных чисел</text>
+    <rect x="24" y="52" width="300" height="244" rx="12" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="174" y="80" font-size="16" font-weight="700">Модуль 12</text>
+    <circle cx="174" cy="170" r="73" fill="#fff" stroke="#93c5fd" stroke-width="2"/>
+    <g font-size="14" font-weight="600">
+      <text x="174" y="114">0</text><text x="207" y="122">1</text><text x="231" y="145">2</text>
+      <text x="241" y="175" fill="#166534">3</text><text x="231" y="208">4</text><text x="207" y="230">5</text>
+      <text x="174" y="240">6</text><text x="141" y="230">7</text><text x="117" y="208">8</text>
+      <text x="107" y="175">9</text><text x="117" y="145" fill="#1d4ed8">10</text><text x="141" y="122">11</text>
+    </g>
+    <path d="M121 133 A63 63 0 0 1 232 170" fill="none" stroke="#2563eb" stroke-width="3"/><path d="M225 163L232 170L239 163" fill="none" stroke="#2563eb" stroke-width="3"/>
+    <text x="174" y="276" font-size="16" font-weight="700">10 + 5 = 15 ≡ 3</text>
+    <rect x="344" y="52" width="472" height="244" rx="12" fill="#e0e7ff" stroke="#a5b4fc"/>
+    <text x="580" y="80" font-size="16" font-weight="700">Степени по модулю 7</text>
+    <g font-size="14">
+      <rect x="367" y="101" width="96" height="60" rx="8" fill="#dcfce7" stroke="#86efac"/><text x="415" y="125">3¹</text><text x="415" y="147" font-weight="700">3</text>
+      <rect x="477" y="101" width="96" height="60" rx="8" fill="#fff" stroke="#a5b4fc"/><text x="525" y="125">3²</text><text x="525" y="147" font-weight="700">2</text>
+      <rect x="587" y="101" width="96" height="60" rx="8" fill="#dcfce7" stroke="#86efac"/><text x="635" y="125">3⁴</text><text x="635" y="147" font-weight="700">4</text>
+      <rect x="697" y="101" width="96" height="60" rx="8" fill="#dcfce7" stroke="#86efac"/><text x="745" y="125">3⁸</text><text x="745" y="147" font-weight="700">2</text>
+      <path d="M463 131h12m98 0h12m98 0h12" stroke="#6366f1" stroke-width="2"/>
+      <text x="580" y="194">13 = 8 + 4 + 1</text><text x="580" y="223" font-size="19" font-weight="700">2 × 4 × 3 = 24 ≡ 3</text>
+      <text x="580" y="270" font-size="13">Выбираем зелёные степени, итоговый остаток — 3.</text>
+    </g>
+  </g>
+</svg>
