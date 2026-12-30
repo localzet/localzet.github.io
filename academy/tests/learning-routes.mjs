@@ -57,3 +57,5 @@ fixture.body=original;
 console.log(`PASS: ${routes} real course-level routes, home, subject navigation, progress and level separation (VM, not browser)`);
 
 html=go('#/lesson/arch-testing/junior');assert(html.includes('arch-junior-test.svg'));assert(html.includes('href="#/lesson/arch-contracts/'));
+
+html=go('#/lesson/arch-monolith/junior');assert(html.includes('arch-junior-monolith.svg'));assert(html.includes('href="#/lesson/arch-testing/'));
