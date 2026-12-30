@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-labelledby="title desc">
+<title id="title">Два снимка счётчиков занятости</title><desc id="desc">Первый снимок 100 занятых и 100 свободных единиц; второй 130 и 110. Разница 30 занятых и 10 свободных, доля 30/40 равна 75 процентам.</desc>
+<rect width="760" height="300" rx="20" fill="#152332"/>
+<g font-family="sans-serif" fill="#eef8ff" font-size="16">
+<text x="30" y="38" font-size="22" font-weight="bold">Из накопленных счётчиков — в долю за интервал</text>
+<rect x="30" y="63" width="306" height="92" rx="10" fill="#233745" stroke="#7999aa"/>
+<rect x="424" y="63" width="306" height="92" rx="10" fill="#233745" stroke="#7999aa"/>
+<text x="48" y="87" font-weight="bold">Снимок 1</text><text x="48" y="115">Занято: 100</text><text x="48" y="139">Простой: 100</text>
+<text x="442" y="87" font-weight="bold">Снимок 2</text><text x="442" y="115">Занято: 130</text><text x="442" y="139">Простой: 110</text>
+<path d="M351 109h57m-10-7 10 7-10 7" stroke="#7ee7d3" stroke-width="2.5" fill="none"/>
+<text x="30" y="185" fill="#bfd3df">Разница за интервал: 30 + 10 = 40</text>
+<rect x="30" y="205" width="700" height="40" rx="8" fill="#385469"/><path d="M38 205h517v40H38q-8 0-8-8v-24q0-8 8-8z" fill="#398b78"/>
+<text x="48" y="231" font-weight="bold">Занято 30 (75%)</text><text x="575" y="231">Простой 10</text>
+<text x="30" y="274" font-size="14" fill="#bfd3df">Не делим накопленное время на другое накопленное значение.</text>
+</g></svg>
