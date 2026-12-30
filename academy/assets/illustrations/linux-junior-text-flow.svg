@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-labelledby="title desc">
+<title id="title">От файла к отчёту</title><desc id="desc">find выбирает файлы по имени, grep оставляет нужные строки, awk считает поля. INFO со словом ERROR не считается ошибкой.</desc>
+<rect width="760" height="300" rx="20" fill="#152332"/>
+<g font-family="sans-serif" font-size="16" fill="#eef8ff">
+<text x="30" y="40" font-weight="bold" font-size="22">Имя, строка, поле</text>
+<rect x="25" y="77" width="208" height="133" rx="12" fill="#233745" stroke="#779eae"/>
+<text x="43" y="107" font-weight="bold">find</text><text x="43" y="134">service.log</text><text x="43" y="158" fill="#a8b8c5">notes.txt</text><text x="43" y="185">Выбираем файл</text>
+<path d="M241 140h17m-7-6 7 6-7 6" stroke="#7ee7d3" stroke-width="3" fill="none"/>
+<rect x="266" y="77" width="208" height="133" rx="12" fill="#233745" stroke="#779eae"/>
+<text x="284" y="107" font-weight="bold">grep</text><text x="284" y="134" fill="#a8b8c5" text-decoration="line-through">INFO ERROR</text><text x="284" y="158">ERROR timeout</text><text x="284" y="182">ERROR disk</text>
+<path d="M482 140h17m-7-6 7 6-7 6" stroke="#7ee7d3" stroke-width="3" fill="none"/>
+<rect x="507" y="77" width="228" height="133" rx="12" fill="#20463f" stroke="#7ee7d3"/>
+<text x="525" y="107" font-weight="bold">awk</text><text x="525" y="134">timeout 1</text><text x="525" y="158">disk 1</text><text x="525" y="185">Считаем причины</text>
+<text x="30" y="259" fill="#a8d7ce">Сохраняем отчёт отдельно от исходного журнала.</text>
+</g></svg>
