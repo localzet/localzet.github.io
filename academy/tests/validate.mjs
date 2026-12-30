@@ -32,7 +32,7 @@ let model=labs.gitInitial(); for(const action of ['edit','add','edit','commit'])
 assert.equal(model.head,'V1');assert.equal(model.work,'V2');assert.equal(labs.gitStatus(model),' M');
 let tcp=labs.tcpStep({},'reset');tcp=labs.tcpStep(tcp,'next');tcp=labs.tcpStep(tcp,'drop');assert(tcp.lost);tcp=labs.tcpStep(tcp,'next');assert.equal(tcp.step,1);assert(!tcp.lost);for(let i=0;i<6;i++)tcp=labs.tcpStep(tcp,'next');assert.equal(tcp.step,7);
 for (const path of ['editorial.js', 'reference.js', 'levels.js', 'figures.js']) new vm.Script(load(path), {filename:path}).runInNewContext({window:win});
-for(const path of ['subjects/programming.js','subjects/linux-admin.js','subjects/linux-memory.js','subjects/linux-boot.js','subjects/linux-security.js','subjects/linux-kernel.js','subjects/linux-projects.js','subjects/linux-review.js','subjects/git-foundations.js','subjects/git-internals.js','subjects/git-branching.js','subjects/git-recovery.js','subjects/git-remotes-lab.js','subjects/git-team.js','subjects/git-teaching-pilot.js','subjects/git-teaching-start.js','subjects/git-teaching-history.js','subjects/git-teaching-branches.js','subjects/git-teaching-merge.js','subjects/git-teaching-remotes.js','subjects/git-teaching-safety.js','subjects/git-teaching-reset.js','subjects/git-junior-project.js','subjects/git-teaching-objects.js','subjects/git-teaching-index.js','subjects/git-teaching-rewrite.js','subjects/git-teaching-diagnostics.js','subjects/git-teaching-release.js','subjects/git-teaching-dependencies.js','subjects/git-middle-project.js','subjects/git-teaching-review.js','subjects/git-teaching-storage.js','subjects/git-teaching-worktrees.js','subjects/git-teaching-transport.js','subjects/git-teaching-maintenance.js','subjects/git-senior-project.js','subjects/git-teaching-audit.js','subjects/linux-teaching-start.js','subjects/linux-tracing-explained.js','subjects/docker-teaching-start.js','subjects/docker-teaching.js','subjects/docker-networking-explained.js','subjects/docker-persistence-explained.js','subjects/docker-diagnostics-explained.js','subjects/docker-compose-explained.js','subjects/docker-health-explained.js','subjects/devops-slo-explained.js','subjects/devops-observability-explained.js','subjects/devops-cicd-explained.js','subjects/ai-task-explained.js','subjects/ai-instructions-explained.js','subjects/ai-multiagent-explained.js','subjects/ai-quality-explained.js','subjects/asm-binary-explained.js','subjects/asm-first-explained.js','subjects/asm-functions-explained.js','subjects/asm-control-flow-explained.js','subjects/asm-addressing-explained.js','subjects/asm-bitwise-explained.js','subjects/asm-stack-explained.js','subjects/asm-performance-explained.js','subjects/asm-instructions-explained.js','subjects/asm-history-explained.js','subjects/arch-contracts-explained.js','subjects/arch-ddd-explained.js','subjects/arch-purpose-explained.js','subjects/arch-distributed-explained.js','subjects/arch-monolith-explained.js','subjects/arch-performance-explained.js','subjects/arch-transactions-explained.js','subjects/arch-testing-explained.js','subjects/arch-indexes-explained.js','subjects/arch-auth-explained.js','subjects/internet-network-explained.js','subjects/internet-dns-explained.js','subjects/internet-cidr-explained.js','subjects/internet-tcp-explained.js','subjects/internet-http-explained.js','subjects/internet-tls-explained.js','subjects/internet-certificates-explained.js','subjects/internet-http3-explained.js','subjects/internet-local-network-explained.js','subjects/internet-dnssec-explained.js','subjects/crypto-foundations-explained.js','subjects/crypto-rsa-dh-explained.js','subjects/crypto-aes-explained.js','subjects/crypto-signatures-explained.js','subjects/crypto-math-explained.js','subjects/internet-governance-explained.js','subjects/internet-rirs-explained.js','subjects/internet-history-explained.js','subjects/python-start-explained.js','subjects/python-values-explained.js','subjects/python-flow-explained.js','subjects/python-packages-explained.js','subjects/shell-model-explained.js','subjects/shell-io-explained.js','articles.js'])new vm.Script(load(path),{filename:path}).runInNewContext({window:win});
+for(const path of ['subjects/programming.js','subjects/linux-admin.js','subjects/linux-memory.js','subjects/linux-boot.js','subjects/linux-security.js','subjects/linux-kernel.js','subjects/linux-projects.js','subjects/linux-review.js','subjects/git-foundations.js','subjects/git-internals.js','subjects/git-branching.js','subjects/git-recovery.js','subjects/git-remotes-lab.js','subjects/git-team.js','subjects/git-teaching-pilot.js','subjects/git-teaching-start.js','subjects/git-teaching-history.js','subjects/git-teaching-branches.js','subjects/git-teaching-merge.js','subjects/git-teaching-remotes.js','subjects/git-teaching-safety.js','subjects/git-teaching-reset.js','subjects/git-junior-project.js','subjects/git-teaching-objects.js','subjects/git-teaching-index.js','subjects/git-teaching-rewrite.js','subjects/git-teaching-diagnostics.js','subjects/git-teaching-release.js','subjects/git-teaching-dependencies.js','subjects/git-middle-project.js','subjects/git-teaching-review.js','subjects/git-teaching-storage.js','subjects/git-teaching-worktrees.js','subjects/git-teaching-transport.js','subjects/git-teaching-maintenance.js','subjects/git-senior-project.js','subjects/git-teaching-audit.js','subjects/linux-teaching-start.js','subjects/linux-tracing-explained.js','subjects/docker-teaching-start.js','subjects/docker-teaching.js','subjects/docker-networking-explained.js','subjects/docker-persistence-explained.js','subjects/docker-diagnostics-explained.js','subjects/docker-compose-explained.js','subjects/docker-health-explained.js','subjects/devops-slo-explained.js','subjects/devops-observability-explained.js','subjects/devops-cicd-explained.js','subjects/ai-task-explained.js','subjects/ai-instructions-explained.js','subjects/ai-multiagent-explained.js','subjects/ai-quality-explained.js','subjects/asm-binary-explained.js','subjects/asm-first-explained.js','subjects/asm-functions-explained.js','subjects/asm-control-flow-explained.js','subjects/asm-addressing-explained.js','subjects/asm-bitwise-explained.js','subjects/asm-stack-explained.js','subjects/asm-performance-explained.js','subjects/asm-instructions-explained.js','subjects/asm-history-explained.js','subjects/arch-contracts-explained.js','subjects/arch-ddd-explained.js','subjects/arch-purpose-explained.js','subjects/arch-distributed-explained.js','subjects/arch-monolith-explained.js','subjects/arch-performance-explained.js','subjects/arch-transactions-explained.js','subjects/arch-testing-explained.js','subjects/arch-indexes-explained.js','subjects/arch-auth-explained.js','subjects/internet-network-explained.js','subjects/internet-dns-explained.js','subjects/internet-cidr-explained.js','subjects/internet-tcp-explained.js','subjects/internet-http-explained.js','subjects/internet-tls-explained.js','subjects/internet-certificates-explained.js','subjects/internet-http3-explained.js','subjects/internet-local-network-explained.js','subjects/internet-dnssec-explained.js','subjects/crypto-foundations-explained.js','subjects/crypto-rsa-dh-explained.js','subjects/crypto-aes-explained.js','subjects/crypto-signatures-explained.js','subjects/crypto-math-explained.js','subjects/internet-governance-explained.js','subjects/internet-rirs-explained.js','subjects/internet-history-explained.js','subjects/python-start-explained.js','subjects/python-values-explained.js','subjects/python-flow-explained.js','subjects/python-packages-explained.js','subjects/shell-model-explained.js','subjects/shell-io-explained.js','subjects/shell-functions-explained.js','articles.js'])new vm.Script(load(path),{filename:path}).runInNewContext({window:win});
 new vm.Script(load('assets/teaching.js'),{filename:'assets/teaching.js'}).runInNewContext({window:win});
 new vm.Script(load('assets/teaching-start.js'),{filename:'assets/teaching-start.js'}).runInNewContext({window:win});
 new vm.Script(load('assets/teaching-history.js'),{filename:'assets/teaching-history.js'}).runInNewContext({window:win});
@@ -1199,3 +1199,48 @@ if(spawnSync('bash',['--version'],{encoding:'utf8'}).status===0){
   }
   console.log('PASS: Bash real redirections, pipefail statuses and two mutations in a temporary directory');
 }else console.log('SKIP: shell-io requires Bash');
+
+const shellFunctions=win.ATLAS_DATA.lessons.find(l=>l.id==='shell-functions').body;
+const shellFunctionsLab=shellFunctions.match(/~~~sh\n([\s\S]+?)\n~~~/)?.[1];
+assert(shellFunctionsLab);
+assert(shellFunctions.includes('shell-script-lifecycle.svg'));
+assert(win.ATLAS_LEVELS.junior['shell-functions'].body.includes('shell-script-lifecycle.svg'));
+for(const link of ['shell-model','shell-io']) assert(shellFunctions.includes('atlas:'+link));
+assert(!shellFunctions.includes('rm -rf'));
+if(spawnSync('sh',['-n'],{input:shellFunctionsLab,encoding:'utf8'}).status===0){
+  const {mkdtempSync,writeFileSync,readdirSync,rmSync} = await import('node:fs');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+  const directory=mkdtempSync(join(tmpdir(),'atlas-shell-functions-'));
+  try{
+    const fixture='имя с пробелами.txt', dash='-blue.txt', empty='empty.txt';
+    for(const name of [fixture,dash]) writeFileSync(join(directory,name),'red\nblue\nred\n');
+    writeFileSync(join(directory,empty),'');
+    const before=readdirSync(directory).sort();
+    const env={PATH:process.env.PATH,LANG:'C.UTF-8',TMPDIR:directory};
+    const run=(source,args)=>spawnSync('sh',['-s','--',...args],{cwd:directory,input:source,env,encoding:'utf8',timeout:10000});
+    for(const name of [fixture,dash]){
+      const r=run(shellFunctionsLab,[name]);
+      assert.equal(r.status,0,r.stderr);
+      assert.equal(r.stdout.trim(),'1 blue\n      2 red');
+      assert.equal(r.stderr,'');
+    }
+    const e=run(shellFunctionsLab,[empty]);
+    assert.equal(e.status,0,e.stderr);assert.equal(e.stdout,'');
+    for(const [args,code] of [[[],2],[[fixture,dash],2],[['missing.txt'],1],[['.'],1]]){
+      const r=run(shellFunctionsLab,args);
+      assert.equal(r.status,code,r.stderr);assert.equal(r.stdout,'');assert.ok(r.stderr);
+    }
+    const wrong=shellFunctionsLab.replace('LC_ALL=C uniq -c --','LC_ALL=C cat --');
+    assert.notEqual(wrong,shellFunctionsLab);
+    assert.notEqual(run(wrong,[fixture]).stdout.trim(),'1 blue\n      2 red');
+    const noCleanup=shellFunctionsLab.replace('trap cleanup 0','trap : 0');
+    assert.notEqual(noCleanup,shellFunctionsLab);
+    assert.deepEqual(readdirSync(directory).sort(),before);
+    const bad=run(noCleanup,[fixture]);
+    assert.equal(bad.status,0,bad.stderr);
+    assert.notDeepEqual(readdirSync(directory).sort(),before);
+    for(const name of [fixture,dash]) assert.equal(readFileSync(join(directory,name),'utf8'),'red\nblue\nred\n');
+  } finally {rmSync(directory,{recursive:true,force:true})}
+  console.log('PASS: sh real argument, input and status contract, cleanup and two mutations in isolated fixture');
+}else throw new Error('Shell scenario has invalid syntax or sh unavailable');
