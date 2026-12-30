@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="325" viewBox="0 0 760 325" role="img" aria-labelledby="title desc">
+<title id="title">HTTP: запрос и ответ</title><desc id="desc">Браузер отправляет GET с путём расписания, сервер возвращает 200, заголовки и тело. HEAD возвращает сведения без тела.</desc>
+<rect width="760" height="325" rx="20" fill="#152332"/>
+<g font-family="sans-serif" font-size="17" fill="#eef8ff">
+<text x="28" y="38" font-size="22" font-weight="bold">Как выглядит обмен</text>
+<rect x="28" y="67" width="190" height="192" rx="14" fill="#233745" stroke="#779eae"/>
+<text x="48" y="96" font-weight="bold">Браузер</text><text x="48" y="125">Нужно</text><text x="48" y="149">расписание</text>
+<rect x="542" y="67" width="190" height="192" rx="14" fill="#20463f" stroke="#7ee7d3"/>
+<text x="562" y="96" font-weight="bold">Сервер</text><text x="562" y="125">Ищет ресурс</text><text x="562" y="149">по пути</text>
+<path d="M230 112h300m-10-8 10 8-10 8" fill="none" stroke="#7ee7d3" stroke-width="3"/>
+<text x="260" y="99" fill="#7ee7d3">GET /schedule</text>
+<path d="M530 204H230m10-8-10 8 10 8" fill="none" stroke="#79b9ff" stroke-width="3"/>
+<text x="260" y="174" fill="#a9d0ff">200 + заголовки</text><text x="260" y="195" fill="#a9d0ff">+ тело ответа</text>
+<text x="28" y="291" font-size="15" fill="#bfd0dc">HEAD: заголовки без тела. 404: ресурс не найден.</text>
+</g></svg>
