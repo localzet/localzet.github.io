@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="350" viewBox="0 0 840 350" role="img" aria-labelledby="title desc">
+  <title id="title">От исходников пакета Python до запуска или установки</title>
+  <desc id="desc">Каталог пакета содержит init, mathutils и main. Импорт вызывает функцию из модуля, python -m запускает main. Метаданные pyproject управляют сборкой дистрибутива, который устанавливают в отдельное окружение.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+  <rect x="4" y="4" width="832" height="342" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="420" y="34" font-size="21" font-weight="700">Исходники, импорт и устанавливаемый артефакт</text>
+    <rect x="35" y="65" width="277" height="188" rx="12" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="174" y="90" font-size="17" font-weight="700">atlas_demo/</text>
+    <g fill="#fff" stroke="#93c5fd"><rect x="52" y="103" width="243" height="36" rx="6"/><rect x="52" y="148" width="243" height="36" rx="6"/><rect x="52" y="193" width="243" height="36" rx="6"/></g>
+    <text x="174" y="126" font-size="14">__init__.py</text><text x="174" y="171" font-size="14">mathutils.py → double()</text><text x="174" y="216" font-size="14">__main__.py</text>
+    <g fill="#fff" stroke="#0284c7"><rect x="373" y="103" width="174" height="50" rx="8"/><rect x="373" y="188" width="174" height="50" rx="8"/></g>
+    <text x="460" y="125" font-size="14" font-weight="700">import</text><text x="460" y="142" font-size="12">получить функцию</text>
+    <text x="460" y="210" font-size="14" font-weight="700">python -m</text><text x="460" y="227" font-size="12">запустить пакет</text>
+    <g stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)" fill="none"><path d="M312 166L371 128"/><path d="M312 211H371"/><path d="M174 253V294H580V196H613"/><path d="M696 133V170"/><path d="M696 223V260"/></g>
+    <g fill="#ccfbf1" stroke="#0f766e"><rect x="615" y="74" width="164" height="58" rx="8"/><rect x="615" y="171" width="164" height="51" rx="8"/><rect x="615" y="261" width="164" height="57" rx="8"/></g>
+    <text x="697" y="97" font-size="14" font-weight="700">pyproject.toml</text><text x="697" y="116" font-size="12">версия, backend</text>
+    <text x="697" y="193" font-size="14" font-weight="700">Сборка wheel</text><text x="697" y="212" font-size="12">артефакт .whl</text>
+    <text x="697" y="284" font-size="14" font-weight="700">venv</text><text x="697" y="303" font-size="12">установка пакета</text>
+    <text x="363" y="284" font-size="13" fill="#475569">Исходники для сборки</text>
+    <text x="420" y="336" font-size="13" fill="#475569">Имя дистрибутива может отличаться от имени импорта.</text>
+  </g>
+</svg>
