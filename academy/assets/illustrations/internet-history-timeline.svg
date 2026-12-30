@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 415" role="img" aria-labelledby="title desc">
+  <title id="title">Вехи развития Интернета и Всемирной паутины</title>
+  <desc id="desc">Пакетная коммутация привела к ранним сетям, ARPANET в 1969, переход на TCP/IP в 1983, NSFNET в 1986. Web появляется в 1989–1990 поверх развивающейся инфраструктуры, открытая публикация ПО в 1993, коммерческие сети продолжают рост после 1995.</desc>
+  <rect x="1" y="1" width="838" height="413" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#172554">
+    <text x="420" y="34" font-size="21" font-weight="700">Интернет — инфраструктура. Web — один из сервисов.</text>
+    <text x="420" y="61" font-size="13" fill="#475569">Условная последовательность событий; интервалы не пропорциональны времени.</text>
+    <rect x="25" y="83" width="790" height="148" rx="12" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="420" y="108" font-size="17" font-weight="700">Сети и транспорт</text>
+    <path d="M77 156h687m-8-7 8 7-8 7" stroke="#2563eb" fill="none" stroke-width="3"/>
+    <g fill="#2563eb"><circle cx="93" cy="156" r="6"/><circle cx="245" cy="156" r="6"/><circle cx="397" cy="156" r="6"/><circle cx="549" cy="156" r="6"/><circle cx="701" cy="156" r="6"/></g>
+    <g font-size="13" font-weight="700"><text x="93" y="142">1960-е</text><text x="245" y="142">1969</text><text x="397" y="142">1983</text><text x="549" y="142">1986</text><text x="701" y="142">1995</text></g>
+    <g font-size="13"><text x="93" y="180">Пакетная</text><text x="93" y="198">коммутация</text><text x="245" y="180">ARPANET</text><text x="397" y="180">TCP/IP</text><text x="549" y="180">NSFNET</text><text x="701" y="180">Рост коммерческих</text><text x="701" y="198">сетей</text></g>
+    <path d="M420 231v20m-6-6 6 6 6-6" stroke="#64748b" fill="none" stroke-width="2"/>
+    <rect x="25" y="253" width="790" height="113" rx="12" fill="#dcfce7" stroke="#86efac"/>
+    <text x="420" y="280" font-size="17" font-weight="700">Web поверх сети</text>
+    <rect x="56" y="293" width="345" height="52" rx="8" fill="#fff"/><text x="228" y="313" font-size="14" font-weight="700">1989–1990 · CERN</text><text x="228" y="332" font-size="13">Гипертекст, URL, HTTP, HTML</text>
+    <path d="M401 319h38m-7-6 7 6-7 6" stroke="#64748b" fill="none" stroke-width="2"/>
+    <rect x="440" y="293" width="345" height="52" rx="8" fill="#fff"/><text x="612" y="313" font-size="14" font-weight="700">1993 · Открытое распространение</text><text x="612" y="332" font-size="13">Разработчики могут использовать ПО Web</text>
+    <text x="420" y="392" font-size="14" font-weight="700">Почта и другие приложения не зависят от Web.</text>
+  </g>
+</svg>
