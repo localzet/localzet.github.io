@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="336" viewBox="0 0 840 336" role="img" aria-labelledby="title desc">
+  <title id="title">Три разных уровня управления Интернетом</title>
+  <desc id="desc">Стандарты IETF/W3C/WHATWG, координация имён и номеров ICANN/IANA/RIR и эксплуатация независимых сетей/хостингов. Все три уровня влияют на работу сайта, но ни один не управляет всем Интернетом.</desc>
+  <rect x="1" y="1" width="838" height="334" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#172554">
+    <text x="420" y="32" font-size="21" font-weight="700">Сеть сетей: разные участники, общие правила</text>
+    <rect x="24" y="56" width="248" height="132" rx="12" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="148" y="81" font-size="16" font-weight="700">Технические стандарты</text>
+    <text x="148" y="107" font-size="14">IETF · W3C · WHATWG</text>
+    <text x="148" y="133" font-size="13">Как выглядит пакет,</text><text x="148" y="151" font-size="13">ответ HTTP, CSS, HTML?</text>
+    <rect x="296" y="56" width="248" height="132" rx="12" fill="#e0e7ff" stroke="#a5b4fc"/>
+    <text x="420" y="81" font-size="16" font-weight="700">Уникальные ресурсы</text>
+    <text x="420" y="107" font-size="14">ICANN · IANA · RIR</text>
+    <text x="420" y="133" font-size="13">Имена, IP, ASN,</text><text x="420" y="151" font-size="13">номера протоколов</text>
+    <rect x="568" y="56" width="248" height="132" rx="12" fill="#dcfce7" stroke="#86efac"/>
+    <text x="692" y="81" font-size="16" font-weight="700">Эксплуатация</text>
+    <text x="692" y="107" font-size="14">Провайдеры · хостинги</text>
+    <text x="692" y="133" font-size="13">Маршруты, соединение,</text><text x="692" y="151" font-size="13">конкретный сайт</text>
+    <path d="M148 188v27h544v-27M420 188v42M420 230l-7-7m7 7 7-7" fill="none" stroke="#64748b" stroke-width="2.5"/>
+    <rect x="136" y="238" width="568" height="56" rx="12" fill="#fff" stroke="#94a3b8"/>
+    <text x="420" y="260" font-size="16" font-weight="700">Браузер открывает школьный сайт</text>
+    <text x="420" y="282" font-size="13">Согласованные правила + имя/адрес + работоспособная сеть и сервис.</text>
+    <text x="420" y="317" font-size="14" font-weight="700">Связи — взаимодействие, а не иерархия подчинения.</text>
+  </g>
+</svg>
