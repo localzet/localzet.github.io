@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="360" viewBox="0 0 840 360" role="img" aria-labelledby="title desc">
+  <title id="title">Проверка входных данных и вычисление результата</title>
+  <desc id="desc">Разбор текста ведёт к циклу проверки каждого балла. Ошибка завершает расчёт и возвращает сообщение. После успешной проверки всех полей вычисляется среднее значение.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+  <rect x="4" y="4" width="832" height="352" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="420" y="32" font-size="21" font-weight="700">Выбор, цикл и return в одном потоке</text>
+    <g fill="#e0f2fe" stroke="#0284c7"><rect x="42" y="73" width="183" height="55" rx="10"/><rect x="309" y="73" width="222" height="55" rx="10"/><rect x="615" y="73" width="183" height="55" rx="10"/></g>
+    <text x="133" y="96" font-size="15" font-weight="700">Разбор строки</text><text x="133" y="113" font-size="13">"10,20,30"</text>
+    <text x="420" y="96" font-size="15" font-weight="700">Проверка балла</text><text x="420" y="113" font-size="13">for каждое поле</text>
+    <text x="707" y="96" font-size="15" font-weight="700">Следующее поле</text><text x="707" y="113" font-size="13">если осталось</text>
+    <g stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"><path d="M226 100H307"/><path d="M532 100H613"/><path d="M707 72V53H420V72"/><path d="M420 129V173H210V219"/><path d="M420 129V173H631V219"/></g>
+    <text x="568" y="89" font-size="12">верно</text><text x="260" y="166" font-size="13" fill="#9f1239">ошибка</text><text x="576" y="166" font-size="13" fill="#0f766e">всё принято</text>
+    <rect x="80" y="222" width="260" height="78" rx="10" fill="#ffe4e6" stroke="#be123c"/><text x="210" y="250" font-size="16" font-weight="700">raise / except</text><text x="210" y="276" font-size="14">Некорректный ввод</text>
+    <rect x="501" y="222" width="260" height="78" rx="10" fill="#ccfbf1" stroke="#0f766e"/><text x="631" y="250" font-size="16" font-weight="700">Вычислить mean</text><text x="631" y="276" font-size="14">return 20.00</text>
+    <text x="420" y="333" font-size="13" fill="#475569">Ошибочные данные не становятся нулём и не попадают в вычисление.</text>
+  </g>
+</svg>
