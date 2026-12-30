@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="280" viewBox="0 0 760 280" role="img" aria-labelledby="title desc">
+<title id="title">Точка копирования и восстановление</title><desc id="desc">В 12:00 снимок, в 12:05 новое изменение, в 12:10 отказ, в 12:25 служба восстановлена.</desc>
+<rect width="760" height="280" rx="20" fill="#152332"/>
+<g font-family="sans-serif" fill="#edf8ff" font-size="16"><text x="35" y="35" font-weight="bold" font-size="21">Две цели: допустимая потеря и время возврата</text>
+<path d="M75 132 H688" stroke="#698a9d" stroke-width="3"/><g fill="#78d8c3"><circle cx="95" cy="132" r="8"/><circle cx="483" cy="132" r="8"/></g><circle cx="260" cy="132" r="8" fill="#f3c274"/><circle cx="370" cy="132" r="8" fill="#f58391"/>
+<text x="65" y="93">12:00</text><text x="60" y="113">Копия</text><text x="230" y="93">12:05</text><text x="193" y="113">Новая запись</text><text x="340" y="93">12:10</text><text x="345" y="113">Отказ</text><text x="455" y="93">12:25</text><text x="448" y="113">Возврат</text>
+<path d="M95 158 V174 H370 V158" stroke="#f3c274" fill="none" stroke-width="2"/><text x="116" y="200" fill="#f3c274">Потеря: 10 мин истории</text><path d="M370 207 V223 H483 V207" stroke="#78d8c3" fill="none" stroke-width="2"/><text x="382" y="249" fill="#78d8c3">Возврат: 15 мин</text></g></svg>
