@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
+  <title id="title">Режимы запуска Zsh и пользовательские startup-файлы</title><desc id="desc">Четыре пути: обычный читает zshenv, интерактивный добавляет zshrc, login добавляет zprofile и zlogin, интерактивный login читает zshenv, zprofile, zshrc, zlogin по порядку. Системный zshenv и опции могут изменить поведение.</desc>
+  <rect x="4" y="4" width="832" height="332" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="420" y="34" font-size="21" font-weight="700">Какой startup-файл прочтёт Zsh?</text>
+    <g font-size="14" font-weight="700"><text x="115" y="66">Обычный</text><text x="315" y="66">Интерактивный</text><text x="515" y="66">Login</text><text x="715" y="66">Оба режима</text></g>
+    <g fill="#e0f2fe" stroke="#0284c7"><rect x="39" y="82" width="152" height="38" rx="7"/><rect x="239" y="82" width="152" height="38" rx="7"/><rect x="439" y="82" width="152" height="38" rx="7"/><rect x="639" y="82" width="152" height="38" rx="7"/></g>
+    <g font-size="14"><text x="115" y="106">.zshenv</text><text x="315" y="106">.zshenv</text><text x="515" y="106">.zshenv</text><text x="715" y="106">.zshenv</text></g>
+    <g stroke="#64748b" stroke-width="2"><path d="M315 120V137M515 120V137M715 120V137M515 175V239M715 175V188M715 226V239"/></g>
+    <g fill="#fff7ed" stroke="#c2410c"><rect x="439" y="137" width="152" height="38" rx="7"/><rect x="639" y="137" width="152" height="38" rx="7"/><rect x="439" y="239" width="152" height="38" rx="7"/><rect x="639" y="239" width="152" height="38" rx="7"/></g>
+    <g fill="#ccfbf1" stroke="#0f766e"><rect x="239" y="137" width="152" height="38" rx="7"/><rect x="639" y="188" width="152" height="38" rx="7"/></g>
+    <g font-size="14"><text x="315" y="161">.zshrc</text><text x="515" y="161">.zprofile</text><text x="715" y="161">.zprofile</text><text x="715" y="212">.zshrc</text><text x="515" y="263">.zlogin</text><text x="715" y="263">.zlogin</text></g>
+    <text x="420" y="312" font-size="13">Пользовательские файлы при обычных RCS; системный zshenv может влиять на запуск.</text>
+  </g>
+</svg>
