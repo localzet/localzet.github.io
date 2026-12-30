@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="340" viewBox="0 0 880 340" role="img" aria-labelledby="t d">
+<title id="t">Согласование и готовность реплик</title><desc id="d">Deployment задаёт три реплики; после потери одной ReplicaSet создаёт замену, которая ещё не готова. После проверки она может принимать обычный трафик.</desc>
+<rect width="880" height="340" rx="24" fill="#17202a"/>
+<g font-family="sans-serif" font-size="17" fill="#f1f5f9">
+<text x="34" y="46" font-size="25" font-weight="bold">Желаемое состояние: 3 реплики</text>
+<rect x="34" y="74" width="245" height="78" rx="12" fill="#263745"/><text x="50" y="104">1. Наблюдение</text><text x="50" y="129">Две готовые реплики</text>
+<rect x="317" y="74" width="245" height="78" rx="12" fill="#263745"/><text x="333" y="104">2. Согласование</text><text x="333" y="129">Создать одну замену</text>
+<rect x="600" y="74" width="246" height="78" rx="12" fill="#234853"/><text x="616" y="104">3. Проверка</text><text x="616" y="129">Три созданы, две готовы</text>
+<path d="M279 113h38m-9-7 9 7-9 7m245-7h38m-9-7 9 7-9 7" stroke="#65d5e7" stroke-width="2.5" fill="none"/>
+<g transform="translate(34 183)"><rect width="245" height="72" rx="12" fill="#245642"/><text x="16" y="31">Pod 1</text><text x="16" y="54">Готов</text></g>
+<g transform="translate(317 183)"><rect width="245" height="72" rx="12" fill="#245642"/><text x="16" y="31">Pod 3</text><text x="16" y="54">Готов</text></g>
+<g transform="translate(600 183)"><rect width="246" height="72" rx="12" fill="#73491e"/><text x="16" y="31">Pod 4 — замена</text><text x="16" y="54">Ожидает readiness</text></g>
+<text x="34" y="306" fill="#cbd5e1">Service: обычный трафик пока обслуживают Pod 1 и Pod 3.</text>
+</g></svg>
