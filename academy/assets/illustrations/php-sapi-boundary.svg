@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330" role="img" aria-labelledby="title desc">
+  <title id="title">PHP CLI и HTTP используют одну функцию</title><desc id="desc">Слева терминал передаёт аргументы cli.php, справа браузер отправляет HTTP-запрос веб-серверу и index.php. Оба файла вызывают функцию greeting. CLI возвращает stdout или stderr и exit status, HTTP возвращает тело и статус ответа.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+  <rect x="4" y="4" width="832" height="322" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="420" y="34" font-size="21" font-weight="700">Одна функция — два интерфейса</text>
+    <g fill="#e0f2fe" stroke="#0284c7"><rect x="61" y="60" width="280" height="49" rx="8"/><rect x="499" y="60" width="280" height="49" rx="8"/></g>
+    <text x="201" y="81" font-size="15" font-weight="700">Терминал / CLI</text><text x="201" y="99" font-size="12">php cli.php имя</text>
+    <text x="639" y="81" font-size="15" font-weight="700">Браузер / HTTP</text><text x="639" y="99" font-size="12">веб-сервер → PHP SAPI</text>
+    <g stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)" fill="none"><path d="M201 109V142"/><path d="M639 109V142"/><path d="M201 194V213H420V237"/><path d="M639 194V213H420V237"/></g>
+    <g fill="#fff" stroke="#0284c7"><rect x="61" y="144" width="280" height="50" rx="8"/><rect x="499" y="144" width="280" height="50" rx="8"/></g>
+    <text x="201" y="165" font-size="15" font-weight="700">cli.php</text><text x="201" y="183" font-size="12">argv → stdout/stderr и exit</text>
+    <text x="639" y="165" font-size="15" font-weight="700">index.php</text><text x="639" y="183" font-size="12">GET → статус и HTML</text>
+    <rect x="250" y="239" width="340" height="55" rx="9" fill="#ccfbf1" stroke="#0f766e"/>
+    <text x="420" y="262" font-size="16" font-weight="700">greeting.php</text><text x="420" y="281" font-size="13">проверка имени и результат</text>
+    <text x="420" y="316" font-size="13">Общая логика не читает HTTP/CLI и не печатает ответ.</text>
+  </g>
+</svg>
