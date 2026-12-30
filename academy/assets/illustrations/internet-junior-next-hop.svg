@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+<title id="title">Ближайший узел и конечный адрес</title><desc id="desc">Ноутбук и принтер в одной подсети. Для далёкого сервера пакет сначала передают маршрутизатору, сохраняя адрес назначения.</desc>
+<rect width="760" height="340" rx="20" fill="#152332"/>
+<g font-family="sans-serif" fill="#eef8ff" font-size="16">
+<text x="30" y="38" font-weight="bold" font-size="22">Не каждый адрес — сосед</text>
+<rect x="25" y="62" width="473" height="242" rx="18" fill="#1c303a" stroke="#7193a0" stroke-dasharray="6 5"/>
+<text x="43" y="86" fill="#bfdae3">Локальная сеть 192.0.2.0/24</text>
+<rect x="43" y="107" width="183" height="69" rx="10" fill="#233745" stroke="#779eae"/>
+<text x="56" y="132" font-weight="bold">Ноутбук</text><text x="56" y="155">192.0.2.10</text>
+<rect x="297" y="107" width="183" height="69" rx="10" fill="#233745" stroke="#779eae"/>
+<text x="310" y="132" font-weight="bold">Принтер</text><text x="310" y="155">192.0.2.50</text>
+<path d="M235 142h51m-8-7 8 7-8 7" fill="none" stroke="#7ee7d3" stroke-width="3"/>
+<rect x="297" y="218" width="183" height="69" rx="10" fill="#20463f" stroke="#7ee7d3"/>
+<text x="310" y="243" font-weight="bold">Маршрутизатор</text><text x="310" y="266">192.0.2.1</text>
+<path d="M137 184v68h149m-8-7 8 7-8 7" stroke="#79b9ff" stroke-width="3" fill="none"/>
+<rect x="563" y="218" width="172" height="69" rx="10" fill="#233745" stroke="#779eae"/>
+<text x="576" y="243" font-weight="bold">Сервер</text><text x="576" y="266">198.51.100.40</text>
+<path d="M490 252h63m-8-7 8 7-8 7" stroke="#79b9ff" stroke-width="3" fill="none"/>
+<text x="30" y="326" font-size="15" fill="#bfd0dc">Для сервера первый шаг — шлюз. Конечный IP-адрес не становится адресом шлюза.</text>
+</g></svg>
