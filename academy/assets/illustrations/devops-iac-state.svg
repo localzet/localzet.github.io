@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="340" viewBox="0 0 880 340" role="img" aria-labelledby="t d">
+<title id="t">Три источника данных для плана IaC</title><desc id="d">Конфигурация web 4 ГБ, state web связан с vm-1, провайдер возвращает vm-1 2 ГБ. План обнаруживает расхождение и ожидает рассмотрения.</desc>
+<rect width="880" height="340" rx="24" fill="#17202a"/>
+<g font-family="sans-serif" font-size="17" fill="#f1f5f9">
+<text x="35" y="46" font-size="24" font-weight="bold">Сверить цель, связь и факт</text>
+<rect x="35" y="77" width="244" height="79" rx="12" fill="#263745"/><text x="50" y="107">Конфигурация</text><text x="50" y="133">web: 4 ГБ</text>
+<rect x="318" y="77" width="244" height="79" rx="12" fill="#263745"/><text x="333" y="107">State</text><text x="333" y="133">web → vm-1</text>
+<rect x="601" y="77" width="244" height="79" rx="12" fill="#263745"/><text x="616" y="107">Данные провайдера</text><text x="616" y="133">vm-1: 2 ГБ</text>
+<path d="M157 156v30h283m0-30v52m283-52v30H440" fill="none" stroke="#65d5e7" stroke-width="2.5"/><path d="M433 200l7 8 7-8" fill="none" stroke="#65d5e7" stroke-width="2.5"/>
+<rect x="205" y="210" width="470" height="72" rx="12" fill="#73491e"/><text x="225" y="238" font-weight="bold">План: обнаружено расхождение</text><text x="225" y="263">Проверить изменение 2 → 4 ГБ</text>
+<text x="35" y="319" fill="#cbd5e1">План не равен применению. State не равен резервной копии.</text>
+</g></svg>
