@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="title desc">
+<title id="title">От устройства до файлового пути</title><desc id="desc">Одно устройство условно поделено на два раздела. Раздел A с файловой системой подключён к корню, раздел B к /mnt/data. Путь /mnt/data/notes.txt относится ко второй файловой системе.</desc>
+<rect width="760" height="330" rx="20" fill="#152332"/>
+<g font-family="sans-serif" fill="#eef8ff" font-size="16">
+<text x="30" y="38" font-size="22" font-weight="bold">Путь — это не физический адрес блока</text>
+<rect x="30" y="62" width="700" height="66" rx="9" fill="#233745" stroke="#7999aa"/>
+<text x="46" y="84" font-size="14">Блочное устройство</text>
+<rect x="46" y="94" width="316" height="22" rx="4" fill="#36536a"/><rect x="370" y="94" width="344" height="22" rx="4" fill="#398b78"/>
+<text x="56" y="110" font-size="13">Раздел A</text><text x="380" y="110" font-size="13">Раздел B</text>
+<path d="M204 128v26m338-26v26" stroke="#7ee7d3" stroke-width="2.5"/>
+<rect x="46" y="154" width="316" height="58" rx="9" fill="#233745" stroke="#7999aa"/><rect x="370" y="154" width="344" height="58" rx="9" fill="#20463f" stroke="#7ee7d3"/>
+<text x="60" y="178" font-weight="bold">Файловая система A</text><text x="60" y="199" font-size="13">Монтирование: /</text>
+<text x="384" y="178" font-weight="bold">Файловая система B</text><text x="384" y="199" font-size="13">Монтирование: /mnt/data</text>
+<path d="M542 212v20m-7-8 7 8 7-8" stroke="#7ee7d3" stroke-width="2.5" fill="none"/>
+<rect x="370" y="232" width="344" height="40" rx="8" fill="#398b78"/><text x="384" y="257">/mnt/data/notes.txt</text>
+<text x="30" y="304" font-size="14" fill="#bfd3df">Пример условный: файловая система может быть и не на разделе.</text>
+</g></svg>
