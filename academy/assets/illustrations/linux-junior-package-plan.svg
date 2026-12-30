@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+<title id="title">Учебный граф зависимостей</title><desc id="desc">Robot нуждается в display и motor. Оба компонента требуют common, поэтому в порядке установки common расположен прежде них и присутствует один раз.</desc>
+<rect width="760" height="340" rx="20" fill="#152332"/>
+<g font-family="sans-serif" fill="#eef8ff" font-size="16">
+<text x="30" y="38" font-size="22" font-weight="bold">Одна общая зависимость, четыре пакета</text>
+<rect x="274" y="56" width="212" height="52" rx="9" fill="#233745" stroke="#779eae"/><text x="294" y="78" font-weight="bold">robot</text><text x="294" y="97" fill="#bfd3df" font-size="13">Основная программа</text>
+<path d="M380 108v22H178v20m202-20h202v20" stroke="#7ee7d3" stroke-width="2.5" fill="none"/><path d="m171 141 7 9 7-9m390 0 7 9 7-9" stroke="#7ee7d3" stroke-width="2.5" fill="none"/>
+<rect x="72" y="150" width="212" height="50" rx="9" fill="#233745" stroke="#779eae"/><text x="92" y="172" font-weight="bold">display</text><text x="92" y="191" font-size="13" fill="#bfd3df">Экран</text>
+<rect x="476" y="150" width="212" height="50" rx="9" fill="#233745" stroke="#779eae"/><text x="496" y="172" font-weight="bold">motor</text><text x="496" y="191" font-size="13" fill="#bfd3df">Мотор</text>
+<path d="M178 200v23h404v-23M380 223v17m-7-9 7 9 7-9" stroke="#7ee7d3" stroke-width="2.5" fill="none"/>
+<rect x="274" y="240" width="212" height="50" rx="9" fill="#20463f" stroke="#7ee7d3"/><text x="294" y="262" font-weight="bold">common</text><text x="294" y="281" font-size="13" fill="#b5ecda">Общая библиотека</text>
+<text x="30" y="319" fill="#bbd3e2" font-size="14">Возможный порядок: common → display → motor → robot</text>
+</g></svg>
