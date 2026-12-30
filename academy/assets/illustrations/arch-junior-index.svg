@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" role="img" aria-labelledby="title desc">
+<title id="title">Поиск книги без указателя и с указателем</title><desc id="desc">Слева проверяются все карточки. Справа указатель автора 7 ссылается на номера карточек 7, 107, 207 и так далее.</desc>
+<rect width="760" height="320" rx="20" fill="#152332"/>
+<g font-family="sans-serif" font-size="16" fill="#eef8ff"><text x="30" y="39" font-size="21" font-weight="bold">Индекс — отдельный указатель</text>
+<text x="30" y="78" font-weight="bold">Без индекса</text><text x="405" y="78" font-weight="bold" fill="#7ee7d3">С индексом</text>
+<rect x="30" y="95" width="325" height="185" rx="13" fill="#233745" stroke="#779eae"/><text x="48" y="126">Проверяем карточки подряд</text>
+<g fill="#344e60"><rect x="48" y="146" width="289" height="28" rx="4"/><rect x="48" y="181" width="289" height="28" rx="4"/><rect x="48" y="216" width="289" height="28" rx="4"/></g><text x="60" y="166">Автор 3 · Автор 7 · Автор 18</text><text x="60" y="201">Автор 2 · Автор 45 · Автор 7</text><text x="60" y="236">... ещё много карточек</text>
+<rect x="405" y="95" width="325" height="75" rx="13" fill="#203c45" stroke="#7ee7d3"/><text x="423" y="123">Указатель: Автор 7</text><text x="423" y="148" fill="#b9ece3">7, 107, 207, …</text><path d="M568 176v30m-7-7 7 7 7-7" stroke="#7ee7d3" fill="none" stroke-width="3"/>
+<rect x="405" y="215" width="325" height="65" rx="13" fill="#233745" stroke="#779eae"/><text x="423" y="244">Подходящие карточки</text><text x="423" y="266">Те же строки</text></g></svg>
