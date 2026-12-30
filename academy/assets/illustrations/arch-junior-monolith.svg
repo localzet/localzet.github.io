@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" role="img" aria-labelledby="title desc">
+<title id="title">Модули внутри приложения и отдельные сервисы</title><desc id="desc">Слева модули каталога и заказов в одном приложении связаны обычным вызовом. Справа каталог и заказы работают в отдельных приложениях, связь через сеть требует обработки отказов.</desc>
+<rect width="760" height="320" rx="20" fill="#152332"/>
+<g font-family="sans-serif" font-size="16" fill="#edf8ff">
+<text x="30" y="39" font-size="21" font-weight="bold">Два способа разделить обязанности</text>
+<text x="35" y="80" fill="#7ee7d3" font-weight="bold">Модульный монолит</text><text x="410" y="80" fill="#badce5" font-weight="bold">Отдельные сервисы</text>
+<rect x="30" y="94" width="335" height="160" rx="15" fill="#203c45" stroke="#7ee7d3" stroke-width="2"/><text x="48" y="122">Один процесс</text>
+<rect x="47" y="144" width="135" height="62" rx="10" fill="#294556"/><text x="65" y="181">Каталог</text>
+<rect x="215" y="144" width="132" height="62" rx="10" fill="#294556"/><text x="235" y="181">Заказы</text>
+<path d="M209 175h-21m8-6-8 6 8 6" stroke="#bce9e9" stroke-width="3" fill="none"/><text x="49" y="235" fill="#badce5">Вызов функции</text>
+<rect x="405" y="94" width="146" height="160" rx="15" fill="#294556" stroke="#779eae"/><text x="421" y="123">Процесс A</text><text x="421" y="181">Каталог</text>
+<rect x="585" y="94" width="146" height="160" rx="15" fill="#294556" stroke="#779eae"/><text x="601" y="123">Процесс B</text><text x="601" y="181">Заказы</text>
+<path d="M578 175h-21m8-6-8 6 8 6" stroke="#bce9e9" stroke-width="3" fill="none"/>
+<text x="406" y="282" fill="#badce5">Сетевой запрос и ответ</text>
+</g></svg>
