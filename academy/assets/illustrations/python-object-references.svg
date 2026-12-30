@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
+  <title id="title">Имена Python и поверхностная копия списка</title>
+  <desc id="desc">Имена a и b указывают на один внешний список. Имя c указывает на новый внешний список. Оба списка хранят ссылку на один вложенный объект.</desc>
+  <rect x="4" y="4" width="832" height="332" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="420" y="34" font-size="21" font-weight="700">Имена не хранят отдельную копию объекта</text>
+    <g fill="#e0f2fe" stroke="#0284c7"><rect x="65" y="65" width="150" height="48" rx="10"/><rect x="250" y="65" width="150" height="48" rx="10"/><rect x="625" y="65" width="150" height="48" rx="10"/></g>
+    <text x="140" y="95" font-size="18">a</text><text x="325" y="95" font-size="18">b = a</text><text x="700" y="95" font-size="18">c = a.copy()</text>
+    <g stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"><path d="M140 114L232 152"/><path d="M325 114L250 152"/><path d="M700 114L650 152"/><path d="M235 212L399 256"/><path d="M650 212L441 256"/></g>
+    <rect x="100" y="156" width="270" height="55" rx="10" fill="#fff" stroke="#0284c7"/><rect x="505" y="156" width="270" height="55" rx="10" fill="#fff" stroke="#0284c7"/>
+    <text x="235" y="179" font-size="15" font-weight="700">Исходный внешний список</text><text x="235" y="198" font-size="14">ссылка на вложенный объект</text>
+    <text x="640" y="179" font-size="15" font-weight="700">Новый внешний список</text><text x="640" y="198" font-size="14">та же вложенная ссылка</text>
+    <rect x="284" y="258" width="272" height="45" rx="10" fill="#ccfbf1" stroke="#0f766e"/><text x="420" y="286" font-size="16">Один вложенный список</text>
+    <text x="420" y="323" font-size="13" fill="#475569">Поверхностная копия не копирует вложенные объекты.</text>
+  </g>
+</svg>
