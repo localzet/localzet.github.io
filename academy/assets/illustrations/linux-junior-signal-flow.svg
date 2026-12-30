@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" role="img" aria-labelledby="title desc">
+<title id="title">Штатное завершение процесса</title><desc id="desc">После запроса TERM процесс может выполнить очистку. Затем процесс завершается, родитель получает статус. Отправка запроса не является подтверждением.</desc>
+<rect width="760" height="270" rx="20" fill="#152332"/>
+<g font-family="sans-serif" font-size="16" fill="#eef8ff">
+<text x="30" y="40" font-weight="bold" font-size="22">Запрос ≠ завершение</text>
+<rect x="25" y="77" width="208" height="112" rx="12" fill="#233745" stroke="#779eae"/>
+<text x="43" y="107" font-weight="bold">Запрос TERM</text><text x="43" y="132">Уведомление</text><text x="43" y="156">Ещё не подтверждено</text>
+<path d="M241 133h17m-7-6 7 6-7 6" stroke="#7ee7d3" stroke-width="3" fill="none"/>
+<rect x="266" y="77" width="208" height="112" rx="12" fill="#3c302a" stroke="#ffba7f"/>
+<text x="284" y="107" font-weight="bold">Очистка</text><text x="284" y="132">Закрыть ресурсы</text><text x="284" y="156">Сохранить результат</text>
+<path d="M482 133h17m-7-6 7 6-7 6" stroke="#7ee7d3" stroke-width="3" fill="none"/>
+<rect x="507" y="77" width="228" height="112" rx="12" fill="#20463f" stroke="#7ee7d3"/>
+<text x="525" y="107" font-weight="bold">Выход</text><text x="525" y="132">Статус родителю</text><text x="525" y="156">wait подтверждает выход</text>
+<text x="30" y="230" fill="#bbd3e2">Обработчик TERM возможен; KILL не даёт выполнить свою очистку.</text>
+</g></svg>
