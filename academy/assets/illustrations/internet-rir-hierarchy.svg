@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 414" role="img" aria-labelledby="title desc">
+  <title id="title">Регистрация адресов и доставка пакетов</title>
+  <desc id="desc">IANA координирует номера, RIR выделяет ресурсы LIR, LIR распределяет адресные блоки сетям. В отдельной колонке операторы согласуют маршруты и доставляют пакеты независимо от записей в реестре.</desc>
+  <rect x="1" y="1" width="838" height="412" rx="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#172554">
+    <text x="420" y="31" font-size="21" font-weight="700">От выделенного ресурса до работающей сети</text>
+    <rect x="24" y="53" width="426" height="311" rx="14" fill="#e0e7ff" stroke="#a5b4fc"/>
+    <text x="237" y="80" font-size="17" font-weight="700">Регистрация</text>
+    <rect x="135" y="95" width="204" height="38" rx="7" fill="white"/><text x="237" y="120" font-size="16" font-weight="700">IANA</text>
+    <path d="M237 133v17m-5-5 5 5 5-5" stroke="#64748b" fill="none" stroke-width="2"/>
+    <rect x="67" y="151" width="340" height="44" rx="7" fill="white"/><text x="237" y="169" font-size="14" font-weight="700">RIR</text><text x="237" y="185" font-size="12">Пять региональных регистратур</text>
+    <path d="M237 195v17m-5-5 5 5 5-5" stroke="#64748b" fill="none" stroke-width="2"/>
+    <rect x="135" y="213" width="204" height="42" rx="7" fill="white"/><text x="237" y="230" font-size="14" font-weight="700">LIR / провайдер</text><text x="237" y="246" font-size="12">Учебный блок /48</text>
+    <path d="M237 255v14H126v10m111-10h111v10" stroke="#64748b" fill="none" stroke-width="2"/>
+    <rect x="44" y="279" width="164" height="58" rx="8" fill="#fff"/><text x="126" y="301" font-size="14" font-weight="700">Сеть А</text><text x="126" y="321" font-size="13">первый /56</text>
+    <rect x="266" y="279" width="164" height="58" rx="8" fill="#fff"/><text x="348" y="301" font-size="14" font-weight="700">Сеть Б</text><text x="348" y="321" font-size="13">второй /56</text>
+    <rect x="470" y="53" width="346" height="311" rx="14" fill="#dcfce7" stroke="#86efac"/>
+    <text x="643" y="80" font-size="17" font-weight="700">Доставка пакетов</text>
+    <rect x="510" y="113" width="266" height="42" rx="8" fill="#fff"/><text x="643" y="139" font-size="15">Операторы согласуют маршруты</text>
+    <path d="M643 155v46m-6-6 6 6 6-6" stroke="#64748b" fill="none" stroke-width="2"/>
+    <rect x="510" y="202" width="266" height="42" rx="8" fill="#fff"/><text x="643" y="228" font-size="15">Пакеты поступают в сеть</text>
+    <path d="M643 244v46m-6-6 6 6 6-6" stroke="#64748b" fill="none" stroke-width="2"/>
+    <rect x="510" y="291" width="266" height="46" rx="8" fill="#fff"/><text x="643" y="319" font-size="15">Сервис должен отвечать</text>
+    <text x="420" y="393" font-size="15" font-weight="700">Запись о ресурсе сама по себе не гарантирует доставку.</text>
+  </g>
+</svg>
