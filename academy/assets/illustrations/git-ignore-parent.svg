@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 305" role="img" aria-labelledby="title desc">
+<title id="title">Исключение папки и исключение её содержимого</title>
+<desc id="desc">Слева правило artifacts с завершающей косой чертой исключает родительский каталог, README также скрыт. Справа правило artifacts со звёздочкой позволяет вернуть README последующим правилом с восклицательным знаком.</desc>
+<rect x="4" y="4" width="752" height="297" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" fill="#0f172a">
+<text x="380" y="32" font-size="21" font-weight="700" text-anchor="middle">Как вернуть инструкцию из исключения</text>
+<rect x="24" y="51" width="346" height="208" rx="14" fill="#fff1f2" stroke="#be123c"/>
+<rect x="390" y="51" width="346" height="208" rx="14" fill="#ecfdf5" stroke="#047857"/>
+<text x="197" y="79" font-size="16" font-weight="700" text-anchor="middle">Закрыт весь каталог</text><text x="563" y="79" font-size="16" font-weight="700" text-anchor="middle">Исключено содержимое</text>
+<g font-family="monospace" font-size="14"><text x="41" y="111">/artifacts/</text><text x="41" y="132">!/artifacts/README.txt</text><text x="407" y="111">/artifacts/*</text><text x="407" y="132">!/artifacts/README.txt</text></g>
+<rect x="41" y="153" width="310" height="43" rx="8" fill="#ffe4e6" stroke="#be123c"/>
+<rect x="407" y="153" width="310" height="43" rx="8" fill="#ccfbf1" stroke="#047857"/>
+<text x="196" y="180" text-anchor="middle" font-size="15" font-weight="700">README.txt: исключён</text>
+<text x="562" y="180" text-anchor="middle" font-size="15" font-weight="700">README.txt: доступен</text>
+<text x="196" y="227" text-anchor="middle" font-size="13" fill="#9f1239">Git не обходит закрытого родителя</text>
+<text x="562" y="227" text-anchor="middle" font-size="13" fill="#065f46">Последнее правило возвращает файл</text>
+<text x="380" y="284" text-anchor="middle" font-size="13" fill="#475569">Правила не удаляют файлы с диска и не меняют историю.</text>
+</g></svg>
