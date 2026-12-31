@@ -77,3 +77,12 @@ for(const level of ['junior','middle']){
   assert(html.includes('href="#/lesson/arch-indexes/'));
   assert(html.includes('def rank_key(row):'));
 }
+
+for(const level of ['junior','middle']){
+  html=go('#/lesson/shell-functions/'+level);
+  assert(html.includes('shell-three-statuses.svg'));
+  assert(html.includes('Мини-опыт: три результата поиска в каталоге'));
+  assert(html.includes('href="#/lesson/shell-model/'));
+  assert(html.includes('href="#/lesson/shell-io/'));
+  assert(html.includes('lookup()'));
+}

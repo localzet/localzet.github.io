@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 329" role="img" aria-labelledby="title desc">
+<title id="title">Три исхода поиска</title>
+<desc id="desc">GNU grep возвращает 0 при совпадении, 1 если совпадений нет и 2 при ошибке. Ветви обработки выдают разные сообщения и сохраняют статус.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<rect x="4" y="4" width="752" height="321" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#0f172a">
+<text x="380" y="32" font-size="21" font-weight="700">Ничего не найдено ≠ ошибка поиска</text>
+<rect x="237" y="51" width="286" height="57" rx="10" fill="#fff" stroke="#94a3b8"/>
+<text x="380" y="75" font-size="16" font-weight="700">grep -F -x</text>
+<text x="380" y="94" font-size="13">Поиск строки в каталоге</text>
+<g stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"><path d="M380 109v25H132v47"/><path d="M380 109v72"/><path d="M380 109v25H628v47"/></g>
+<rect x="25" y="183" width="214" height="91" rx="12" fill="#ccfbf1" stroke="#047857"/>
+<rect x="273" y="183" width="214" height="91" rx="12" fill="#e0f2fe" stroke="#0284c7"/>
+<rect x="521" y="183" width="214" height="91" rx="12" fill="#ffe4e6" stroke="#be123c"/>
+<g font-size="17" font-weight="700"><text x="132" y="211">Статус 0</text><text x="380" y="211">Статус 1</text><text x="628" y="211">Статус 2</text></g>
+<g font-size="14"><text x="132" y="236">Найдено</text><text x="380" y="236">Не найдено</text><text x="628" y="236">Ошибка чтения</text><text x="132" y="258">Совпадение есть</text><text x="380" y="258">Каталог прочитан</text><text x="628" y="258">Результат неизвестен</text></g>
+<text x="380" y="308" font-size="13" fill="#475569">В else сразу сохранить $?; сохранить различие между статусами. GNU grep.</text>
+</g></svg>

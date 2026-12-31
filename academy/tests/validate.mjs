@@ -1287,6 +1287,26 @@ if(spawnSync('sh',['-n'],{input:shellFunctionsLab,encoding:'utf8'}).status===0){
   console.log('PASS: sh real argument, input and status contract, cleanup and two mutations in isolated fixture');
 }else throw new Error('Shell scenario has invalid syntax or sh unavailable');
 
+const shellDecisionJunior=win.ATLAS_LEVELS.junior['shell-functions'].body;
+const shellDecisionLab=shellFunctions.match(/## Мини-опыт: три результата поиска в каталоге[\s\S]*?~~~bash\n([\s\S]+?)\n~~~/)?.[1];
+assert(shellDecisionLab);
+assert(shellDecisionJunior.includes('shell-three-statuses.svg'));
+assert(shellFunctions.includes('shell-three-statuses.svg'));
+assert(shellDecisionJunior.includes(shellDecisionLab));
+if(spawnSync('bash',['--version'],{encoding:'utf8'}).status===0 && spawnSync('grep',['--version'],{encoding:'utf8'}).stdout?.includes('GNU grep')){
+  const run=spawnSync('bash',['--noprofile','--norc','-c',shellDecisionLab],{encoding:'utf8',timeout:10000});
+  assert.equal(run.status,0,run.stderr);
+  assert.equal(run.stdout.trim(),'0: Найдено\n1: Не найдено\n2: Ошибка чтения\nДиагностика: есть');
+  for(const [from,to] of [['grep -F -x --','grep -F --'],["printf 'Не найдено\\n'; return 1","printf 'Не найдено\\n'; return 0"]]){
+    const altered=shellDecisionLab.replace(from,to);
+    assert.notEqual(altered,shellDecisionLab);
+    const bad=spawnSync('bash',['--noprofile','--norc','-c',altered],{encoding:'utf8',timeout:10000});
+    assert.equal(bad.status,1,bad.stderr);
+    assert.equal(bad.stdout.trim(),'0: Найдено');
+  }
+  console.log('PASS: Bash exact grep status distinctions, missing file diagnostics and two mutations');
+}else console.log('SKIP: Bash decision experiment requires GNU grep');
+
 const zshConfig=win.ATLAS_DATA.lessons.find(l=>l.id==='zsh-config').body;
 const zshConfigLab=zshConfig.match(/~~~sh\n([\s\S]+?)\n~~~/)?.[1];
 assert(zshConfigLab);
