@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-labelledby="title desc">
+<title id="title">Переименование в Git и два представления diff</title>
+<desc id="desc">Снимок A содержит draft.txt, снимок B guide.txt с одинаковым содержимым. При сравнении Git может показать R100 или без распознавания D draft и A guide.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<rect x="4" y="4" width="752" height="302" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" fill="#0f172a" text-anchor="middle">
+<text x="380" y="32" font-size="21" font-weight="700">Снимки и сравнение: одна правка путей</text>
+<rect x="54" y="52" width="255" height="80" rx="12" fill="#e0f2fe" stroke="#0284c7"/>
+<rect x="451" y="52" width="255" height="80" rx="12" fill="#ccfbf1" stroke="#047857"/>
+<text x="181" y="76" font-size="16" font-weight="700">Снимок A</text><text x="579" y="76" font-size="16" font-weight="700">Снимок B</text>
+<text x="181" y="100" font-size="15">draft.txt</text><text x="579" y="100" font-size="15">guide.txt</text>
+<text x="181" y="119" font-size="13">те же байты файла</text><text x="579" y="119" font-size="13">те же байты файла</text>
+<path d="M310 92H449" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="380" y="80" font-size="13">Сравнение</text>
+<rect x="54" y="167" width="310" height="90" rx="12" fill="#fff" stroke="#94a3b8"/>
+<rect x="396" y="167" width="310" height="90" rx="12" fill="#fff" stroke="#94a3b8"/>
+<text x="209" y="191" font-size="15" font-weight="700">С распознаванием</text><text x="551" y="191" font-size="15" font-weight="700">Без распознавания</text>
+<text x="209" y="223" font-size="14">R100 draft.txt → guide.txt</text>
+<text x="551" y="218" font-size="14">D draft.txt</text><text x="551" y="239" font-size="14">A guide.txt</text>
+<text x="380" y="285" font-size="13" fill="#475569">Два вида diff описывают одинаковые снимки, а не разные коммиты.</text>
+</g></svg>
