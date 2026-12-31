@@ -1140,6 +1140,26 @@ if(spawnSync('python3',['--version'],{encoding:'utf8'}).status===0){
   console.log('PASS: Python parsing, ten score cases and three mutations');
 }else console.log('SKIP: Python flow experiment requires Python 3');
 
+const pythonArgumentsJunior=win.ATLAS_LEVELS.junior['python-flow-functions'].body;
+const pythonArgumentsLab=pythonFlow.match(/## Мини-опыт: почему новый дневник вдруг содержит старые записи[\s\S]*?~~~python\n([\s\S]+?)\n~~~/)?.[1];
+assert(pythonArgumentsLab);
+assert(pythonArgumentsJunior.includes('python-function-defaults.svg'));
+assert(pythonFlow.includes('python-function-defaults.svg'));
+assert(pythonArgumentsJunior.includes(pythonArgumentsLab));
+if(spawnSync('python3',['--version'],{encoding:'utf8'}).status===0){
+  const run=spawnSync('python3',['-c',pythonArgumentsLab],{encoding:'utf8',timeout:10000});
+  assert.equal(run.status,0,run.stderr);
+  assert.equal(run.stdout.trim(),"Общий: ['Git', 'Linux']\nОтдельные: ['Git'] ['Linux']\nПереданный: ['Python']");
+  for(const [from,to] of [['def add_note(title, notes=None):','def add_note(title, notes=[]):'],['if notes is None:','if not notes:']]){
+    const altered=pythonArgumentsLab.replace(from,to);
+    assert.notEqual(altered,pythonArgumentsLab);
+    const bad=spawnSync('python3',['-c',altered],{encoding:'utf8',timeout:10000});
+    assert.equal(bad.status,1,bad.stderr);
+    assert.match(bad.stderr,/AssertionError/);
+  }
+  console.log('PASS: Python mutable defaults, explicit empty argument, and two mutations');
+}else console.log('SKIP: Python argument experiment requires Python 3');
+
 const pythonPackages=win.ATLAS_DATA.lessons.find(l=>l.id==='python-packages').body;
 const pythonPackagesLab=pythonPackages.match(/~~~python\n([\s\S]+?)\n~~~/)?.[1];
 assert(pythonPackagesLab);
