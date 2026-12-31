@@ -1221,6 +1221,26 @@ if(spawnSync('bash',['--version'],{encoding:'utf8'}).status===0){
   console.log('PASS: Bash exact argument boundaries, export isolation and two mutations');
 }else console.log('SKIP: shell-model requires Bash');
 
+const shellArraysJunior=win.ATLAS_LEVELS.junior['shell-model'].body;
+const shellArraysLab=shellModel.match(/## Мини-опыт: собираем команду из отдельных карточек[\s\S]*?~~~bash\n([\s\S]+?)\n~~~/)?.[1];
+assert(shellArraysLab);
+assert(shellArraysJunior.includes('shell-array-arguments.svg'));
+assert(shellModel.includes('shell-array-arguments.svg'));
+assert(shellArraysJunior.includes(shellArraysLab));
+if(spawnSync('bash',['--version'],{encoding:'utf8'}).status===0){
+  const run=spawnSync('bash',['--noprofile','--norc','-c',shellArraysLab],{encoding:'utf8',timeout:10000});
+  assert.equal(run.status,0,run.stderr);
+  assert.equal(run.stdout.trim(),'Аргументов: 5\n<--title>\n<Мой проект>\n<--tag>\n<>\n<*.txt>');
+  for(const [from,to] of [['--tag "$tag")','--tag $tag)'],['"${cmd[@]}"','${cmd[@]}']]){
+    const altered=shellArraysLab.replace(from,to);
+    assert.notEqual(altered,shellArraysLab);
+    const bad=spawnSync('bash',['--noprofile','--norc','-c',altered],{encoding:'utf8',timeout:10000});
+    assert.equal(bad.status,1,bad.stderr);
+    assert.equal(bad.stdout.trim(),'');
+  }
+  console.log('PASS: Bash indexed array preserves exact arguments, empty value and two quote mutations');
+}else console.log('SKIP: Bash array experiment requires Bash');
+
 const shellIO=win.ATLAS_DATA.lessons.find(l=>l.id==='shell-io').body;
 const shellIOLab=shellIO.match(/~~~bash\n([\s\S]+?)\n~~~/)?.[1];
 assert(shellIOLab);
