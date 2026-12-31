@@ -86,3 +86,12 @@ for(const level of ['junior','middle']){
   assert(html.includes('href="#/lesson/shell-io/'));
   assert(html.includes('lookup()'));
 }
+
+for(const level of ['junior','middle']){
+  html=go('#/lesson/shell-model/'+level);
+  assert(html.includes('shell-array-arguments.svg'));
+  assert(html.includes('Мини-опыт: собираем команду из отдельных карточек'));
+  assert(html.includes('href="#/lesson/python-values/'));
+  assert(html.includes('href="#/lesson/shell-functions/'));
+  assert(html.includes('receipt()'));
+}

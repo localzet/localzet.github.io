@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 307" role="img" aria-labelledby="title desc">
+<title id="title">От массива Bash к аргументам</title>
+<desc id="desc">Массив содержит название функции и пять аргументов. Двойные кавычки вокруг раскрытия at сохраняют пробелы, пустой элемент и буквальный шаблон.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<rect x="4" y="4" width="752" height="299" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#0f172a">
+<text x="380" y="32" font-size="21" font-weight="700">Границы аргументов в массиве</text>
+<text x="380" y="63" font-size="15" font-weight="700">Массив cmd: 6 самостоятельных элементов</text>
+<g fill="#e0f2fe" stroke="#0284c7"><rect x="24" y="78" width="105" height="49" rx="8"/><rect x="139" y="78" width="105" height="49" rx="8"/><rect x="254" y="78" width="152" height="49" rx="8"/><rect x="416" y="78" width="105" height="49" rx="8"/><rect x="531" y="78" width="87" height="49" rx="8"/><rect x="628" y="78" width="108" height="49" rx="8"/></g>
+<g font-size="14"><text x="76" y="107">receipt</text><text x="191" y="107">--title</text><text x="330" y="107">Мой проект</text><text x="468" y="107">--tag</text><text x="574" y="107">""</text><text x="682" y="107">*.txt</text></g>
+<g stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"><path d="M380 128v43"/></g>
+<rect x="24" y="174" width="712" height="28" rx="8" fill="#334155"/>
+<text x="380" y="193" font-size="14" font-weight="700" fill="#fff">Команда: receipt · 5 аргументов</text>
+<g fill="#ccfbf1" stroke="#047857"><rect x="139" y="214" width="105" height="45" rx="8"/><rect x="254" y="214" width="152" height="45" rx="8"/><rect x="416" y="214" width="105" height="45" rx="8"/><rect x="531" y="214" width="87" height="45" rx="8"/><rect x="628" y="214" width="108" height="45" rx="8"/></g>
+<g font-size="14"><text x="191" y="241">--title</text><text x="330" y="241">Мой проект</text><text x="468" y="241">--tag</text><text x="574" y="241">пусто</text><text x="682" y="241">*.txt</text></g>
+<text x="380" y="285" font-size="13" fill="#475569">Раскрытие в двойных кавычках сохраняет пробелы, пустые значения и шаблоны.</text>
+</g></svg>
