@@ -131,3 +131,12 @@ for(const level of ['junior','middle']){
   assert(html.includes('href="#/lesson/python-flow-functions/'));
   assert(html.includes('def read_result(text):'));
 }
+
+for(const level of ['junior','middle']){
+  html=go('#/lesson/arch-testing/'+level);
+  assert(html.includes('arch-boundary-days.svg'));
+  assert(html.includes('Мини-опыт: тестируем границы'));
+  assert(html.includes('href="#/lesson/python-packages/'));
+  assert(html.includes('href="#/lesson/python-flow-functions/'));
+  assert(html.includes('LoanBoundaryTests'));
+}
