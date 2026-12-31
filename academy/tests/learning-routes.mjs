@@ -113,3 +113,12 @@ for(const level of ['junior','middle']){
   assert(html.includes('href="#/lesson/git-history-reading/'));
   assert(html.includes('atlas-git-rename-'));
 }
+
+for(const level of ['junior','middle']){
+  html=go('#/lesson/git-ignore-attributes/'+level);
+  assert(html.includes('git-ignore-parent.svg'));
+  assert(html.includes('Мини-опыт: исключаем папку сборки'));
+  assert(html.includes('href="#/lesson/git-index/'));
+  assert(html.includes('href="#/lesson/git-origins/'));
+  assert(html.includes('atlas-ignore-parent-'));
+}
