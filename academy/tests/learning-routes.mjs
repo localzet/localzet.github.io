@@ -122,3 +122,12 @@ for(const level of ['junior','middle']){
   assert(html.includes('href="#/lesson/git-origins/'));
   assert(html.includes('atlas-ignore-parent-'));
 }
+
+for(const level of ['junior','middle']){
+  html=go('#/lesson/python-packages/'+level);
+  assert(html.includes('python-json-contract.svg'));
+  assert(html.includes('Мини-опыт: читаем JSON с помощью стандартной библиотеки'));
+  assert(html.includes('href="#/lesson/python-values/'));
+  assert(html.includes('href="#/lesson/python-flow-functions/'));
+  assert(html.includes('def read_result(text):'));
+}

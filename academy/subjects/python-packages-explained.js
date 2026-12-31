@@ -109,6 +109,81 @@ with tempfile.TemporaryDirectory(prefix="atlas-package-") as directory:
 
 Самопроверка: измените double так, чтобы она умножала на три. Какой assert обнаружит ошибку первым? Добавьте функцию triple и второй тест. Затем в отдельном собственном проекте соберите wheel по официальному руководству PyPA; установите только свой артефакт в новое окружение и проверьте, что импорт работает из другой рабочей папки.
 `;
-  junior.body = intro + "\n## Первые модули\n\n" + junior.body;
-  lesson.body = intro + "\n" + lab + "\n## Дополнительная практика с пакетами\n\n" + lesson.body;
+  const jsonLab = `## Мини-опыт: читаем JSON с помощью стандартной библиотеки
+
+Представьте школьный конкурс, в котором результаты передаются из одной программы в другую. Вместо текста со свободными фразами программы могут обмениваться структурированными данными. JSON — текстовый формат: объект содержит поля с именами, массив — последовательность значений. Например, {"name":"Ира","score":0} означает один результат.
+
+Модуль json уже входит в стандартную библиотеку Python. Его не надо устанавливать через pip. json.loads превращает текст в объекты Python, json.dumps — наоборот. Объект JSON обычно становится словарём, массив — списком, строка — str, числа — int или float, true/false — True/False, null — None. Подробнее о [типах Python](atlas:python-values).
+
+![Текст JSON сначала разбирается, затем проверяется по правилам приложения; это две разные проверки](./assets/illustrations/python-json-contract.svg)
+
+### Синтаксис JSON и правила нашей программы
+
+Валидный JSON ещё не гарантирует, что в нём есть нужные поля. Например, {} — допустимый JSON, но там отсутствует балл. Наша программа принимает объект с непустым именем и целым баллом от 0 до 100 включительно.
+
+Важно не перепутать три ситуации: поля score нет, поле явно содержит null, поле содержит 0. Ноль — корректная оценка. Если проверять только if not score, мы потеряем законный ноль. Кроме того, bool в Python — подкласс int: True может пройти проверку isinstance(score, int), хотя для нашего договора логическое значение не является оценкой. Проверим тип явно.
+
+### Проверяем данные и ошибки
+
+~~~python
+import json
+
+def read_result(text):
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        return "Некорректный JSON", None
+
+    if not isinstance(data, dict):
+        return "Ожидался объект", None
+    if "score" not in data:
+        return "Нет поля score", None
+    score = data["score"]
+    if score is None:
+        return "Пустой балл", None
+    if type(score) is not int or not 0 <= score <= 100:
+        return "Неверный балл", None
+
+    name = data.get("name")
+    if not isinstance(name, str) or not name.strip():
+        return "Неверное имя", None
+    return "OK", (name.strip(), score)
+
+cases = [
+    ('{"name":" Ира ","score":0}', ("OK", ("Ира", 0))),
+    ('{"name":"Лев","score":100}', ("OK", ("Лев", 100))),
+    ('{"name":"Ира"}', ("Нет поля score", None)),
+    ('{"name":"Ира","score":null}', ("Пустой балл", None)),
+    ('{"name":"Ира","score":true}', ("Неверный балл", None)),
+    ('{"name":"Ира","score":"90"}', ("Неверный балл", None)),
+    ('{"name":"Ира","score":-1}', ("Неверный балл", None)),
+    ('{"name":"Ира","score":101}', ("Неверный балл", None)),
+    ('{"name":"  ","score":5}', ("Неверное имя", None)),
+    ('[]', ("Ожидался объект", None)),
+    ('{"score":}', ("Некорректный JSON", None)),
+]
+
+for text, expected in cases:
+    assert read_result(text) == expected, (text, expected)
+
+status, result = read_result(cases[0][0])
+assert status == "OK"
+name, score = result
+encoded = json.dumps({"name": name, "score": score}, ensure_ascii=False)
+assert json.loads(encoded) == {"name": "Ира", "score": 0}
+print("Проверено:", len(cases))
+print("JSON:", encoded)
+~~~
+
+Ожидаемый результат: «Проверено: 11», затем JSON: {"name": "Ира", "score": 0}. Повторное декодирование проверяет значения, а не точное оформление текста: пробелы или способ записи Unicode могут отличаться.
+
+Мы перехватываем только JSONDecodeError на этапе разбора. Все остальные правила относятся к приложению. Метод get возвращает None для отсутствующего ключа по умолчанию, поэтому там, где важно различить отсутствие поля и явное null, сначала проверяем наличие ключа. В более крупном проекте такую проверку можно описать формальной схемой. Здесь достаточно небольших функций и понятных сообщений.
+
+Самопроверка: замените if score is None на if not score — первый случай с нулём должен упасть. Затем замените type(score) is not int на not isinstance(score, int) — почему True теперь ошибочно принимается? Оба дефекта обнаруживают проверки. Для дополнительных примеров ошибок и возврата результата см. [функции и исключения](atlas:python-flow-functions) и [проверки поведения](atlas:arch-testing).
+
+Первоисточник: [модуль json](https://docs.python.org/3/library/json.html).
+
+`;
+  junior.body = intro + "\n" + jsonLab + "\n## Первые модули\n\n" + junior.body;
+  lesson.body = intro + "\n" + lab + "\n" + jsonLab + "\n## Дополнительная практика с пакетами\n\n" + lesson.body;
 })();
