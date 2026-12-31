@@ -1120,6 +1120,26 @@ if(spawnSync('python3',['--version'],{encoding:'utf8'}).status===0){
   console.log('PASS: Python references, shallow/deep copies, Unicode, unhashable key and two mutations');
 }else console.log('SKIP: Python object experiment requires Python 3');
 
+const pythonSortingJunior=win.ATLAS_LEVELS.junior['python-values'].body;
+const pythonSortingLab=pythonValues.match(/## Мини-опыт: список результатов школьного конкурса[\s\S]*?~~~python\n([\s\S]+?)\n~~~/)?.[1];
+assert(pythonSortingLab);
+assert(pythonSortingJunior.includes('python-sorting-keys.svg'));
+assert(pythonValues.includes('python-sorting-keys.svg'));
+assert(pythonSortingJunior.includes(pythonSortingLab));
+if(spawnSync('python3',['--version'],{encoding:'utf8'}).status===0){
+  const run=spawnSync('python3',['-c',pythonSortingLab],{encoding:'utf8',timeout:10000});
+  assert.equal(run.status,0,run.stderr);
+  assert.equal(run.stdout.trim(),'По баллам: [4, 3, 2, 1]\nРейтинг: [4, 1, 2, 3]\nЖурнал: [3, 4, 2, 1]');
+  for(const [from,to] of [['return (-row["score"],','return (row["score"],'],[', row["id"])',')']]){
+    const altered=pythonSortingLab.replace(from,to);
+    assert.notEqual(altered,pythonSortingLab);
+    const bad=spawnSync('python3',['-c',altered],{encoding:'utf8',timeout:10000});
+    assert.equal(bad.status,1,bad.stderr);
+    assert.match(bad.stderr,/AssertionError/);
+  }
+  console.log('PASS: Python sorting stability, compound keys, unchanged input and two mutations');
+}else console.log('SKIP: Python sorting experiment requires Python 3');
+
 const pythonFlow=win.ATLAS_DATA.lessons.find(l=>l.id==='python-flow-functions').body;
 const pythonFlowLab=pythonFlow.match(/~~~python\n([\s\S]+?)\n~~~/)?.[1];
 assert(pythonFlowLab);

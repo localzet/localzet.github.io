@@ -68,3 +68,12 @@ for(const level of ['junior','middle']){
   assert(html.includes('href="#/lesson/arch-testing/'));
   assert(html.includes('def add_note(title, notes=None):'));
 }
+
+for(const level of ['junior','middle']){
+  html=go('#/lesson/python-values/'+level);
+  assert(html.includes('python-sorting-keys.svg'));
+  assert(html.includes('Мини-опыт: список результатов школьного конкурса'));
+  assert(html.includes('href="#/lesson/python-flow-functions/'));
+  assert(html.includes('href="#/lesson/arch-indexes/'));
+  assert(html.includes('def rank_key(row):'));
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 356" role="img" aria-labelledby="title desc">
+<title id="title">От журнала к рейтингу</title>
+<desc id="desc">Журнал поступления содержит заявки номер 3, 4, 2 и 1. Стабильная сортировка по баллу даёт 4, 3, 2, 1. Полный ключ балл, имя и номер даёт 4, 1, 2, 3. Журнал не меняется.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<rect x="4" y="4" width="752" height="348" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#0f172a">
+<text x="380" y="32" font-size="21" font-weight="700">Сортировка: одинаковые баллы, разные правила</text>
+<rect x="193" y="49" width="374" height="65" rx="12" fill="#fff" stroke="#94a3b8"/>
+<text x="380" y="75" font-size="16" font-weight="700">Журнал поступления</text>
+<text x="380" y="98" font-size="15">№3 · №4 · №2 · №1</text>
+<g stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"><path d="M380 115v26H194v31"/><path d="M380 115v26H566v31"/></g>
+<rect x="24" y="175" width="340" height="143" rx="12" fill="#e0f2fe" stroke="#0284c7"/>
+<rect x="396" y="175" width="340" height="143" rx="12" fill="#ccfbf1" stroke="#047857"/>
+<text x="194" y="200" font-size="16" font-weight="700">Только баллы по убыванию</text>
+<text x="194" y="224" font-size="15">№4 · №3 · №2 · №1</text>
+<text x="194" y="248" font-size="14">100 · 90 · 90 · 90</text>
+<text x="194" y="278" font-size="13" fill="#075985">Равные баллы: прежний порядок</text>
+<text x="566" y="200" font-size="16" font-weight="700">Балл ↓, имя ↑, номер ↑</text>
+<text x="566" y="224" font-size="15">№4 · №1 · №2 · №3</text>
+<text x="566" y="248" font-size="14">Лев · Аня · Ира · Ира</text>
+<text x="566" y="278" font-size="13" fill="#065f46">Дополнительные критерии решают равенство</text>
+<text x="380" y="339" font-size="13" fill="#475569">sorted создаёт отдельный список и не переставляет строки исходного журнала.</text>
+</g></svg>
