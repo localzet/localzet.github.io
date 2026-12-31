@@ -59,3 +59,12 @@ console.log(`PASS: ${routes} real course-level routes, home, subject navigation,
 html=go('#/lesson/arch-testing/junior');assert(html.includes('arch-junior-test.svg'));assert(html.includes('href="#/lesson/arch-contracts/'));
 
 html=go('#/lesson/arch-monolith/junior');assert(html.includes('arch-junior-monolith.svg'));assert(html.includes('href="#/lesson/arch-testing/'));
+
+for(const level of ['junior','middle']){
+  html=go('#/lesson/python-flow-functions/'+level);
+  assert(html.includes('python-function-defaults.svg'));
+  assert(html.includes('Мини-опыт: почему новый дневник вдруг содержит старые записи'));
+  assert(html.includes('href="#/lesson/python-values/'));
+  assert(html.includes('href="#/lesson/arch-testing/'));
+  assert(html.includes('def add_note(title, notes=None):'));
+}
