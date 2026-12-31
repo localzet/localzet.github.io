@@ -1200,6 +1200,26 @@ if(spawnSync('python3',['--version'],{encoding:'utf8'}).status===0){
   console.log('PASS: Python temporary package import, module launch, unittest and two mutations, no installation');
 }else console.log('SKIP: Python package experiment requires Python 3');
 
+const pythonJsonJunior=win.ATLAS_LEVELS.junior['python-packages'].body;
+const pythonJsonLab=pythonPackages.match(/## Мини-опыт: читаем JSON с помощью стандартной библиотеки[\s\S]*?~~~python\n([\s\S]+?)\n~~~/)?.[1];
+assert(pythonJsonLab);
+assert(pythonPackages.includes('python-json-contract.svg'));
+assert(pythonJsonJunior.includes('python-json-contract.svg'));
+assert(pythonJsonJunior.includes(pythonJsonLab));
+if(spawnSync('python3',['--version'],{encoding:'utf8'}).status===0){
+  const run=spawnSync('python3',['-c',pythonJsonLab],{encoding:'utf8',timeout:10000});
+  assert.equal(run.status,0,run.stderr);
+  assert.equal(run.stdout.trim(),'Проверено: 11\nJSON: {"name": "Ира", "score": 0}');
+  for(const [from,to] of [['if score is None:','if not score:'],['type(score) is not int','not isinstance(score, int)']]){
+    const altered=pythonJsonLab.replace(from,to);
+    assert.notEqual(altered,pythonJsonLab);
+    const bad=spawnSync('python3',['-c',altered],{encoding:'utf8',timeout:10000});
+    assert.equal(bad.status,1,bad.stderr);
+    assert.match(bad.stderr,/AssertionError/);
+  }
+  console.log('PASS: Python JSON decode, eleven application data cases, roundtrip and two mutations');
+}else console.log('SKIP: Python JSON experiment requires Python 3');
+
 const gitEmptyFolders=win.ATLAS_DATA.lessons.find(l=>l.id==='git-origins').body;
 const gitEmptyFoldersJunior=win.ATLAS_LEVELS.junior['git-origins'].body;
 const gitEmptyFoldersLab=gitEmptyFolders.match(/## Мини-опыт: почему Git не сохраняет пустую папку[\s\S]*?~~~python\n([\s\S]+?)\n~~~/)?.[1];

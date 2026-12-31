@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-labelledby="title desc">
+<title id="title">От текста JSON до проверенного результата</title>
+<desc id="desc">JSON текст сначала проходит синтаксический разбор. Если разбор успешен, Python проверяет типы, наличие полей и диапазон балла. Если обоими этапами всё принято, появляется результат, иначе диагностика.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<rect x="4" y="4" width="752" height="302" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#0f172a">
+<text x="380" y="32" font-size="21" font-weight="700">Синтаксис и правила данных — отдельные проверки</text>
+<rect x="23" y="63" width="210" height="78" rx="10" fill="#fff" stroke="#94a3b8"/>
+<rect x="274" y="63" width="210" height="78" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+<rect x="527" y="63" width="210" height="78" rx="10" fill="#ccfbf1" stroke="#047857"/>
+<text x="128" y="87" font-size="16" font-weight="700">Текст JSON</text><text x="128" y="114" font-size="13">{"name":"Ира","score":0}</text>
+<text x="379" y="87" font-size="16" font-weight="700">json.loads</text><text x="379" y="114" font-size="13">Словарь Python?</text>
+<text x="632" y="87" font-size="16" font-weight="700">Проверить поля</text><text x="632" y="114" font-size="13">Имя, score: 0…100</text>
+<g stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"><path d="M234 102h38"/><path d="M485 102h40"/><path d="M379 142v39H197v25"/><path d="M632 142v39H499v25"/><path d="M632 142v65"/></g>
+<rect x="64" y="209" width="266" height="62" rx="10" fill="#ffe4e6" stroke="#be123c"/>
+<rect x="352" y="209" width="184" height="62" rx="10" fill="#ffe4e6" stroke="#be123c"/>
+<rect x="552" y="209" width="184" height="62" rx="10" fill="#ccfbf1" stroke="#047857"/>
+<text x="197" y="236" font-size="14" font-weight="700">Некорректный JSON</text><text x="197" y="255" font-size="13">Разбор не удался</text>
+<text x="444" y="236" font-size="14" font-weight="700">Неверный балл</text><text x="444" y="255" font-size="13">Правило не прошло</text>
+<text x="644" y="236" font-size="14" font-weight="700">OK</text><text x="644" y="255" font-size="13">Ира, 0</text>
+<text x="380" y="292" font-size="13" fill="#475569">Ноль — корректное значение, в отличие от отсутствия поля и null.</text>
+</g></svg>
