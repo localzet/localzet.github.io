@@ -79,6 +79,80 @@ sh -n проверяет синтаксис; ShellCheck находит расп�
 
 Первоисточник: [POSIX Shell Command Language](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html), [Bash Bourne Shell Builtins](https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html), [GNU mktemp](https://www.gnu.org/software/coreutils/manual/html_node/mktemp-invocation.html).
 `;
-  junior.body = intro + "\n## Первые проверки\n\n" + junior.body;
-  lesson.body = intro + "\n" + lab + "\n" + diagnostic;
+  const decisionLab = String.raw`## Мини-опыт: три результата поиска в каталоге
+
+Библиотекарь ищет книгу в школьном каталоге. Нашёл — ответил «есть». Не нашёл — ответил «нет». Но если сам каталог недоступен, библиотекарь ещё не знает, есть ли книга. Это три разных результата; нельзя относить всё, кроме «есть», к ответу «нет».
+
+![Три исхода grep: совпадение, отсутствие совпадения и ошибка чтения](./assets/illustrations/shell-three-statuses.svg)
+
+### Что на самом деле проверяет if
+
+Оболочка выполняет команду после ключевого слова if и смотрит на её статус завершения. Ноль означает успешный результат, при другом статусе выполняется ветка else (или проверяется следующее elif). Запись [ ... ] тоже команда проверки, а не специальные скобки в стиле Python. Пробелы нужны, чтобы оболочка передала отдельные аргументы.
+
+Для GNU grep статус 0 означает совпадение, 1 — совпадений нет, 2 — ошибка. Поэтому внутри else сразу забираем $? и разбираем его через case. После printf или другой команды будет уже её статус, а не исходный. Если использовать ! grep, статус инвертируется: такой вариант подходит для двух веток, но теряет исходное различие между 1 и 2. Сравните с [потоками и каналами](atlas:shell-io).
+
+### Проверяем три ветки сами
+
+Сохраните пример и запустите в Bash на GNU/Linux. Создаётся один временный каталог с вымышленным списком курсов. В конце он удаляется. Никаких внешних файлов, установок и сетевых запросов.
+
+~~~bash
+(
+  set -eu
+  tmp=$(mktemp -d)
+  trap 'rm -f -- "$tmp/catalog" "$tmp/errors"; rmdir -- "$tmp"' EXIT
+  printf '%s\n' 'Git курс' 'DockerCompose' 'Python' >"$tmp/catalog"
+
+  lookup() {
+    if grep -F -x -- "$1" "$2" >/dev/null; then
+      printf 'Найдено\n'
+      return 0
+    else
+      status=$?
+      case "$status" in
+        1) printf 'Не найдено\n'; return 1 ;;
+        *) printf 'Ошибка чтения\n'; return "$status" ;;
+      esac
+    fi
+  }
+
+  check() {
+    expected=$1
+    expected_text=$2
+    shift 2
+    if actual=$(lookup "$@" 2>"$tmp/errors"); then
+      code=0
+    else
+      code=$?
+    fi
+    test "$code" -eq "$expected"
+    test "$actual" = "$expected_text"
+    printf '%s: %s\n' "$code" "$actual"
+  }
+
+  check 0 'Найдено' 'Git курс' "$tmp/catalog"
+  check 1 'Не найдено' 'Docker' "$tmp/catalog"
+  check 2 'Ошибка чтения' 'Git курс' "$tmp/missing"
+  test -s "$tmp/errors"
+  printf 'Диагностика: есть\n'
+)
+~~~
+
+Ожидаемый результат:
+
+- 0: Найдено
+- 1: Не найдено
+- 2: Ошибка чтения
+- Диагностика: есть
+
+grep -F ищет буквальную строку, -x требует совпадения всей строки, -- завершает список параметров. Поэтому «Docker» не равен «DockerCompose», а кавычки вокруг "$1" сохраняют даже название с пробелами как один аргумент. Подробнее о [разборе аргументов](atlas:shell-model).
+
+Мы отправляем обычный вывод grep в /dev/null, поскольку для решения нужен его статус, а диагностику не теряем: в опыте check записывает её в отдельный временный файл. Строка «Диагностика: есть» подтверждает, что при отсутствующем каталоге эта информация была. Другие реализации grep могут использовать для ошибки любой статус больше 1; в учебном GNU/Linux проверяем именно 2.
+
+Самопроверка: уберите -x из grep и объясните, почему «Docker» ошибочно считается найденным. Затем в ветке case для статуса 1 замените return 1 на return 0: текст будет прежним, но программа сообщит об успехе. Оба изменения должны выявить тесты. Это пример того, почему [проверять результат и контракт](atlas:arch-testing) лучше, чем доверять одному видимому сообщению.
+
+Первоисточник: [GNU grep, Exit Status](https://www.gnu.org/software/grep/manual/html_node/Exit-Status.html) и [Bash Conditional Constructs](https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html).
+
+`;
+  junior.body = intro + "\n" + decisionLab + "\n## Первые проверки\n\n" + junior.body;
+  lesson.body = intro + "\n" + lab + "\n" + decisionLab + "\n" + diagnostic;
 })();
