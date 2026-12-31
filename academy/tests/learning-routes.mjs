@@ -95,3 +95,12 @@ for(const level of ['junior','middle']){
   assert(html.includes('href="#/lesson/shell-functions/'));
   assert(html.includes('receipt()'));
 }
+
+for(const level of ['junior','middle']){
+  html=go('#/lesson/git-origins/'+level);
+  assert(html.includes('git-empty-folders.svg'));
+  assert(html.includes('Мини-опыт: почему Git не сохраняет пустую папку'));
+  assert(html.includes('href="#/lesson/git-index/'));
+  assert(html.includes('href="#/lesson/git-ignore-attributes/'));
+  assert(html.includes('atlas-git-folders-'));
+}
