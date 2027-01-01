@@ -283,6 +283,16 @@ const aiTaskRun=spawnSync(process.execPath,['-e',aiTaskExample],{encoding:'utf8'
 assert.equal(aiTaskRun.status,0,aiTaskRun.stderr);
 assert.equal(aiTaskRun.stdout.trim(),['incomplete own open: FAIL','incomplete own closed: PASS','incomplete empty: FAIL','incomplete invalid status: FAIL','incomplete: 1/4','corrected own open: PASS','corrected own closed: PASS','corrected empty: PASS','corrected invalid status: PASS','corrected: 4/4'].join('\n'));
 console.log('PASS: published AI task exercise detects incomplete behavior without an AI account');
+const goalExample=aiTask.match(/~~~js\n([\s\S]+?)\n~~~/)?.[1];
+assert(goalExample);
+const goalRun=spawnSync(process.execPath,['-e',goalExample],{encoding:'utf8',timeout:3000});
+assert.equal(goalRun.status,0,goalRun.stderr);
+assert.equal(goalRun.stdout.trim(),'scan: PASS, reads=15, REJECT\nlast: FAIL, reads=4, REJECT\nfirst: PASS, reads=4, ACCEPT');
+const relaxedGoal=spawnSync(process.execPath,['-e',goalExample.replace('const budget = 4;', 'const budget = 15;')],{encoding:'utf8',timeout:3000});
+assert.equal(relaxedGoal.status,0,relaxedGoal.stderr);
+assert.equal(relaxedGoal.stdout.trim(),'scan: PASS, reads=15, ACCEPT\nlast: FAIL, reads=4, REJECT\nfirst: PASS, reads=4, ACCEPT');
+console.log('PASS: goal lab separates deterministic budget and correctness, detects fast wrong result');
+
 
 const aiInstructions=win.ATLAS_DATA.lessons.find(l=>l.id==='ai-instructions').body;
 const aiScopeExample=aiInstructions.match(/~~~javascript\n([\s\S]+?)\n~~~/)?.[1];

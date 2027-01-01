@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 395" role="img" aria-labelledby="title desc">
+<title id="title">Цель: правильный ответ и не более четырёх чтений</title>
+<desc id="desc">Три реализации: последовательный поиск даёт правильный ответ, но читает 15 записей; индекс последнего читает 4, но меняет ответ; индекс первого даёт правильный ответ за 4 чтения. Только третий принят.</desc>
+<rect x="4" y="4" width="752" height="387" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" fill="#0f172a">
+<text x="30" y="38" font-size="21" font-weight="700">Готовность = корректность И бюджет</text>
+<text x="30" y="64" font-size="14" fill="#475569">Бюджет: ≤ 4 чтений записей каталога</text>
+<g font-size="15" font-weight="700"><text x="35" y="105">Реализация</text><text x="330" y="105" text-anchor="middle">Ответ</text><text x="465" y="105" text-anchor="middle">Чтения</text><text x="645" y="105" text-anchor="middle">Решение</text></g>
+<g stroke="#cbd5e1" fill="#fff"><rect x="24" y="119" width="712" height="66" rx="10"/><rect x="24" y="196" width="712" height="66" rx="10"/><rect x="24" y="273" width="712" height="66" rx="10"/></g>
+<g font-size="17" font-weight="700"><text x="40" y="144">Последовательный</text><text x="40" y="222">Индекс последнего</text><text x="40" y="299">Индекс первого</text></g>
+<g font-size="13" fill="#475569"><text x="40" y="165">Поиск каждой книги</text><text x="40" y="242">Перезаписывает дубликат</text><text x="40" y="320">Сохраняет первое совпадение</text></g>
+<g font-size="16" font-weight="700" text-anchor="middle">
+<text x="330" y="158" fill="#047857">Верный</text><text x="465" y="158" fill="#be123c">15 / 4</text>
+<text x="330" y="235" fill="#be123c">Неверный</text><text x="465" y="235" fill="#047857">4 / 4</text>
+<text x="330" y="312" fill="#047857">Верный</text><text x="465" y="312" fill="#047857">4 / 4</text>
+<rect x="575" y="137" width="140" height="31" rx="7" fill="#ffe4e6" stroke="#be123c"/><text x="645" y="158" fill="#9f1239">Отклонить</text>
+<rect x="575" y="214" width="140" height="31" rx="7" fill="#ffe4e6" stroke="#be123c"/><text x="645" y="235" fill="#9f1239">Отклонить</text>
+<rect x="575" y="291" width="140" height="31" rx="7" fill="#ccfbf1" stroke="#047857"/><text x="645" y="312" fill="#065f46">Принять</text>
+</g>
+<text x="30" y="370" font-size="14" fill="#475569">Счётчик чтений — учебная метрика, а не замер секунд.</text>
+</g></svg>
