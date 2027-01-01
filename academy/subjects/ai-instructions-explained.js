@@ -131,6 +131,112 @@ REVIEW: config/extra settings.json
 
 `;
 
-  junior.body = introduction + exercise + junior.body;
-  lesson.body = introduction + exercise + lesson.body;
+  const contextLab = `## Продолжаем длинную задачу после перерыва
+
+У вас открыта книга, рядом лежит лист с кратким конспектом. Конспект помогает найти нужную страницу, но не заменяет книгу. У агента тоже есть два разных вида состояния: содержимое рабочего каталога на диске и контекст — сообщения, выбранные документы и результаты работы, доступные модели в конкретный момент.
+
+Окно контекста измеряется токенами (частями текста, которыми оперирует модель) и имеет ограниченный размер. Большие файлы, повторяющиеся журналы, изображения и ответы инструментов занимают место. Compaction — сжатие истории в более компактное описание. Оно полезно в длинной работе, но может потерять подробность; оно не является ни коммитом Git, ни новым выполнением тестов. При продолжении лучше заново открыть точный файл, чем требовать от агента вспомнить все старые сообщения.
+
+![Контекст агента может сжаться или смениться, а доказательства относятся к определённому состоянию Git](./assets/illustrations/ai-context-handoff.svg)
+
+В Codex команды /compact и /resume или запуск codex resume позволяют работать с историей сеанса; в Claude Code /compact с указанием, что важно сохранить, и claude --resume помогают возобновить разговор. Claude Code также предлагает claude --continue для последней подходящей локальной сессии. Доступность и имена команд проверяйте в используемом клиенте, а не переносите синтаксис CLI в обычный браузерный чат. В новой сессии сначала сверяйте рабочий каталог и ветку. Новый чат в том же проекте может видеть те же файлы, но это не означает общую историю всех сообщений.
+
+### Что зафиксировать, пока контекст ещё доступен
+
+- Цель и критерии приёмки из [описания задачи](atlas:ai-task).
+- Репозиторий, ветку, точный полный идентификатор коммита, наличие незакоммиченных изменений. Укажите, где лежат изменения, не переносите их в другой каталог без необходимости.
+- Короткий список изменённых файлов и важных решений, а также известные ограничения.
+- Команды проверок, время и итог. Явно различайте PASS, FAIL, SKIP и «не запускалось». Сохраняйте нужный контекст ошибок, а не огромный журнал целиком.
+- Следующий независимый шаг и условия остановки. Не храните в таком конспекте пароли, токены, реальные личные записи или содержимое частных разговоров.
+
+В долгой инженерной задаче запись о результате полезнее приказа «продолжай». Она должна уточнять, что проверено на конкретном коммите, а не обещать, что все будущие изменения останутся правильными. Доступ к локальному проекту и право публиковать его — тоже разные вещи.
+
+### Опыт: старый зелёный тест не подтверждает новый файл
+
+Напишем простой учебный журнал проверки Git. Он свяжет PASS с определённым коммитом и чистым рабочим деревом. Если код изменился без коммита или появился новый коммит, повторим тесты. Это локальная проверка для обычного учебного репозитория без сабмодулей и генерируемых файлов. Она не доказывает, что автор отчёта честен или что окружение осталось неизменным.
+
+Сохраните следующий файл как handoff-lab.cjs и запустите node handoff-lab.cjs. Нужны Git и Node.js. Программа работает в собственном временном каталоге с отдельными настройками Git; никаких обращений к ИИ, сети или вашему рабочему репозиторию.
+
+~~~js
+const fs = require('node:fs');
+const {join} = require('node:path');
+const {tmpdir} = require('node:os');
+const {execFileSync, spawnSync} = require('node:child_process');
+
+const dir = fs.mkdtempSync(join(tmpdir(), 'atlas-handoff-'));
+const env = {
+  PATH: process.env.PATH,
+  HOME: dir,
+  GIT_CONFIG_NOSYSTEM: '1',
+  GIT_CONFIG_GLOBAL: '/dev/null',
+  GIT_CONFIG_SYSTEM: '/dev/null'
+};
+const git = args => execFileSync('git', args, {
+  cwd: dir, env, encoding: 'utf8', timeout: 5000
+}).trim();
+const write = n => fs.writeFileSync(
+  join(dir, 'answer.cjs'), 'module.exports = ' + n + ';'
+);
+function record() {
+  const cleanBefore = git(['status', '--porcelain']) === '';
+  const shaBefore = git(['rev-parse', 'HEAD']);
+  if (!cleanBefore) throw new Error('dirty before test');
+  const result = spawnSync(process.execPath, ['-e',
+    'require("node:assert/strict").equal(require("./answer.cjs"), 42)'
+  ], {cwd: dir, env, encoding: 'utf8', timeout: 5000});
+  if (result.error) throw result.error;
+  const cleanAfter = git(['status', '--porcelain']) === '';
+  const shaAfter = git(['rev-parse', 'HEAD']);
+  if (!cleanAfter || shaAfter !== shaBefore) {
+    throw new Error('state changed during test');
+  }
+  return {sha: shaBefore, passed: result.status === 0};
+}
+function verdict(evidence) {
+  if (git(['status', '--porcelain']) !== '') return 'DIRTY: RETEST';
+  if (git(['rev-parse', 'HEAD']) !== evidence.sha) return 'STALE: RETEST';
+  return evidence.passed ? 'PASS recorded' : 'FAIL recorded';
+}
+try {
+  git(['init', '-q', '--template=']);
+  git(['config', 'user.name', 'Atlas Lab']);
+  git(['config', 'user.email', 'atlas@example.invalid']);
+  git(['config', 'commit.gpgsign', 'false']);
+  write(42);
+  git(['add', 'answer.cjs']);
+  git(['commit', '-qm', 'initial']);
+  const evidence = record();
+  console.log('initial: ' + verdict(evidence));
+  write(41);
+  console.log('changed file: ' + verdict(evidence));
+  git(['add', 'answer.cjs']);
+  git(['commit', '-qm', 'new version']);
+  console.log('new commit: ' + verdict(evidence));
+  console.log('new test: ' + verdict(record()));
+} finally {
+  fs.rmSync(dir, {recursive: true, force: true});
+}
+~~~
+
+Ожидаемый вывод:
+
+~~~text
+initial: PASS recorded
+changed file: DIRTY: RETEST
+new commit: STALE: RETEST
+new test: FAIL recorded
+~~~
+
+Обратите внимание: после коммита файл снова чистый с точки зрения Git, но прежний тест больше не относится к этой версии. Только повторный запуск обнаружил неправильное число 41. Сама проверка состояния не выявляет дефект поведения, она лишь отказывается пользоваться устаревшим свидетельством.
+
+В настоящем проекте идентификатор коммита не фиксирует содержимое игнорируемых файлов, установленные зависимости, настройки ОС, внешние сервисы и тестовые данные. Для выпуска дополнительно связывайте доказательства с версией окружения и точными артефактами; сохраняйте lock-файлы, не передавайте конфиденциальную конфигурацию. Подробнее: [состояние Git](atlas:git-diff-status), [проверки качества](atlas:ai-quality), [CI/CD и артефакты](atlas:devops-cicd).
+
+Самопроверка: в учебном verdict переставьте строку с проверкой SHA после return, временно убрав её из исполняемой части. Новый коммит ошибочно будет признан проверенным. Верните условие. Затем вместо 41 сохраните 42, добавьте только учебный комментарий к файлу и выполните повторный тест: старая проверка устарела, даже если поведение не изменилось.
+
+Первоисточники: [OpenAI — рабочие практики Codex](https://learn.chatgpt.com/guides/best-practices), [справочник команд](https://learn.chatgpt.com/docs/developer-commands?surface=cli), [Claude Code — контекст и сессии](https://code.claude.com/docs/en/how-claude-code-works), [рабочие сценарии](https://code.claude.com/docs/en/common-workflows).
+
+`;
+
+  junior.body = introduction + exercise + contextLab + junior.body;
+  lesson.body = introduction + exercise + contextLab + lesson.body;
 })();

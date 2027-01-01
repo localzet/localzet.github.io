@@ -301,6 +301,18 @@ const aiScopeRun=spawnSync(process.execPath,['-e',aiScopeExample],{encoding:'utf
 assert.equal(aiScopeRun.status,0,aiScopeRun.stderr);
 assert.equal(aiScopeRun.stdout.trim(),'ACCEPT SCOPE\nREVIEW: config/extra settings.json');
 console.log('PASS: published AI scope example checks actual staged Git paths in a disposable repository');
+const handoffExample=aiInstructions.match(/~~~js\n([\s\S]+?)\n~~~/)?.[1];
+assert(handoffExample);
+const handoffRun=spawnSync(process.execPath,['-e',handoffExample],{encoding:'utf8',timeout:15000});
+assert.equal(handoffRun.status,0,handoffRun.stderr);
+assert.equal(handoffRun.stdout.trim(),'initial: PASS recorded\nchanged file: DIRTY: RETEST\nnew commit: STALE: RETEST\nnew test: FAIL recorded');
+const staleMutation=handoffExample.replace("  if (git(['rev-parse', 'HEAD']) !== evidence.sha) return 'STALE: RETEST';", '');
+assert.notEqual(staleMutation,handoffExample);
+const staleRun=spawnSync(process.execPath,['-e',staleMutation],{encoding:'utf8',timeout:15000});
+assert.equal(staleRun.status,0,staleRun.stderr);
+assert.match(staleRun.stdout,/new commit: PASS recorded/);
+console.log('PASS: real Git handoff checkpoint detects dirty tree, stale commit and failing test; mutation detected');
+
 
 const aiMultiagent=win.ATLAS_DATA.lessons.find(l=>l.id==='ai-multiagent').body;
 const worktreeExample=aiMultiagent.match(/~~~js\n([\s\S]+?)\n~~~/)?.[1];
