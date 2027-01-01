@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 342" role="img" aria-labelledby="title desc">
+<title id="title">Контекст сеанса и проверенное состояние исходников</title>
+<desc id="desc">Чат, сжатое резюме и новый сеанс направляют работу, но проверка PASS привязана к чистому коммиту A. Изменённый файл и коммит B требуют повторной проверки.</desc>
+<rect x="4" y="4" width="752" height="334" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" fill="#0f172a">
+<text x="30" y="38" font-size="21" font-weight="700">Сохранить контекст ≠ подтвердить код</text>
+<text x="30" y="66" font-size="13" fill="#475569">Контекст: цель, решения и подсказки для продолжения</text>
+<g stroke="#cbd5e1" fill="#fff"><rect x="30" y="79" width="210" height="58" rx="10"/><rect x="275" y="79" width="210" height="58" rx="10"/><rect x="520" y="79" width="210" height="58" rx="10"/></g>
+<g text-anchor="middle" font-size="16" font-weight="700"><text x="135" y="113">Длинный чат</text><text x="380" y="113">Краткое резюме</text><text x="625" y="113">Новый сеанс</text></g>
+<g stroke="#64748b" stroke-width="2.5" fill="#64748b"><path d="M240 108H270 M485 108H515"/><path d="M264 103l7 5-7 5M509 103l7 5-7 5"/></g>
+<path d="M30 166H730" stroke="#cbd5e1" stroke-dasharray="6 4"/>
+<text x="30" y="190" font-size="13" fill="#475569">Git: состояние кода, к которому относится результат теста</text>
+<g stroke-width="1.5"><rect x="30" y="203" width="210" height="90" rx="10" stroke="#047857" fill="#ccfbf1"/><rect x="275" y="203" width="210" height="90" rx="10" stroke="#be123c" fill="#ffe4e6"/><rect x="520" y="203" width="210" height="90" rx="10" stroke="#be123c" fill="#ffe4e6"/></g>
+<g text-anchor="middle" font-size="16"><text x="135" y="229" font-weight="700">Коммит A</text><text x="380" y="229" font-weight="700">Изменённый файл</text><text x="625" y="229" font-weight="700">Коммит B</text>
+<text x="135" y="251" fill="#065f46">Чистый, тест PASS</text><text x="380" y="251" fill="#9f1239">Рабочее дерево грязное</text><text x="625" y="251" fill="#9f1239">Чистый, другая версия</text>
+<text x="135" y="275" font-size="13" fill="#065f46">Есть свидетельство</text><text x="380" y="275" font-size="13" fill="#9f1239">RETEST</text><text x="625" y="275" font-size="13" fill="#9f1239">RETEST</text></g>
+<g stroke="#64748b" stroke-width="2.5" fill="#64748b"><path d="M240 248H270 M485 248H515"/><path d="M264 243l7 5-7 5M509 243l7 5-7 5"/></g>
+<text x="380" y="318" font-size="14" fill="#475569" text-anchor="middle">Перед продолжением сверь каталог, HEAD и состояние файлов.</text>
+</g></svg>
