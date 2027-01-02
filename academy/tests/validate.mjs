@@ -564,6 +564,22 @@ if(spawnSync('python3',['-c','import sqlite3'],{encoding:'utf8',timeout:3000}).s
   assert.equal(fail.status,1,fail.stderr);
   assert(fail.stderr.includes("('robotics', 'anna', 'full', 'already_reserved')"));
   console.log('PASS: Memory and real SQLite contract adapters, invalid input and repeated reservation mutation');
+  const migrationExample=archContracts.match(/## Мини-опыт: меняем схему БД, пока старая версия приложения ещё работает[\s\S]*?~~~python\n([\s\S]+?)\n~~~/)?.[1];
+  assert(migrationExample);
+  const migrationRun=spawnSync('python3',['-c',migrationExample],{encoding:'utf8',timeout:10000});
+  assert.equal(migrationRun.status,0,migrationRun.stderr);
+  assert.equal(migrationRun.stdout.trim(),"fallback stale: Git\ncompatible: Git 2\nswitch refused: active old writer\nswitch: [(1, 'Git 2'), (2, 'Linux 2')]");
+  for(const [from,to,error] of [
+    ['SELECT title FROM books WHERE id = ?','SELECT COALESCE(display_name, title) FROM books WHERE id = ?','AssertionError'],
+    ['UPDATE books SET display_name = title WHERE display_name IS NOT title','UPDATE books SET display_name = title WHERE display_name IS NULL','backfill incomplete']
+  ]){
+    const altered=migrationExample.replace(from,to);assert.notEqual(altered,migrationExample);
+    const bad=spawnSync('python3',['-c',altered],{encoding:'utf8',timeout:10000});
+    assert.equal(bad.status,1,bad.stderr);
+    assert(bad.stderr.includes(error));
+  }
+  console.log('PASS: actual SQLite expand/backfill compatibility, stale column, old writer gate and two mutations; no destructive DDL');
+
 }else{
   console.log('SKIP: contract example requires Python 3 with sqlite3');
 }
@@ -676,6 +692,21 @@ if(spawnSync('python3',['--version'],{encoding:'utf8',timeout:3000}).status===0)
     assert(fail.stderr.includes(error));
   }
   console.log('PASS: bounded queue, rejected work, p95 and three mutations');
+  const cacheExample=archPerformance.match(/## Мини-опыт: быстрый ответ из кэша бывает устаревшим[\s\S]*?~~~python\n([\s\S]+?)\n~~~/)?.[1];
+  assert(cacheExample);
+  if(spawnSync('python3',['-c','import sqlite3'],{encoding:'utf8',timeout:3000}).status===0){
+    const cacheRun=spawnSync('python3',['-c',cacheExample],{encoding:'utf8',timeout:10000});
+    assert.equal(cacheRun.status,0,cacheRun.stderr);
+    assert.equal(cacheRun.stdout.trim(),'hit: only 1 source read\nexpiry: refreshed at 10\nwrite: cache invalidated\nnot-found: not cached\ntotal source reads: 5');
+    for(const [from,to] of [['now < hit[1]','now <= hit[1]'],['        self.cache.pop(book_id, None)','        pass']]){
+      const altered=cacheExample.replace(from,to);assert.notEqual(altered,cacheExample);
+      const bad=spawnSync('python3',['-c',altered],{encoding:'utf8',timeout:10000});
+      assert.equal(bad.status,1,bad.stderr);
+      assert.match(bad.stderr,/AssertionError/);
+    }
+    console.log('PASS: actual SQLite cache-aside hit, expiry, invalidation, absence and two mutations; synthetic clock');
+  } else console.log('SKIP: cache-aside example requires sqlite3');
+
 }else{
   console.log('SKIP: queue exercise requires Python 3');
 }
