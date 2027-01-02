@@ -267,6 +267,19 @@ const obsRun=spawnSync(process.execPath,['-e',obsExample],{encoding:'utf8',timeo
 assert.equal(obsRun.status,0,obsRun.stderr);
 assert.equal(obsRun.stdout.trim(),'p95 A/B: 20 900\nwrong average: 460\nglobal p95: 20\nlargest selected span: pool wait 700');
 console.log('PASS: published observability example, quantiles and trace selection');
+const counterExample=observability.match(/## Мини-опыт: счётчик обнулился после перезапуска[\s\S]*?~~~js\n([\s\S]+?)\n~~~/)?.[1];
+assert(counterExample);
+const counterRun=spawnSync(process.execPath,['-e',counterExample],{encoding:'utf8',timeout:3000});
+assert.equal(counterRun.status,0,counterRun.stderr);
+assert.equal(counterRun.stdout.trim(),'rate A/B: 0.5 6.5\nrate then sum: 7\nsum then rate: 2\nno data != zero: PASS');
+for(const [from,to] of [['value >= prev[1] ? value - prev[1] : value','value - prev[1]'],['assert.equal(rateA + rateB, 7);','assert.equal(visibleRate(sumFirst), 7);']]){
+  const altered=counterExample.replace(from,to);assert.notEqual(altered,counterExample);
+  const bad=spawnSync(process.execPath,['-e',altered],{encoding:'utf8',timeout:3000});
+  assert.equal(bad.status,1,bad.stderr);
+  assert.match(bad.stderr,/AssertionError/);
+}
+console.log('PASS: counter reset per-series model, no-data/zero, invalid samples and two mutations; not PromQL runtime');
+
 
 const cicd=win.ATLAS_DATA.lessons.find(l=>l.id==='devops-cicd').body;
 const cicdExample=cicd.match(/~~~javascript\n([\s\S]+?)\n~~~/)?.[1];
@@ -1252,6 +1265,19 @@ if(spawnSync('python3',['--version'],{encoding:'utf8'}).status===0){
     assert.match(bad.stderr,/AssertionError/);
   }
   console.log('PASS: Python mutable defaults, explicit empty argument, and two mutations');
+  const resourceExample=pythonFlow.match(/## Мини-опыт: ресурс надо освободить, даже когда программа ошиблась[\s\S]*?~~~python\n([\s\S]+?)\n~~~/)?.[1];
+  assert(resourceExample);
+  const resourceRun=spawnSync('python3',['-c',resourceExample],{encoding:'utf8',timeout:10000});
+  assert.equal(resourceRun.status,0,resourceRun.stderr);
+  assert.equal(resourceRun.stdout.trim(),'read_manual OK\nread_with OK\nПроверено: 6 сценариев');
+  for(const [from,to] of [['        file.close()','        pass'],['    with file:','    if True:']]){
+    const altered=resourceExample.replace(from,to);assert.notEqual(altered,resourceExample);
+    const bad=spawnSync('python3',['-c',altered],{encoding:'utf8',timeout:10000});
+    assert.equal(bad.status,1,bad.stderr);
+    assert.match(bad.stderr,/AssertionError/);
+  }
+  console.log('PASS: Python actual temporary file closes on return and exception, six cases and two mutations');
+
 }else console.log('SKIP: Python argument experiment requires Python 3');
 
 const pythonPackages=win.ATLAS_DATA.lessons.find(l=>l.id==='python-packages').body;

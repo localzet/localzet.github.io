@@ -151,6 +151,100 @@ print("Переданный:", journal)
 Если функция, наоборот, обещает не менять входной список, создайте внутри новый, например notes.copy(), а для вложенных коллекций подумайте о глубине копирования. Сначала сформулируйте договор функции, затем проверьте его [тестами](atlas:arch-testing). Для значения None и правил аргументов см. [официальный учебник Python](https://docs.python.org/3/tutorial/controlflow.html#default-argument-values).
 
 `;
-  junior.body = intro + "\n" + argumentsLab + "\n## Первые условия и функции\n\n" + junior.body;
-  lesson.body = intro + "\n" + lab + "\n" + argumentsLab + "\n## Дополнительная практика с функциями\n\n" + lesson.body;
+  const resourceLab = `## Мини-опыт: ресурс надо освободить, даже когда программа ошиблась
+
+В библиотеке ключ от шкафа нужен только пока вы берёте книгу. Если забыть отдать ключ после ошибки, следующий человек не сможет открыть шкаф. У программы такими ресурсами могут быть открытый файл, соединение с базой или блокировка. Само значение переменной и ресурс — разные вещи: имя файла может остаться в переменной после закрытия, однако читать из закрытого объекта уже нельзя.
+
+Блок finally выполняется при обычном выходе, return и при распространении исключения. Поэтому он подходит для освобождения уже полученного ресурса. Не рассчитывайте, что finally сработает после жёсткого завершения процесса, отключения питания или ошибки самого освобождения. И не пишите return внутри finally только ради удобства: это способно заменить прежний результат или подавить исключение.
+
+![При нормальном возврате и ошибке оба пути проходят через закрытие файла; исключение затем продолжает распространяться](./assets/illustrations/python-resource-close.svg)
+
+### Контекстный менеджер
+
+В Python объект файла умеет работать с with. При входе вызывается метод __enter__, а после успешного входа при выходе вызывается __exit__. В объекте файла этот механизм закрывает ресурс. Другие контекстные менеджеры могут выполнять иные действия, например освобождать блокировку; само слово with не гарантирует, что произвольный ресурс будет закрыт. Если __enter__ сам завершается ошибкой, очистку частично созданного ресурса должна выполнять реализация менеджера.
+
+Сравните ручную запись try/finally и with на настоящем временном файле. Сохраните пример как resource_lab.py и выполните python3 resource_lab.py. Используются только стандартная библиотека и вымышленные строки. Файлы создаются во временном каталоге, который Python удалит после завершения. Программа не читает ваши документы.
+
+~~~python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+def read_manual(file, fail):
+    try:
+        if fail:
+            raise ValueError("учебная ошибка")
+        return file.readline().strip()
+    finally:
+        file.close()
+
+def read_with(file, fail):
+    with file:
+        if fail:
+            raise ValueError("учебная ошибка")
+        return file.readline().strip()
+
+with TemporaryDirectory() as tmp:
+    path = Path(tmp) / "demo.txt"
+    path.write_text("Atlas", encoding="utf-8")
+    checks = 0
+
+    for read in (read_manual, read_with):
+        file = path.open(encoding="utf-8")
+        try:
+            assert read(file, False) == "Atlas"
+            assert file.closed
+            checks += 1
+        finally:
+            file.close()
+
+        file = path.open(encoding="utf-8")
+        try:
+            try:
+                read(file, True)
+            except ValueError as error:
+                assert str(error) == "учебная ошибка"
+            else:
+                raise AssertionError("Ошибка была подавлена")
+            assert file.closed
+            checks += 1
+        finally:
+            file.close()
+
+        file = path.open(encoding="utf-8")
+        try:
+            read(file, False)
+            try:
+                file.read()
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("Файл остался открытым")
+            checks += 1
+        finally:
+            file.close()
+        print(read.__name__, "OK")
+
+    assert checks == 6
+    print("Проверено:", checks, "сценариев")
+~~~
+
+Результат:
+
+~~~text
+read_manual OK
+read_with OK
+Проверено: 6 сценариев
+~~~
+
+В лаборатории мы передали открытый файл в функцию, чтобы снаружи увидеть file.closed. Это означает особый договор: эта функция принимает ответственность за закрытие. В обычной программе чаще проще написать with path.open(encoding="utf-8") as file: и работать внутри блока. Если функция получает чужой ресурс лишь для временного использования, не закрывайте его без согласованного договора.
+
+Проверка finally в тестовом коде нужна как страховка: даже если намеренно испортим исследуемые функции, временный файл всё равно будет закрыт. Исключение из внутренней функции мы не скрываем, а убеждаемся, что оно дошло до вызывающего кода. Это полезно, например, когда задача должна показать ошибку, а не тихо продолжить работу с неверными данными.
+
+Самопроверка: замените первое file.close() в read_manual на pass. Ранняя проверка обнаружит незакрытый файл. Затем восстановите код и замените with file: внутри read_with на if True:. Поведение чтения не меняется, но закрытие исчезает. Не исправляйте тесты под неполный результат.
+
+Подробнее: [освобождение ресурсов и дескрипторы Linux](atlas:linux-vfs), [граничные тесты](atlas:arch-testing), [модули Python](atlas:python-packages). Первоисточники: [Python — finally и with](https://docs.python.org/3/reference/compound_stmts.html#the-with-statement), [contextlib](https://docs.python.org/3/library/contextlib.html).
+
+`;
+  junior.body = intro + "\n" + argumentsLab + "\n" + resourceLab + "\n## Первые условия и функции\n\n" + junior.body;
+  lesson.body = intro + "\n" + lab + "\n" + argumentsLab + "\n" + resourceLab + "\n## Дополнительная практика с функциями\n\n" + lesson.body;
 })();
