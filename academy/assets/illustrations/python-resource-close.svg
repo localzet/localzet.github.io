@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+<title id="title">Ресурс закрывается при обычном возврате и исключении</title>
+<desc id="desc">Открытый файл читается. Из блока можно выйти через return или исключение. Оба пути выполняют наконец закрытие; затем возвращается значение или распространяется ошибка.</desc>
+<rect x="4" y="4" width="752" height="332" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" fill="#0f172a">
+<text x="30" y="37" font-size="21" font-weight="700">Выход из блока не отменяет закрытие</text>
+<rect x="234" y="58" width="292" height="46" rx="9" stroke="#64748b" fill="#fff"/><text x="380" y="87" text-anchor="middle" font-size="17" font-weight="700">Файл открыт: чтение</text>
+<g stroke="#64748b" stroke-width="2.5" fill="none"><path d="M380 104V120H192V137 M380 120H568V137 M192 183V200H380V214 M568 183V200H380 M380 260V277H192V290 M380 277H568V290"/></g>
+<rect x="30" y="137" width="324" height="46" rx="9" stroke="#047857" fill="#ccfbf1"/><rect x="406" y="137" width="324" height="46" rx="9" stroke="#be123c" fill="#ffe4e6"/>
+<g text-anchor="middle" font-size="16" font-weight="700"><text x="192" y="166" fill="#065f46">return результата</text><text x="568" y="166" fill="#9f1239">raise исключения</text></g>
+<rect x="234" y="214" width="292" height="46" rx="9" stroke="#047857" fill="#ccfbf1"/><text x="380" y="242" text-anchor="middle" font-size="17" font-weight="700" fill="#065f46">finally / __exit__: close()</text>
+<g text-anchor="middle" font-size="14"><text x="192" y="309" fill="#065f46">Вернуть значение</text><text x="568" y="309" fill="#9f1239">Передать ошибку дальше</text></g>
+</g></svg>

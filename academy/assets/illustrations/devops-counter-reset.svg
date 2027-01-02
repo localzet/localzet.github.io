@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" role="img" aria-labelledby="title desc">
+<title id="title">Сброс счётчика одного экземпляра скрывается при сложении рядов</title>
+<desc id="desc">В моменты 0, 10, 20 секунд A показывает 100, 4, 10, B показывает 50, 170, 180. Приращения A и B дают 140 событий за 20 секунд; сумма показаний выглядит монотонной 150, 174, 190 и ошибочно даёт только 40.</desc>
+<rect x="4" y="4" width="752" height="362" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" fill="#0f172a">
+<text x="30" y="37" font-size="21" font-weight="700">Сначала скорость каждого ряда, затем сумма</text>
+<g font-size="15" font-weight="700" text-anchor="middle"><text x="135" y="79">Ряд</text><text x="320" y="79">0 с</text><text x="480" y="79">10 с</text><text x="640" y="79">20 с</text></g>
+<g fill="#fff" stroke="#cbd5e1"><rect x="24" y="91" width="712" height="51" rx="8"/><rect x="24" y="151" width="712" height="51" rx="8"/><rect x="24" y="211" width="712" height="51" rx="8"/></g>
+<g font-size="16" text-anchor="middle"><text x="135" y="122" font-weight="700">A</text><text x="320" y="122">100</text><text x="480" y="122" font-weight="700" fill="#be123c">4 (сброс)</text><text x="640" y="122">10</text>
+<text x="135" y="182" font-weight="700">B</text><text x="320" y="182">50</text><text x="480" y="182">170</text><text x="640" y="182">180</text>
+<text x="135" y="242" font-weight="700">A + B</text><text x="320" y="242">150</text><text x="480" y="242">174</text><text x="640" y="242">190</text></g>
+<rect x="24" y="281" width="346" height="64" rx="10" stroke="#047857" fill="#ccfbf1"/><rect x="390" y="281" width="346" height="64" rx="10" stroke="#be123c" fill="#ffe4e6"/>
+<g text-anchor="middle" font-size="15" font-weight="700"><text x="197" y="303" fill="#065f46">Скорости A и B: верно</text><text x="197" y="327" fill="#065f46">(10 + 130) / 20 = 7/с</text><text x="563" y="303" fill="#9f1239">Сумма скрыла сброс</text><text x="563" y="327" fill="#9f1239">(190 − 150) / 20 = 2/с</text></g>
+</g></svg>

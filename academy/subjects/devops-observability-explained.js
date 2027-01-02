@@ -79,6 +79,83 @@ largest selected span: pool wait 700
 Проверьте [SLI и бюджет ошибок](atlas:devops-slo), затем применяйте наблюдения в [диагностике контейнера](atlas:docker-diagnostics) и [проверках готовности](atlas:docker-health). Первичные источники: [OpenTelemetry: сигналы](https://opentelemetry.io/docs/concepts/signals/), [передача контекста](https://opentelemetry.io/docs/concepts/context-propagation/), [Prometheus: гистограммы и квантили](https://prometheus.io/docs/practices/histograms/).
 
 `;
-  junior.body = introduction + junior.body;
-  lesson.body = introduction + advanced + lesson.body;
+  const counterLab = `## Мини-опыт: счётчик обнулился после перезапуска
+
+На входе в школьную столовую стоит счётчик посещений. За смену он только растёт. Если устройство перезагрузилось, счётчик начнёт отсчёт заново. Человек, читающий журнал, не должен решить, что посетители пошли назад через турникет.
+
+Counter — накопительная величина, например общее число HTTP-запросов одного процесса с момента его запуска. Скорость — число новых событий за секунду, а не само большое число на графике. Gauge (например, размер очереди) может естественно уменьшаться и не является счётчиком.
+
+![Два экземпляра: после сброса A число событий B растёт; общий счётчик скрывает сброс и даёт заниженную скорость](./assets/illustrations/devops-counter-reset.svg)
+
+Наблюдаем значения каждые 10 секунд. Экземпляр A показывает 100, затем перезапускается и показывает 4, затем 10. Экземпляр B показывает 50, 170, 180. Если предположить, что A сбросился в ноль и значение 4 накопилось после сброса, видимое приращение A равно 4 + 6 = 10. Для B это 120 + 10 = 130. За 20 секунд наблюдаем не менее 140 событий после первой выборки, то есть 7 событий в секунду. Точное число могло быть больше, если перед сбросом произошли незамеченные события.
+
+Если сначала сложить показания, получится 150, 174, 190. Теперь ряд выглядит монотонным, и обычная разность составит только 40 событий за 20 секунд, то есть 2 события в секунду. Перезапуск потерялся! Поэтому в Prometheus рекомендуют вычислять rate для каждого ряда счётчика до суммирования, например sum(rate(http_requests_total[5m])). Если нужны группы по сервисам, применяйте sum by (service) к вычисленной скорости.
+
+### Практика: видимые приращения в учебном ряду
+
+Этот пример использует не настоящий движок Prometheus, а простую модель для синтетических выровненных выборок времени. При уменьшении значения предполагается один сброс в ноль. Реальный rate выполняет дополнительные вычисления на границах интервала, а пропущенные выборки, прекращение серии и появление новых экземпляров требуют отдельного рассмотрения. Сохраните код как counters.cjs и запустите node counters.cjs.
+
+~~~js
+const assert = require('node:assert/strict');
+
+function visibleRate(samples) {
+  if (samples.length < 2) return null;
+  let total = 0;
+  let prev;
+  for (const [time, value] of samples) {
+    if (!Number.isFinite(time) || !Number.isFinite(value) || value < 0) {
+      throw new RangeError('неверная выборка');
+    }
+    if (prev) {
+      if (time <= prev[0]) throw new RangeError('время не возрастает');
+      total += value >= prev[1] ? value - prev[1] : value;
+    }
+    prev = [time, value];
+  }
+  return total / (samples.at(-1)[0] - samples[0][0]);
+}
+
+const a = [[0, 100], [10, 4], [20, 10]];
+const b = [[0, 50], [10, 170], [20, 180]];
+// Только для строго совпадающих времён в учебной таблице.
+const sumFirst = a.map(([t, v], i) => {
+  assert.equal(t, b[i][0]);
+  return [t, v + b[i][1]];
+});
+const rateA = visibleRate(a);
+const rateB = visibleRate(b);
+assert.equal(rateA, 0.5);
+assert.equal(rateB, 6.5);
+assert.equal(rateA + rateB, 7);
+assert.equal(visibleRate(sumFirst), 2);
+
+assert.equal(visibleRate([[0, 3], [10, 3]]), 0);
+assert.equal(visibleRate([]), null);
+assert.equal(visibleRate([[0, 3]]), null);
+assert.throws(() => visibleRate([[0, 3], [0, 4]]), RangeError);
+assert.throws(() => visibleRate([[0, 3], [10, -1]]), RangeError);
+console.log('rate A/B:', rateA, rateB);
+console.log('rate then sum:', rateA + rateB);
+console.log('sum then rate:', visibleRate(sumFirst));
+console.log('no data != zero: PASS');
+~~~
+
+Ожидаемый вывод:
+
+~~~text
+rate A/B: 0.5 6.5
+rate then sum: 7
+sum then rate: 2
+no data != zero: PASS
+~~~
+
+Ноль в последней проверке означает, что измерения есть, но числа не изменились. null обозначает недостаток данных, а не отсутствие запросов. В мониторинге отдельно следите, доступны ли измерения: пустой график не является доказательством исправной системы. Для графика скорости укажите единицу «запросов в секунду». Не применяйте эту модель к числу открытых соединений или свободной памяти: снижение gauge не является сбросом счётчика.
+
+Самопроверка: в вычислении total уберите проверку сброса и оставьте только value - prev[1]. Почему скорость A станет отрицательной? Затем поменяйте только финальное сложение rateA + rateB на visibleRate(sumFirst): тест обнаружит потерянные события. В реальной системе добавьте отдельный тест поведения при перезапуске экземпляра.
+
+Связанные темы: [метрики и SLI](atlas:devops-slo), [процессы Linux](atlas:linux-processes), [проверки контейнеров](atlas:docker-health). Первоисточник: [Prometheus — rate и resets](https://prometheus.io/docs/prometheus/latest/querying/functions/#rate).
+
+`;
+  junior.body = introduction + counterLab + junior.body;
+  lesson.body = introduction + advanced + counterLab + lesson.body;
 })();
