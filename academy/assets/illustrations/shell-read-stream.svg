@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" role="img" aria-labelledby="title desc">
+<title id="title">Чтение строк и состояние оболочки</title>
+<desc id="desc">Файл содержит четыре строки с пробелами, обратной косой чертой, пустым значением и отсутствующим последним разделителем. Цикл в конвейере меняет переменную только в дочерней оболочке; цикл с входным перенаправлением сохраняет подсчёт четырёх строк.</desc>
+<rect x="4" y="4" width="752" height="342" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" fill="#0f172a">
+<text x="30" y="38" font-size="21" font-weight="700">Сохраняем строки и состояние цикла</text>
+<rect x="30" y="68" width="700" height="80" rx="12" stroke="#cbd5e1" fill="#fff"/>
+<text x="380" y="92" text-anchor="middle" font-size="14" font-weight="700">Четыре строки обычного текстового файла</text>
+<g text-anchor="middle" font-size="15" font-weight="700"><text x="116" y="118">&lt;  Git  &gt;</text><text x="292" y="118">&lt;C:\docs&gt;</text><text x="469" y="118">&lt;&gt;</text><text x="644" y="118">&lt;Python&gt;</text></g>
+<text x="644" y="136" text-anchor="middle" font-size="12" fill="#475569">без последнего LF</text>
+<g stroke="#64748b" stroke-width="2.5" fill="none"><path d="M380 148V166H195V183 M380 166H565V183"/></g>
+<rect x="30" y="183" width="330" height="119" rx="12" stroke="#be123c" fill="#ffe4e6"/><rect x="400" y="183" width="330" height="119" rx="12" stroke="#047857" fill="#ccfbf1"/>
+<g text-anchor="middle" font-size="15"><text x="195" y="209" font-weight="700" fill="#9f1239">cat | while read</text><text x="195" y="235" fill="#9f1239">Дочерняя оболочка (Bash)</text><text x="195" y="263" font-weight="700" fill="#9f1239">В родителе: 0</text><text x="195" y="283" font-size="12" fill="#9f1239">lastpipe выключен</text>
+<text x="565" y="209" font-weight="700" fill="#065f46">while read … done &lt; file</text><text x="565" y="235" fill="#065f46">Текущая оболочка</text><text x="565" y="263" font-weight="700" fill="#065f46">Счётчик: 4</text><text x="565" y="283" font-size="12" fill="#065f46">IFS=, -r, проверка остатка</text></g>
+<text x="380" y="326" text-anchor="middle" font-size="14" fill="#475569">Границы строк и переменные — два разных свойства, проверяйте оба.</text>
+</g></svg>

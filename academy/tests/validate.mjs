@@ -1277,6 +1277,19 @@ if(spawnSync('python3',['--version'],{encoding:'utf8'}).status===0){
     assert.match(bad.stderr,/AssertionError/);
   }
   console.log('PASS: Python actual temporary file closes on return and exception, six cases and two mutations');
+  const generatorExample=pythonFlow.match(/## Мини-опыт: генератор не хранит весь результат заранее[\s\S]*?~~~python\n([\s\S]+?)\n~~~/)?.[1];
+  assert(generatorExample);
+  const generatorRun=spawnSync('python3',['-c',generatorExample],{encoding:'utf8',timeout:10000});
+  assert.equal(generatorRun.status,0,generatorRun.stderr);
+  assert.equal(generatorRun.stdout.trim(),"До next: []\nПервый: Git строки [1]\nОстаток: ['Docker', 'Python'] строки [1, 2, 3, 4]\nПовтор: []\nКонец: StopIteration\nНовый файл и итератор: OK");
+  for(const [from,to] of [['first = next(stream)','first = next(iter(list(stream)))'],['if name:','if True:']]){
+    const altered=generatorExample.replace(from,to);assert.notEqual(altered,generatorExample);
+    const bad=spawnSync('python3',['-c',altered],{encoding:'utf8',timeout:10000});
+    assert.equal(bad.status,1,bad.stderr);
+    assert.match(bad.stderr,/AssertionError/);
+  }
+  console.log('PASS: actual Python streaming iterator, lazy first read, exhaustion, fresh iterator and two mutations');
+
 
 }else console.log('SKIP: Python argument experiment requires Python 3');
 
@@ -1443,6 +1456,21 @@ if(spawnSync('bash',['--version'],{encoding:'utf8'}).status===0){
     assert.notEqual(bad.stdout.trim(),expected);
   }
   console.log('PASS: Bash real redirections, pipefail statuses and two mutations in a temporary directory');
+  const readExample=shellIO.match(/## Мини-опыт: читаем строки без потери данных[\s\S]*?~~~bash\n([\s\S]+?)\n~~~/)?.[1];
+  assert(readExample);
+  const runRead=source=>spawnSync('bash',['--noprofile','--norc','-c',source],{encoding:'utf8',timeout:10000,env:{PATH:process.env.PATH,LANG:'C.UTF-8'}});
+  const readRun=runRead(readExample);
+  assert.equal(readRun.status,0,readRun.stderr);
+  assert.equal(readRun.stdout.trim(),'После конвейера: 0\nПосле перенаправления: 4\n<  Git  >\n<C:\\docs>\n<>\n<Python>\nСтроки: PASS');
+  for(const to of ['  while read line || [ -n "$line" ]; do','  while IFS= read -r line; do']){
+    const altered=readExample.replace('  while IFS= read -r line || [ -n "$line" ]; do',to);
+    assert.notEqual(altered,readExample);
+    const bad=runRead(altered);
+    assert.equal(bad.status,1,bad.stderr);
+    assert(!bad.stdout.includes('Строки: PASS'));
+  }
+  console.log('PASS: actual Bash stream preserves spaces, backslash, empty line, unmatched final newline; subshell state and two mutations');
+
 }else console.log('SKIP: shell-io requires Bash');
 
 const shellFunctions=win.ATLAS_DATA.lessons.find(l=>l.id==='shell-functions').body;
