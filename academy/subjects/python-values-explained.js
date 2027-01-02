@@ -147,6 +147,69 @@ print("Журнал:", ids(rows))
 В приложении выбор сортировки — часть договора о данных. В больших таблицах порядок может определяться уже запросом к базе, см. [индексы и запросы](atlas:arch-indexes). Подробнее о стабильности и ключах в [официальном руководстве по сортировке Python](https://docs.python.org/3/howto/sorting.html).
 
 `;
-  junior.body = intro + "\n" + sortingLab + "\n## Первые значения на практике\n\n" + junior.body;
-  lesson.body = intro + "\n" + lab + "\n" + sortingLab + "\n## Дополнительная практика с коллекциями\n\n" + lesson.body;
+  const dateLab = String.raw`## Мини-опыт: один момент времени, разные часы
+
+На кружок записываются участники из разных часовых поясов. Регистрация закрывается 1 февраля в 18:00 по UTC. При сдвиге +03:00 часы показывают 21:00 в тот же момент. При сдвиге +09:00 — уже 03:00 следующего дня. Сравнивать только часы, минуты или строки нельзя: сначала определите, о каком моменте идёт речь.
+
+![Один момент на шкале UTC и двух местных часах](./assets/illustrations/python-datetime-offset.svg)
+
+Python datetime хранит календарные поля. Объект со сведениями о смещении (aware) может однозначно представлять момент времени; без них (naive) записывает только показания календаря и часов, а их смысл задаётся соглашением программы. ISO-подобная строка с +03:00 содержит смещение, но не имя региона. Метод astimezone меняет отображение момента в другом поясе. Метод replace(tzinfo=...) лишь заменяет сведения о поясе, не пересчитывая показания часов.
+
+Нужен только Python 3. Проверим сравнение дедлайна с точной границей и неверную замену пояса, не обращаясь к системным часам. Все даты учебные и не зависят от места запуска.
+
+~~~python
+from datetime import datetime, timezone, timedelta
+
+utc = timezone.utc
+deadline = datetime(2030, 2, 1, 18, 0, tzinfo=utc)
+plus3 = timezone(timedelta(hours=3))
+plus9 = timezone(timedelta(hours=9))
+
+def parse_moment(text):
+    value = datetime.fromisoformat(text)
+    if value.tzinfo is None or value.utcoffset() is None:
+        raise ValueError("Нужно явное смещение")
+    return value.astimezone(utc)
+
+assert deadline.astimezone(plus3).isoformat() == "2030-02-01T21:00:00+03:00"
+assert deadline.astimezone(plus9).isoformat() == "2030-02-02T03:00:00+09:00"
+
+cases = [
+    ("2030-02-01T20:59:59+03:00", True),
+    ("2030-02-01T21:00:00+03:00", False),
+    ("2030-02-02T03:00:01+09:00", False),
+]
+for text, expected in cases:
+    assert (parse_moment(text) < deadline) == expected
+
+try:
+    parse_moment("2030-02-01T21:00:00")
+except ValueError:
+    print("Без смещения: отказ")
+else:
+    raise AssertionError("Принята неопределённая дата")
+
+same = parse_moment("2030-02-02T03:00:00+09:00")
+assert same == deadline
+print("Один момент:", same.isoformat())
+print("Граница:", len(cases), "проверки")
+~~~
+
+Результат:
+
+~~~text
+Без смещения: отказ
+Один момент: 2030-02-01T18:00:00+00:00
+Граница: 3 проверки
+~~~
+
+Условие использует строгое <: при наступлении дедлайна регистрация уже закрыта. Это правило нашей программы, а не обязательное свойство datetime. Для точных событий храните однозначный момент (например, UTC), а отображение вычисляйте для пользователя. Если человек запланировал событие на будущие местные часы в конкретном городе, одного фиксированного смещения недостаточно: правила региона могут измениться. Для таких задач изучайте zoneinfo и базу часовых поясов IANA, в том числе неоднозначные местные часы в день перевода стрелок.
+
+Самопроверка: замените return value.astimezone(utc) на return value.replace(tzinfo=utc). Проверка момента перед границей упадёт. Затем верните преобразование и замените < deadline на <= deadline — точная граница обнаружит нарушение. См. [обработка JSON](atlas:python-packages) и [граничное тестирование](atlas:arch-testing).
+
+Первоисточник: [datetime](https://docs.python.org/3/library/datetime.html), [zoneinfo](https://docs.python.org/3/library/zoneinfo.html).
+
+`;
+  junior.body = intro + "\n" + sortingLab + "\n" + dateLab + "\n## Первые значения на практике\n\n" + junior.body;
+  lesson.body = intro + "\n" + lab + "\n" + sortingLab + "\n" + dateLab + "\n## Дополнительная практика с коллекциями\n\n" + lesson.body;
 })();

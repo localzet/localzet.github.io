@@ -129,6 +129,66 @@ Bash-массив хранит элементы отдельно. Это удо�
 Первоисточник: [GNU Bash Reference Manual, Arrays](https://www.gnu.org/software/bash/manual/html_node/Arrays.html) и [Zsh Parameters](https://zsh.sourceforge.io/Doc/Release/Parameters.html).
 
 `;
-  junior.body = intro + "\n" + arraysLab + "\n## Первые команды\n\n" + junior.body;
-  lesson.body = intro + "\n" + lab + "\n" + arraysLab + "\n## Дополнительная практика с оболочкой\n\n" + lesson.body.replace('ps -p "$" -o comm=', 'ps -p "$$" -o comm=');
+  const pathLab = String.raw`## Мини-опыт: имя файла может содержать перевод строки
+
+Файл «план занятий.txt» не обязательно состоит из одного слова; имя может включать пробелы, табуляцию и даже перевод строки. Если перечислить файлы через find и делить вывод по строкам или пробелам, границы имён будут потеряны. Unix-путь не может содержать нулевой байт, поэтому именно он подходит для однозначного разделения путей. GNU find имеет -print0, Bash может читать такой поток через read с -d ''.
+
+![Три имени файла, пробел и перевод строки; NUL между именами](./assets/illustrations/shell-null-paths.svg)
+
+Пример создаёт три файла во временном каталоге, получает список и читает их содержание. Все пути, в том числе с переводом строки, должны дойти до cat как ровно один аргумент. Не используем чужие файлы, ничего не передаём по сети. Порядок обхода find не является частью договора; проверяем множество имён и суммарный результат.
+
+~~~bash
+(
+  set -euo pipefail
+  tmp=$(mktemp -d)
+  trap 'rm -rf -- "$tmp"' EXIT
+  mkdir "$tmp/docs"
+  printf '2\n' > "$tmp/docs/Git.txt"
+  printf '3\n' > "$tmp/docs/план занятий.txt"
+  printf '5\n' > "$tmp/docs/"$'день\nвечер.txt'
+  find "$tmp/docs" -maxdepth 1 -type f -print0 > "$tmp/paths"
+
+  count=0
+  total=0
+  seen_git=0
+  seen_plan=0
+  seen_day=0
+  while IFS= read -r -d '' path; do
+    case "$path" in
+      "$tmp/docs/Git.txt") seen_git=1 ;;
+      "$tmp/docs/план занятий.txt") seen_plan=1 ;;
+      "$tmp/docs/"$'день\nвечер.txt') seen_day=1 ;;
+      *) exit 1 ;;
+    esac
+    value=$(cat -- "$path")
+    count=$((count + 1))
+    total=$((total + value))
+  done < "$tmp/paths"
+
+  [ "$count" -eq 3 ]
+  [ "$seen_git$seen_plan$seen_day" = 111 ]
+  [ "$total" -eq 10 ]
+  printf 'Файлов: %s\nСумма: %s\nВсе имена сохранены\n' "$count" "$total"
+)
+~~~
+
+Ожидаемый вывод:
+
+~~~text
+Файлов: 3
+Сумма: 10
+Все имена сохранены
+~~~
+
+Команда find записывает нулевой разделитель после каждого полного пути. Обычная подстановка $(...) не пригодна для хранения потока с нулевыми байтами в переменной Bash. Вместо этого передаём байты через файл, а read -d '' читает до NUL и использует переменную path для одного имени. IFS= и -r сохраняют пробельные символы и обратные косые черты. Кавычки "$path" защищают границы аргумента при следующем вызове. -- завершает разбор опций cat (в данном опыте пути абсолютные). Именно поэтому два этапа — чтение имён и вызов команды — требуют отдельного внимания.
+
+find запускается до цикла, и set -e остановит опыт, если поиск завершится с ошибкой. В конвейере нужно дополнительно учитывать статусы всех стадий, см. [потоки и перенаправления](atlas:shell-io). На реальной файловой системе между поиском и чтением файл может исчезнуть или измениться — наш опыт проверяет только границы имён на собственном неизменном наборе.
+
+Самопроверка: замените -print0 на -print — число прочитанных имён упадёт до нуля. Затем восстановите -print0 и уберите кавычки вокруг "$path" в cat — одна из команд чтения получит неправильные аргументы. Оба дефекта обнаруживаются тестами. См. [функции оболочки](atlas:shell-functions).
+
+Первоисточники: [GNU Findutils — безопасное представление имён](https://www.gnu.org/software/findutils/manual/html_node/find_html/Safe-File-Name-Handling.html), [Bash — read](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html).
+
+`;
+  junior.body = intro + "\n" + arraysLab + "\n" + pathLab + "\n## Первые команды\n\n" + junior.body;
+  lesson.body = intro + "\n" + lab + "\n" + arraysLab + "\n" + pathLab + "\n## Дополнительная практика с оболочкой\n\n" + lesson.body.replace('ps -p "$" -o comm=', 'ps -p "$$" -o comm=');
 })();
