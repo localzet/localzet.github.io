@@ -29,5 +29,72 @@
 ];
 const D=window.ATLAS_DATA,L=window.ATLAS_LEVELS,E=window.ATLAS_EDITORIAL;
 for(const row of data){const l=D.lessons.find(x=>x.id===row.id);Object.assign(l,{title:row.title,summary:row.summary,minutes:row.minutes,body:row.middle});L.junior[row.id]={title:row.juniorTitle,body:row.junior};E[row.id].intro=row.summary;}
+const pickaxeLab = String.raw`## Мини-опыт: меняем строку, не меняя число вхождений
+
+Задача следователя: понять, когда настройка кружка изменила смысл, хотя её название осталось прежним. Допустим, сначала написано mode=basic, потом mode=advanced. Слово mode= присутствует по одному разу в обоих снимках. Поиск -S'mode=' не покажет это изменение, тогда как -G'^mode=' обнаружит изменённые строки патча. Третья запись изменит только подпись. Ни одна команда не означает «найти коммиты, в которых строка существует».
+
+![Три снимка и результаты двух способов поиска](./assets/illustrations/git-pickaxe-count.svg)
+
+Нужны Git и Python 3. Все три коммита создаются в новой временной папке; сети, существующего проекта и настроек пользователя опыт не касается. Проверим результат через сообщения коммитов и три точных снимка.
+
+~~~python
+import os
+import subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as directory:
+    repo = Path(directory) / "repo"
+    repo.mkdir()
+    env = {"PATH": os.environ["PATH"], "HOME": directory,
+           "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull}
+
+    def git(*args):
+        return subprocess.check_output(
+            ["git", "-C", str(repo), *args], env=env, text=True
+        ).strip()
+
+    git("init", "-q", "-b", "main")
+    git("config", "user.name", "Atlas Student")
+    git("config", "user.email", "student@example.invalid")
+    path = repo / "class.conf"
+    def save(content, message):
+        path.write_text(content, encoding="utf-8")
+        git("add", "--", path.name)
+        git("commit", "-qm", message)
+        return git("rev-parse", "HEAD")
+
+    a = save("mode=basic\nlabel=Git\n", "Introduce mode")
+    b = save("mode=advanced\nlabel=Git\n", "Change mode")
+    c = save("mode=advanced\nlabel=Python\n", "Change label")
+    counted = git("log", "-S", "mode=", "--format=%s", "--", path.name)
+    matching = git("log", "-G", "^mode=", "--format=%s", "--", path.name)
+    assert counted.splitlines() == ["Introduce mode"]
+    assert matching.splitlines() == ["Change mode", "Introduce mode"]
+    assert git("show", a + ":class.conf").splitlines()[0] == "mode=basic"
+    assert git("show", b + ":class.conf").splitlines()[0] == "mode=advanced"
+    assert git("show", c + ":class.conf").splitlines()[1] == "label=Python"
+    print("-S:", counted)
+    print("-G:", ", ".join(matching.splitlines()))
+    print("Три снимка: проверены")
+~~~
+
+Результат:
+
+~~~text
+-S: Introduce mode
+-G: Change mode, Introduce mode
+Три снимка: проверены
+~~~
+
+Первый коммит добавляет вхождение (0 → 1). Второй сохраняет количество (1 → 1), но изменяет строку. Третий не меняет ни количество, ни строки с mode=. История выводится от новых к старым. Символ ^ в выражении -G обозначает начало строки, а не указание родителя коммита. Он относится к регулярному выражению; в другом аргументе Git может иметь иной смысл.
+
+Самопроверка: замените "-S", "mode=" на "-G", "mode=": первый тест упадёт. Затем верните исходный вариант и замените "^mode=" во второй команде на "^label=" — второй тест выявит неверный вопрос к истории. В реальной работе подтверждайте найденное изменение через show и отдельный тест поведения, не только имя автора. См. [поиск с bisect](atlas:git-bisect-lab).
+
+Первоисточник: [git log, варианты -S и -G](https://git-scm.com/docs/git-log).
+
+`;
+D.lessons.find(x=>x.id==='git-history-reading').body += '\n\n' + pickaxeLab;
+L.junior['git-history-reading'].body += '\n\n' + pickaxeLab;
 window.ATLAS_GUIDED_IDS=[...window.ATLAS_GUIDED_IDS,...data.map(x=>x.id)];
 })();
