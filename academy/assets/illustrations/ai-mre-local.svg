@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 344" role="img" aria-labelledby="title desc">
+<title id="title">Минимальный воспроизводимый пример без личных данных</title>
+<desc id="desc">Закрытый настоящий журнал не копируется. На основе разрешённого описания создаётся новый учебный набор со строками пусто, ноль, пробелы, сто один. Локальный тест проверяет ошибку до исправления и после.</desc>
+<rect x="4" y="4" width="752" height="336" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" fill="#0f172a">
+<text x="30" y="38" font-size="21" font-weight="700">Воспроизвести ошибку без копии журнала</text>
+<rect x="26" y="67" width="218" height="132" rx="12" stroke="#be123c" fill="#ffe4e6"/>
+<g text-anchor="middle"><text x="135" y="93" font-size="16" font-weight="700" fill="#9f1239">Закрытый журнал</text><text x="135" y="119" font-size="14">Личные сведения</text><text x="135" y="145" font-size="14">Остаются на месте</text><text x="135" y="180" font-size="14" font-weight="700" fill="#9f1239">НЕ КОПИРУЕМ</text></g>
+<rect x="274" y="67" width="212" height="132" rx="12" stroke="#047857" fill="#ccfbf1"/>
+<g text-anchor="middle"><text x="380" y="93" font-size="16" font-weight="700" fill="#065f46">Учебные строки</text><text x="380" y="119" font-size="14">""  "0"  "  "  "101"</text><text x="380" y="145" font-size="14">Придуманы с нуля</text><text x="380" y="180" font-size="14" font-weight="700" fill="#065f46">MRE</text></g>
+<rect x="516" y="67" width="218" height="132" rx="12" stroke="#64748b" fill="#fff"/>
+<g text-anchor="middle"><text x="625" y="93" font-size="16" font-weight="700">Локальный тест</text><text x="625" y="119" font-size="14" fill="#be123c">До: FAIL</text><text x="625" y="145" font-size="14" fill="#047857">После: PASS</text><text x="625" y="180" font-size="14">Без сети</text></g>
+<path d="M486 133H511" stroke="#64748b" stroke-width="3"/><path d="M505 128l7 5-7 5" fill="#64748b"/>
+<path d="M244 133H258" stroke="#be123c" stroke-width="3"/><path d="M257 126l12 14m0-14-12 14" stroke="#be123c" stroke-width="3"/>
+<rect x="26" y="226" width="708" height="83" rx="10" stroke="#cbd5e1" fill="#fff"/>
+<text x="380" y="253" text-anchor="middle" font-size="15" font-weight="700">Передавай независимо созданный пример, а не настоящую запись</text>
+<text x="380" y="278" text-anchor="middle" font-size="14" fill="#475569">Сведения о версии, правило, вход и наблюдаемый результат — достаточно.</text>
+<text x="380" y="297" text-anchor="middle" font-size="12" fill="#475569">Если доступ запрещён, не предоставляй его инструменту.</text>
+</g></svg>

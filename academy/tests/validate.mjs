@@ -292,6 +292,23 @@ const relaxedGoal=spawnSync(process.execPath,['-e',goalExample.replace('const bu
 assert.equal(relaxedGoal.status,0,relaxedGoal.stderr);
 assert.equal(relaxedGoal.stdout.trim(),'scan: PASS, reads=15, ACCEPT\nlast: FAIL, reads=4, REJECT\nfirst: PASS, reads=4, ACCEPT');
 console.log('PASS: goal lab separates deterministic budget and correctness, detects fast wrong result');
+const reproduceExample=aiTask.split('## Как объяснить ошибку без личных данных')[1]?.match(/~~~js\n([\s\S]+?)\n~~~/)?.[1];
+assert(reproduceExample);
+const reproduceRun=spawnSync(process.execPath,['-e',reproduceExample],{encoding:'utf8',timeout:3000});
+assert.equal(reproduceRun.status,0,reproduceRun.stderr);
+assert.equal(reproduceRun.stdout.trim(),'Number(empty) = 0\nbefore: empty, spaces, exponent, hex, wrong type\nafter: PASS 10/10');
+const emptyMutation=reproduceExample.replace('[0-9]+','[0-9]*');
+assert.notEqual(emptyMutation,reproduceExample);
+const emptyRun=spawnSync(process.execPath,['-e',emptyMutation],{encoding:'utf8',timeout:3000});
+assert.equal(emptyRun.status,0,emptyRun.stderr);
+assert.match(emptyRun.stdout,/after: FAIL/);
+const looseMutation=reproduceExample.replace('  if (!/^[0-9]+$/.test(clean)) return null;','');
+assert.notEqual(looseMutation,reproduceExample);
+const looseRun=spawnSync(process.execPath,['-e',looseMutation],{encoding:'utf8',timeout:3000});
+assert.equal(looseRun.status,0,looseRun.stderr);
+assert.match(looseRun.stdout,/after: FAIL/);
+console.log('PASS: local synthetic MRE, 10 cases and two defects; no data transfer');
+
 
 
 const aiInstructions=win.ATLAS_DATA.lessons.find(l=>l.id==='ai-instructions').body;
@@ -329,6 +346,18 @@ const qualityRun=spawnSync(process.execPath,['-e',qualityExample],{encoding:'utf
 assert.equal(qualityRun.status,0,qualityRun.stderr);
 assert.equal(qualityRun.stdout.trim(),['correct: basic PASS; independent PASS','no_owner_check: basic PASS; independent FAIL (foreign, order)','drafts_visible: basic PASS; independent FAIL (draft, wrong type)','loose_status: basic PASS; independent FAIL (wrong type)','detected known defects: 3/3'].join('\n'));
 console.log('PASS: published AI quality example detects three known defects missed by a weak test');
+const reviewExample=aiQuality.match(/~~~javascript\n([\s\S]+?)\n~~~/)?.[1];
+assert(reviewExample);
+const reviewRun=spawnSync(process.execPath,['-e',reviewExample],{encoding:'utf8',timeout:15000});
+assert.equal(reviewRun.status,0,reviewRun.stderr);
+assert.equal(reviewRun.stdout.trim(),'baseline: PASS\nmodified test: PASS\nchanged: fee.cjs, tests.cjs\nindependent test: FAIL\nfixed: PASS');
+const noAlteredTest=reviewExample.replace("baselineTests.replace('fee(5000), 0', 'fee(5000), 300')","baselineTests");
+assert.notEqual(noAlteredTest,reviewExample);
+const unchangedRun=spawnSync(process.execPath,['-e',noAlteredTest],{encoding:'utf8',timeout:15000});
+assert.equal(unchangedRun.status,0,unchangedRun.stderr);
+assert.equal(unchangedRun.stdout.trim(),'baseline: PASS\nmodified test: FAIL\nchanged: fee.cjs\nindependent test: FAIL\nfixed: PASS');
+console.log('PASS: real Git review, trusted baseline detects defect hidden by altered test');
+
 
 const asmBinary=win.ATLAS_DATA.lessons.find(l=>l.id==='asm-binary').body;
 const binaryExample=asmBinary.match(/~~~python\n([\s\S]+?)\n~~~/)?.[1];
