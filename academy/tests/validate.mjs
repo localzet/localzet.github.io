@@ -1510,6 +1510,37 @@ if(spawnSync('bash',['--version'],{encoding:'utf8'}).status===0){
   console.log('PASS: Bash indexed array preserves exact arguments, empty value and two quote mutations');
 }else console.log('SKIP: Bash array experiment requires Bash');
 
+const offsetLab=pythonValues.match(/## Мини-опыт: один момент времени, разные часы[\s\S]*?~~~python\n([\s\S]+?)\n~~~/)?.[1];
+assert(offsetLab);
+assert(win.ATLAS_LEVELS.junior['python-values'].body.includes(offsetLab));
+if(spawnSync('python3',['--version'],{encoding:'utf8'}).status===0){
+ const run=spawnSync('python3',['-c',offsetLab],{encoding:'utf8',timeout:10000});
+ assert.equal(run.status,0,run.stderr);
+ assert.equal(run.stdout.trim(),'Без смещения: отказ\nОдин момент: 2030-02-01T18:00:00+00:00\nГраница: 3 проверки');
+ for(const [from,to] of [['return value.astimezone(utc)','return value.replace(tzinfo=utc)'],['< deadline','<= deadline']]){
+  const altered=offsetLab.replace(from,to);assert.notEqual(altered,offsetLab);
+  const bad=spawnSync('python3',['-c',altered],{encoding:'utf8',timeout:10000});
+  assert.equal(bad.status,1,bad.stderr);assert.match(bad.stderr,/AssertionError/);
+ }
+ console.log('PASS: Python actual datetime offsets and date rollover, missing offset, deadline boundary and two mutations');
+}
+
+const pathLab=shellModel.match(/## Мини-опыт: имя файла может содержать перевод строки[\s\S]*?~~~bash\n([\s\S]+?)\n~~~/)?.[1];
+assert(pathLab);
+assert(win.ATLAS_LEVELS.junior['shell-model'].body.includes(pathLab));
+if(spawnSync('bash',['--version'],{encoding:'utf8'}).status===0){
+ const run=source=>spawnSync('bash',['--noprofile','--norc','-c',source],{encoding:'utf8',timeout:10000,env:{PATH:process.env.PATH,LANG:'C.UTF-8'}});
+ const good=run(pathLab);
+ assert.equal(good.status,0,good.stderr);
+ assert.equal(good.stdout.trim(),'Файлов: 3\nСумма: 10\nВсе имена сохранены');
+ for(const [from,to] of [['-print0 >','-print >'],['cat -- "$path"','cat -- $path']]){
+  const altered=pathLab.replace(from,to);assert.notEqual(altered,pathLab);
+  const bad=run(altered);assert.equal(bad.status,1,bad.stderr);
+  assert(!bad.stdout.includes('Все имена сохранены'));
+ }
+ console.log('PASS: Bash actual filenames with spaces and embedded newline, NUL records, exact arguments and two mutations');
+}
+
 const shellIO=win.ATLAS_DATA.lessons.find(l=>l.id==='shell-io').body;
 const shellIOLab=shellIO.match(/~~~bash\n([\s\S]+?)\n~~~/)?.[1];
 assert(shellIOLab);
