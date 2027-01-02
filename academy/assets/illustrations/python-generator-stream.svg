@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 342" role="img" aria-labelledby="title desc">
+<title id="title">Ленивый генератор и исчерпание</title>
+<desc id="desc">Четыре строки файла: Git, пустая, Docker, Python. До next не обработано ни одной. Первый next выдаёт Git; дальнейшее потребление выдаёт Docker и Python, пропуская пустую. Повторный обход даёт пустой список.</desc>
+<rect x="4" y="4" width="752" height="334" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" fill="#0f172a">
+<text x="30" y="38" font-size="21" font-weight="700">Генератор движется по потоку только по запросу</text>
+<g fill="#fff" stroke="#cbd5e1"><rect x="30" y="62" width="167" height="53" rx="9"/><rect x="208" y="62" width="167" height="53" rx="9"/><rect x="386" y="62" width="167" height="53" rx="9"/><rect x="564" y="62" width="167" height="53" rx="9"/></g>
+<g font-size="16" text-anchor="middle" font-weight="700"><text x="113" y="94">1: Git</text><text x="291" y="94" fill="#64748b">2: пусто</text><text x="469" y="94">3: Docker</text><text x="647" y="94">4: Python</text></g>
+<rect x="30" y="135" width="167" height="43" rx="9" stroke="#047857" fill="#ccfbf1"/><rect x="208" y="147" width="523" height="31" rx="9" stroke="#cbd5e1" fill="#fff"/>
+<g font-size="14" font-weight="700" text-anchor="middle"><text x="113" y="161" fill="#065f46">next → Git</text><text x="469" y="167" fill="#475569">Ещё не обработано</text></g>
+<rect x="30" y="192" width="701" height="57" rx="10" stroke="#047857" fill="#ccfbf1"/>
+<text x="380" y="216" text-anchor="middle" font-size="16" font-weight="700" fill="#065f46">list(stream) → Docker, Python</text><text x="380" y="236" text-anchor="middle" font-size="13" fill="#065f46">Строки 2–4 обработаны; пустая не выдаётся</text>
+<rect x="30" y="263" width="701" height="54" rx="10" stroke="#cbd5e1" fill="#fff"/>
+<text x="380" y="286" text-anchor="middle" font-size="16" font-weight="700">Повторный list(stream) → []</text><text x="380" y="305" text-anchor="middle" font-size="13" fill="#475569">Итератор закончился. Чтобы читать заново, создаём новый источник.</text>
+</g></svg>

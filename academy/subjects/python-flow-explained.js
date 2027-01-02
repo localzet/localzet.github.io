@@ -245,6 +245,90 @@ read_with OK
 Подробнее: [освобождение ресурсов и дескрипторы Linux](atlas:linux-vfs), [граничные тесты](atlas:arch-testing), [модули Python](atlas:python-packages). Первоисточники: [Python — finally и with](https://docs.python.org/3/reference/compound_stmts.html#the-with-statement), [contextlib](https://docs.python.org/3/library/contextlib.html).
 
 `;
-  junior.body = intro + "\n" + argumentsLab + "\n" + resourceLab + "\n## Первые условия и функции\n\n" + junior.body;
-  lesson.body = intro + "\n" + lab + "\n" + argumentsLab + "\n" + resourceLab + "\n## Дополнительная практика с функциями\n\n" + lesson.body;
+  const generatorLab = String.raw`## Мини-опыт: генератор не хранит весь результат заранее
+
+Представьте очередь учеников на входе в кружок. Охранник выдаёт пропуск следующему человеку только в момент запроса. Ему не нужно заранее выписывать пропуска всем. Список в Python содержит элементы, которые уже созданы. Генератор может вычислять очередной элемент при запросе потребителя.
+
+Итерируемый объект (iterable) — то, из чего можно получать элементы по очереди. Список и файл являются итерируемыми объектами; iter(...) возвращает итератор. Итератор хранит позицию: next(...) получает один элемент или сообщает исключением StopIteration, что элементы закончились. Цикл for вызывает next и обрабатывает конец самостоятельно.
+
+Функция с yield создаёт генератор-итератор при вызове. Первый next начинает выполнение тела; yield выдаёт значение и приостанавливает работу. Следующий next продолжает после yield. Это не отдельный поток и не параллельная работа. Когда функция закончилась, генератор исчерпан; iter(...) или следующий цикл for не перематывают его назад. Список, напротив, обычно позволяет получить новый итератор при каждом проходе.
+
+![Первый next читает одну строку, дальнейшее потребление читает оставшиеся, повторный обход исчерпанного генератора ничего не возвращает](./assets/illustrations/python-generator-stream.svg)
+
+### Практика: читаем учебный файл по строкам
+
+Создадим файл с названиями курсов и пустой строкой. Генератор отбрасывает пустые после удаления краевых пробелов. Для наблюдения счётчик-индикатор seen сохраняет номера уже обработанных строк. Это учебная диагностика, не рекомендация хранить все номера в потоке на миллионы строк.
+
+Сохраните пример как generator_lab.py и выполните python3 generator_lab.py. Используется стандартная библиотека и собственный новый временный файл. Никаких внешних данных, установок и сети.
+
+~~~python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+def course_names(lines, seen):
+    for number, line in enumerate(lines, 1):
+        seen.append(number)
+        name = line.strip()
+        if name:
+            yield name
+
+with TemporaryDirectory() as tmp:
+    path = Path(tmp) / "courses.txt"
+    path.write_text("Git\n\n Docker \nPython", encoding="utf-8")
+    seen = []
+
+    with path.open(encoding="utf-8") as file:
+        stream = course_names(file, seen)
+        assert seen == []  # ещё не началась обработка
+        print("До next:", seen)
+
+        first = next(stream)
+        assert first == "Git"
+        assert seen == [1]
+        print("Первый:", first, "строки", seen)
+
+        rest = list(stream)
+        assert rest == ["Docker", "Python"]
+        assert seen == [1, 2, 3, 4]
+        print("Остаток:", rest, "строки", seen)
+
+        assert list(stream) == []
+        assert iter(stream) is stream
+        print("Повтор:", list(stream))
+        try:
+            next(stream)
+        except StopIteration:
+            print("Конец: StopIteration")
+        else:
+            raise AssertionError("Генератор не исчерпан")
+
+    with path.open(encoding="utf-8") as fresh:
+        assert list(course_names(fresh, [])) == ["Git", "Docker", "Python"]
+        print("Новый файл и итератор: OK")
+~~~
+
+Результат:
+
+~~~text
+До next: []
+Первый: Git строки [1]
+Остаток: ['Docker', 'Python'] строки [1, 2, 3, 4]
+Повтор: []
+Конец: StopIteration
+Новый файл и итератор: OK
+~~~
+
+Пустая строка всё равно прочитана, поэтому в seen есть её номер 2. Но она не становится элементом результата, потому что yield находится внутри if. Файл оканчивается словом Python без новой строки; обычная файловая итерация Python возвращает и такую последнюю строку.
+
+Важная граница: генератор в этом примере не открывает файл, а лишь использует переданный ресурс. Владелец файла — внешний блок with. Пока генератор читает, файл должен быть открыт. Если нужно остановиться раньше, просто выйдите из блока, и ресурс будет закрыт. Не продолжайте чтение сохранённого генератора после закрытия файла. См. предыдущий раздел о ресурсах и контекстных менеджерах.
+
+Генератор экономит память, пока результат используется постепенно. Но list(stream), sorted(stream) и подобные операции всё равно могут материализовать большой объём данных. Кроме того, файловый ввод имеет буфер: по seen нельзя определить число системных вызовов чтения. Это число обработанных строк, а не аппаратный бенчмарк.
+
+Самопроверка: замените first = next(stream) на first = next(iter(list(stream))), чтобы принудительно обработать весь файл. Проверка seen сразу покажет потерю ленивости. Затем восстановите код и замените if name: на if True: — пустая строка появится в результате и независимый тест упадёт.
+
+Следующие темы: [списки и значения](atlas:python-values), [чтение потоков в Bash](atlas:shell-io), [проверки](atlas:arch-testing). Первоисточники: [Python — генераторы](https://docs.python.org/3/tutorial/classes.html#generators), [терминология итераторов](https://docs.python.org/3/glossary.html#term-iterator).
+
+`;
+  junior.body = intro + "\n" + argumentsLab + "\n" + resourceLab + "\n" + generatorLab + "\n## Первые условия и функции\n\n" + junior.body;
+  lesson.body = intro + "\n" + lab + "\n" + argumentsLab + "\n" + resourceLab + "\n" + generatorLab + "\n## Дополнительная практика с функциями\n\n" + lesson.body;
 })();
