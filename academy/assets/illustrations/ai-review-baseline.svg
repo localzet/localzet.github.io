@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+<title id="title">Ревью: проверка исходного контракта</title>
+<desc id="desc">Исходная проверка суммы 5000 ожидает 0. Ошибочная реализация возвращает 300. Изменённый тест ожидает 300 и проходит, а независимая исходная проверка ожидает 0 и не проходит.</desc>
+<rect x="4" y="4" width="752" height="332" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" fill="#0f172a">
+<text x="30" y="38" font-size="21" font-weight="700">Смотрим на контракт, а не на цвет отчёта</text>
+<rect x="26" y="67" width="708" height="52" rx="9" stroke="#047857" fill="#ccfbf1"/>
+<text x="380" y="99" text-anchor="middle" font-size="17" font-weight="700" fill="#065f46">Согласованное правило: fee(5000) = 0</text>
+<rect x="236" y="142" width="288" height="52" rx="9" stroke="#be123c" fill="#ffe4e6"/>
+<text x="380" y="174" text-anchor="middle" font-size="17" font-weight="700" fill="#9f1239">Правка возвращает 300</text>
+<g stroke="#64748b" stroke-width="2.5" fill="none"><path d="M380 119V142 M380 194V212H205V228 M380 212H555V228"/></g>
+<rect x="26" y="228" width="337" height="77" rx="9" stroke="#cbd5e1" fill="#fff"/><rect x="397" y="228" width="337" height="77" rx="9" stroke="#cbd5e1" fill="#fff"/>
+<g font-size="15" font-weight="700" text-anchor="middle"><text x="194" y="251">Изменённый тест</text><text x="565" y="251">Независимый исходный тест</text><text x="194" y="277" fill="#047857">Ожидает 300 — PASS</text><text x="565" y="277" fill="#be123c">Ожидает 0 — FAIL</text></g>
+<text x="380" y="324" text-anchor="middle" font-size="14" fill="#475569">До принятия правки выясни, почему изменилось ожидаемое поведение.</text>
+</g></svg>

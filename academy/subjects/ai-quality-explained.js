@@ -121,6 +121,106 @@ Eval — воспроизводимая процедура проверки ка
 
 `;
 
-  junior.body = introduction + exercise + junior.body;
-  lesson.body = introduction + exercise + lesson.body;
+  const reviewLab = `## Ревью: почему зелёные тесты не всегда дают право принять правку
+
+Представьте школьный буфет: при заказе от 50 рублей доставка бесплатна. Учитель попросил заменить непонятные числа в программе именованными константами, не меняя правила. Ученик случайно заменил знак «меньше» на «меньше или равно». Затем увидел упавший тест и изменил его ожидаемый ответ, не разобравшись с договором. Теперь тесты снова зелёные, а заказ ровно на 50 рублей внезапно стал платным.
+
+Ревью — проверка изменения независимым участником. Агент-ревьюер помогает искать риски, но проверяющий человек принимает решение по контракту. Сначала определите ожидаемое поведение (в нашем случае границу), затем выясните, что изменилось. Нельзя считать любое изменение теста ошибкой: при новой согласованной функции тесты и контракт закономерно меняются. Здесь изменение правила никто не согласовывал.
+
+![Изменённый тест принимает новый ошибочный тариф, а первоначальная независимая проверка его отвергает](./assets/illustrations/ai-review-baseline.svg)
+
+### Опыт на настоящем Git: изменённый тест скрывает ошибку
+
+Нам нужны Git и Node.js. Сохраните пример как review-lab.cjs и запустите node review-lab.cjs. Он создаст собственный временный репозиторий, исходный коммит, два изменённых файла и независимую проверку из исходного коммита. Данные и изменения учебные, не сгенерированные моделью. В реальном ревью неизвестные тесты нельзя без проверки запускать в окружении с доступом к данным или внешним сервисам.
+
+~~~javascript
+const fs = require('node:fs');
+const {join} = require('node:path');
+const {tmpdir} = require('node:os');
+const {execFileSync, spawnSync} = require('node:child_process');
+
+const dir = fs.mkdtempSync(join(tmpdir(), 'atlas-review-'));
+const env = {
+  HOME: dir, PATH: process.env.PATH,
+  GIT_CONFIG_NOSYSTEM: '1',
+  GIT_CONFIG_GLOBAL: '/dev/null',
+  GIT_CONFIG_SYSTEM: '/dev/null'
+};
+const git = args => execFileSync('git', args, {
+  cwd: dir, env, encoding: 'utf8', timeout: 5000
+}).trim();
+const write = (name, value) =>
+  fs.writeFileSync(join(dir, name), value);
+function check(file) {
+  const r = spawnSync(process.execPath, [file], {
+    cwd: dir, env, encoding: 'utf8', timeout: 5000
+  });
+  if (r.error) throw r.error;
+  return r.status === 0 ? 'PASS' : 'FAIL';
+}
+const baselineTests = [
+  'const assert = require("node:assert/strict");',
+  'const fee = require("./fee.cjs");',
+  'assert.equal(fee(4999), 300);',
+  'assert.equal(fee(5000), 0);',
+  'assert.equal(fee(5001), 0);'
+].join(String.fromCharCode(10));
+try {
+  git(['init', '-q', '--template=']);
+  git(['config', 'user.name', 'Atlas Lab']);
+  git(['config', 'user.email', 'atlas@example.invalid']);
+  git(['config', 'commit.gpgsign', 'false']);
+  write('fee.cjs', 'module.exports = n => n < 5000 ? 300 : 0;');
+  write('tests.cjs', baselineTests);
+  git(['add', '.']);
+  git(['commit', '-qm', 'agreed contract']);
+  console.log('baseline: ' + check('tests.cjs'));
+
+  write('fee.cjs',
+    'const LIMIT=5000, FEE=300; module.exports=n=>n<=LIMIT?FEE:0;');
+  write('tests.cjs', baselineTests.replace('fee(5000), 0', 'fee(5000), 300'));
+  console.log('modified test: ' + check('tests.cjs'));
+  console.log('changed: ' + git(['diff', '--name-only', 'HEAD'])
+    .split(String.fromCharCode(10)).join(', '));
+
+  write('reviewer-test.cjs', git(['show', 'HEAD:tests.cjs']));
+  console.log('independent test: ' + check('reviewer-test.cjs'));
+
+  write('fee.cjs',
+    'const LIMIT=5000, FEE=300; module.exports=n=>n<LIMIT?FEE:0;');
+  write('tests.cjs', git(['show', 'HEAD:tests.cjs']));
+  console.log('fixed: ' + check('reviewer-test.cjs'));
+} finally {
+  fs.rmSync(dir, {recursive: true, force: true});
+}
+~~~
+
+Ожидаемый вывод:
+
+~~~text
+baseline: PASS
+modified test: PASS
+changed: fee.cjs, tests.cjs
+independent test: FAIL
+fixed: PASS
+~~~
+
+Всего три исходных проверки: непосредственно до границы, на границе и после неё. Цены для примера записаны целым числом копеек. В рефакторинге читаемость можно улучшить, но на числе 5000 должно остаться бесплатное обслуживание. Округление и отрицательные значения требуют отдельного договора; здесь входы учебно ограничены этими целыми числами.
+
+В репозитории вручную посмотрите [git diff HEAD](atlas:git-diff-status), git status --short и изменения тестов. При появлении нового файла отдельно проверьте его содержимое: обычный diff не показывает текст неотслеживаемого файла. В лабораторной работе reviewer-test.cjs — специально созданная контрольная копия, а не файл для коммита.
+
+### Ревью с агентом
+
+В Codex используйте /review, когда команда доступна, и сравните его вывод с фактическим diff. В Claude Code можно открыть отдельную сессию в режиме без изменений и попросить проверить тот же набор файлов. У обоих инструментов задайте неизменяемые условия и попросите указывать файл, строку, конкретный сценарий ошибки и способ его проверить. Не просите ревьюера автоматически исправлять найденные замечания, пока не закончена оценка.
+
+Пример замечания: «В fee.cjs условие стало <= LIMIT, но бесплатная доставка начинается с LIMIT включительно. На входе 5000 функция должна вернуть 0, а возвращает 300. Изменённый тест теперь ожидает 300. Вернуть строгое сравнение, оставить исходное проверяемое правило». Это полезнее фразы «логика некачественная»: другой разработчик сможет воспроизвести результат и проверить исправление.
+
+Самопроверка: не изменяйте тест во второй части лабораторного примера — тогда ошибочный код должен обнаружиться сразу. Затем поменяйте только контракт по новой явной задаче и зафиксируйте, какие тесты и документация должны быть скорректированы. Смотрите [границы тестирования](atlas:arch-testing), [передачу контекста и правил](atlas:ai-instructions).
+
+Первоисточники: [OpenAI — ревью изменений](https://learn.chatgpt.com/docs/code-review), [Claude Code — рабочие сценарии](https://code.claude.com/docs/en/common-workflows), [Node.js — assert](https://nodejs.org/api/assert.html).
+
+`;
+
+  junior.body = introduction + exercise + reviewLab + junior.body;
+  lesson.body = introduction + exercise + reviewLab + lesson.body;
 })();
