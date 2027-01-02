@@ -1391,6 +1391,21 @@ if(spawnSync('python3',['--version'],{encoding:'utf8'}).status===0){
   console.log('PASS: Python JSON decode, eleven application data cases, roundtrip and two mutations');
 }else console.log('SKIP: Python JSON experiment requires Python 3');
 
+const csvLab=pythonPackages.match(/## Мини-опыт: CSV — не просто строка с запятыми[\s\S]*?~~~python\n([\s\S]+?)\n~~~/)?.[1];
+assert(csvLab);
+assert(pythonJsonJunior.includes(csvLab));
+if(spawnSync('python3',['--version'],{encoding:'utf8'}).status===0){
+  const run=spawnSync('python3',['-c',csvLab],{encoding:'utf8',timeout:10000});
+  assert.equal(run.status,0,run.stderr);
+  assert.equal(run.stdout.trim(),'Записей: 3\nМест: 15\nНаивный разбор: неверное число строк и полей');
+  for(const [from,to] of [['decoded = list(csv.reader(file))','decoded = [line.rstrip().split(",") for line in file]'],['with path.open(encoding="utf-8", newline="") as file:', 'with path.open(encoding="utf-8") as file:']]){
+    const altered=csvLab.replace(from,to);assert.notEqual(altered,csvLab);
+    const bad=spawnSync('python3',['-c',altered],{encoding:'utf8',timeout:10000});
+    assert.equal(bad.status,1,bad.stderr);assert.match(bad.stderr,/AssertionError/);
+  }
+  console.log('PASS: Python actual CSV disk roundtrip, commas, quotes, CRLF, empty field, zero, two mutations');
+}
+
 const gitEmptyFolders=win.ATLAS_DATA.lessons.find(l=>l.id==='git-origins').body;
 const gitEmptyFoldersJunior=win.ATLAS_LEVELS.junior['git-origins'].body;
 const gitEmptyFoldersLab=gitEmptyFolders.match(/## Мини-опыт: почему Git не сохраняет пустую папку[\s\S]*?~~~python\n([\s\S]+?)\n~~~/)?.[1];
@@ -1528,6 +1543,19 @@ if(spawnSync('bash',['--version'],{encoding:'utf8'}).status===0){
     assert(!bad.stdout.includes('Строки: PASS'));
   }
   console.log('PASS: actual Bash stream preserves spaces, backslash, empty line, unmatched final newline; subshell state and two mutations');
+
+  const atomicLab=shellIO.match(/## Мини-опыт: готовый отчёт не должен исчезать при ошибке[\s\S]*?~~~bash\n([\s\S]+?)\n~~~/)?.[1];
+  assert(atomicLab);
+  assert(win.ATLAS_LEVELS.junior['shell-io'].body.includes(atomicLab));
+  const atomicRun=runRead(atomicLab);
+  assert.equal(atomicRun.status,0,atomicRun.stderr);
+  assert.equal(atomicRun.stdout.trim(),'Сбой: прежняя версия цела\nУспех: новая версия цела');
+  for(const [from,to] of [['generate "$1" > "$pending"','generate "$1" > "$report"'],['status=$?','status=0']]){
+    const altered=atomicLab.replace(from,to);assert.notEqual(altered,atomicLab);
+    const bad=runRead(altered); assert.equal(bad.status,1,bad.stderr);
+    assert(!bad.stdout.includes('Успех: новая версия цела'));
+  }
+  console.log('PASS: Bash actual temporary report, previous bytes survive failure, success replaces, two mutations');
 
 }else console.log('SKIP: shell-io requires Bash');
 

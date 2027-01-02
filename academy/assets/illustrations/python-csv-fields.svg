@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="title desc">
+<title id="title">CSV: кавычки определяют границы</title><desc id="desc">Первая запятая внутри кавычек, затем два разделителя столбцов, а перенос внутри последнего поля сохраняется.</desc>
+<rect x="4" y="4" width="752" height="242" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" font-size="17" text-anchor="middle" fill="#0f172a">
+<text x="380" y="34" font-size="21" font-weight="700">Одна запись может занимать две строки</text>
+<rect x="24" y="60" width="710" height="65" rx="10" fill="#fff" stroke="#94a3b8"/>
+<text x="380" y="85">"Роботы, схемы",0,"первый день</text><text x="380" y="109">второй день"</text>
+<path d="M380 130v20" stroke="#64748b" stroke-width="2"/><path d="M375 145l5 8 5-8" fill="#64748b"/>
+<rect x="28" y="165" width="260" height="60" rx="9" fill="#e0f2fe" stroke="#0284c7"/>
+<rect x="302" y="165" width="100" height="60" rx="9" fill="#ccfbf1" stroke="#047857"/>
+<rect x="416" y="165" width="316" height="60" rx="9" fill="#fef3c7" stroke="#b45309"/>
+<text x="158" y="201">Роботы, схемы</text><text x="352" y="201">0</text><text x="574" y="190">первый день</text><text x="574" y="211">второй день</text>
+</g></svg>

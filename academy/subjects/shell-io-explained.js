@@ -140,14 +140,81 @@ Bash-команда read читает строку во входную пере�
 См. [кавычки и аргументы](atlas:shell-model), [функции и статусы](atlas:shell-functions), [ленивую файловую итерацию Python](atlas:python-flow-functions). Первоисточники: [Bash — read](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html), [Pipelines](https://www.gnu.org/software/bash/manual/html_node/Pipelines.html).
 
 `;
+  const atomicLab = String.raw`## Мини-опыт: готовый отчёт не должен исчезать при ошибке
+
+Есть файл с проверенным списком кружков. Мы хотим заменить его новым. Перенаправление >report.txt открывает и обрезает старый файл ещё до выполнения команды. Если генератор успеет записать одну строку и упадёт, проверенная версия уже потеряна. Сделаем иначе: сначала сформируем отдельный временный файл рядом с целевым, проверим успех, затем переименуем. Подход называется атомарной публикацией файла: для новых открытий имени в обычной локальной файловой системе замена через rename выглядит как переход от одного целого файла к другому, а не последовательность записи строк.
+
+![Подготовка временной версии, проверка и замена имени](./assets/illustrations/shell-atomic-report.svg)
+
+Опыт на GNU/Linux полностью изолирован: работаем только в собственном mktemp-каталоге. Генератор намеренно имитирует сбой после первой строки. Важны статус, точное содержимое и отсутствие незавершённых файлов после обработки ошибки.
+
+~~~bash
+(
+  set -eu
+  tmp=$(mktemp -d)
+  trap 'rm -rf -- "$tmp"' EXIT
+  report="$tmp/report.txt"
+  printf 'Git\n' > "$report"
+
+  generate() {
+    printf 'Docker\n'
+    if [ "$1" = fail ]; then return 7; fi
+    printf 'Python\n'
+  }
+
+  publish() {
+    local pending status
+    pending=$(mktemp "$tmp/report.XXXXXX") || return
+    if generate "$1" > "$pending"; then
+      if mv -T -- "$pending" "$report"; then return 0; fi
+      status=1
+    else
+      status=$?
+    fi
+    rm -f -- "$pending"
+    return "$status"
+  }
+
+  if publish fail; then exit 1; else status=$?; fi
+  [ "$status" -eq 7 ]
+  printf 'Git\n' > "$tmp/expected"
+  cmp -s -- "$report" "$tmp/expected"
+  printf 'Сбой: прежняя версия цела\n'
+
+  publish success
+  printf 'Docker\nPython\n' > "$tmp/expected"
+  cmp -s -- "$report" "$tmp/expected"
+  shopt -s nullglob
+  set -- "$tmp"/report.*
+  [ "$#" -eq 1 ]
+  printf 'Успех: новая версия цела\n'
+)
+~~~
+
+Ожидаемый вывод:
+
+~~~text
+Сбой: прежняя версия цела
+Успех: новая версия цела
+~~~
+
+Функция generate имеет статус 7 при искусственном отказе. publish проверяет его явно: проверяемая команда может выполняться в условии if, где нельзя полагаться только на set -e. В случае ошибки временный файл удаляется, а прежний report.txt не открывался на запись. При успехе mv -T заменяет именно заданный путь (GNU Coreutils). Оба файла в одном каталоге, поэтому обычная замена не требует копирования между файловыми системами. При переносе между файловыми системами mv может использовать копирование, и такой гарантии уже нет.
+
+Не переоценивайте опыт: это не гарантия сохранности после внезапного отключения питания, не блокировка нескольких писателей, не сохранение всех прав и атрибутов оригинала. Уже открытый читателем дескриптор может продолжать видеть прежний файл. Для гарантии пережить сбой питания нужны дополнительные требования к записи и синхронизации, а для защиты от конкурирующих писателей — отдельный протокол. Мы проверяем только обычный сбой генератора и успешную замену в выделенном локальном каталоге. Реальные файлы не трогаем.
+
+Самопроверка: направьте вывод generate сразу в "$report", а не "$pending". Первый cmp обнаружит потерю старых данных. Затем восстановите перенаправление и замените status=$? на status=0. Тест заметит ложное сообщение об успехе. См. [статусы функций](atlas:shell-functions), [контроль качества данных](atlas:python-packages).
+
+Первоисточник: [GNU Coreutils — mv](https://www.gnu.org/software/coreutils/manual/html_node/mv-invocation.html).
+
+`;
   // Replace old examples that wrote to predictable paths with the isolated exercise.
   const safeLegacy = lesson.body
     .replace(/~~~sh\nmkdir -p atlas-io[\s\S]*?\n~~~/, 'Сравните три варианта в изолированном опыте выше.')
     .replace("exec 3>log.txt открывает дополнительный дескриптор в текущей оболочке; printf 'line\\n' >&3 пишет туда, exec 3>&- закрывает.", "exec 3>файл открывает дополнительный дескриптор в текущей оболочке (подставьте путь к новому временному файлу); printf 'line\\n' >&3 пишет туда, exec 3>&- закрывает.");
-  junior.body = intro + "\n" + lab + "\n" + readLab + "\n## Первые каналы\n\n" + String.raw`~~~sh
+  junior.body = intro + "\n" + lab + "\n" + readLab + "\n" + atomicLab + "\n## Первые каналы\n\n" + String.raw`~~~sh
 printf 'red\nblue\nred\n' | sort | uniq -c
 ~~~
 
 sort сортирует строки, uniq -c считает соседние одинаковые строки. Проверьте, почему сортировка перед подсчётом здесь важна. Подробности порядка перенаправлений и статусов конвейера — в опыте выше.`;
-  lesson.body = intro + "\n" + lab + "\n" + readLab + "\n## Дополнительная практика с вводом и выводом\n\n" + safeLegacy;
+  lesson.body = intro + "\n" + lab + "\n" + readLab + "\n" + atomicLab + "\n## Дополнительная практика с вводом и выводом\n\n" + safeLegacy;
 })();

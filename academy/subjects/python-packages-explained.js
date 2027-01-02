@@ -184,6 +184,62 @@ print("JSON:", encoded)
 Первоисточник: [модуль json](https://docs.python.org/3/library/json.html).
 
 `;
-  junior.body = intro + "\n" + jsonLab + "\n## Первые модули\n\n" + junior.body;
-  lesson.body = intro + "\n" + lab + "\n" + jsonLab + "\n## Дополнительная практика с пакетами\n\n" + lesson.body;
+  const csvLab = String.raw`## Мини-опыт: CSV — не просто строка с запятыми
+
+Представьте список кружков: название, число мест, заметка. Название «Роботы, схемы» содержит запятую, заметка — кавычки и даже перевод строки. Если делить каждую строку по запятой, получится не таблица, а лишние столбцы и записи. CSV — текстовый табличный формат с правилами экранирования; запись может занимать несколько строк файла.
+
+![Одна запись CSV, три поля и перенос внутри заметки](./assets/illustrations/python-csv-fields.svg)
+
+В этом опыте создадим собственную таблицу на диске и прочитаем её модулем csv из стандартной библиотеки. Ничего устанавливать не надо. Формат для записи и чтения должен совпадать: разделитель, символ кавычек, кодировка. Для файлов csv в Python используйте newline='' — модуль сам обработает границы записей. Кодировка UTF-8 сохранит русские буквы. Числа читаются строками; превращение в int — отдельное решение программы.
+
+~~~python
+import csv
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+header = ["название", "места", "заметка"]
+rows = [
+    ["Роботы, схемы", "0", 'мастер сказал "готово"'],
+    ["Python", "12", "первый день\r\nвторой день"],
+    ["Git", "3", ""],
+]
+
+with TemporaryDirectory() as directory:
+    path = Path(directory) / "courses.csv"
+    with path.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(header)
+        writer.writerows(rows)
+
+    with path.open(encoding="utf-8", newline="") as file:
+        decoded = list(csv.reader(file))
+
+    assert decoded == [header, *rows]
+    assert sum(int(row[1]) for row in decoded[1:]) == 15
+    with path.open(encoding="utf-8", newline="") as file:
+        naive = [line.rstrip("\r\n").split(",") for line in file]
+    assert len(naive) > len(decoded)
+    assert len(naive[1]) > len(header)
+    print("Записей:", len(decoded) - 1)
+    print("Мест:", sum(int(row[1]) for row in decoded[1:]))
+    print("Наивный разбор: неверное число строк и полей")
+~~~
+
+Результат:
+
+~~~text
+Записей: 3
+Мест: 15
+Наивный разбор: неверное число строк и полей
+~~~
+
+writer сам заключает поля в кавычки при необходимости, а кавычку внутри такого поля удваивает. reader восстанавливает исходное значение, включая перевод строки внутри заметки. Пустая заметка — полноценное поле; ноль мест — настоящий ноль, а не отсутствие данных. Сравнение списков проверяет все поля, не только общий итог. Число 15 — независимое ожидание. Само совпадение при записи и чтении одной библиотекой не доказывает совместимость со всеми внешними программами: для обмена заранее согласуйте диалект CSV и правила полей.
+
+Самопроверка: замените decoded = list(csv.reader(file)) на decoded = [line.rstrip().split(",") for line in file]. Тест обнаружит потерю структуры. Затем верните reader и удалите newline="" только при открытии для чтения. На этом примере внутренний CRLF превратится в LF и точное сравнение выявит дефект. Для огромных таблиц обрабатывайте reader в цикле вместо list, см. [генераторы и чтение файла](atlas:python-flow-functions). Для неоднородных вложенных данных см. предыдущую практику с JSON.
+
+Первоисточник: [модуль csv Python](https://docs.python.org/3/library/csv.html).
+
+`;
+  junior.body = intro + "\n" + jsonLab + "\n" + csvLab + "\n## Первые модули\n\n" + junior.body;
+  lesson.body = intro + "\n" + lab + "\n" + jsonLab + "\n" + csvLab + "\n## Дополнительная практика с пакетами\n\n" + lesson.body;
 })();
