@@ -705,6 +705,19 @@ if(spawnSync('python3',['--version'],{encoding:'utf8',timeout:3000}).status===0)
       assert.match(bad.stderr,/AssertionError/);
     }
     console.log('PASS: actual SQLite cache-aside hit, expiry, invalidation, absence and two mutations; synthetic clock');
+    const queryExample=archPerformance.match(/## Мини-опыт: один запрос для списка и ещё по одному на каждую строку[\s\S]*?~~~python\n([\s\S]+?)\n~~~/)?.[1];
+    assert(queryExample);
+    const queryRun=spawnSync('python3',['-c',queryExample],{encoding:'utf8',timeout:10000});
+    assert.equal(queryRun.status,0,queryRun.stderr);
+    assert.equal(queryRun.stdout.trim(),"report: [('Linux', 2), ('Git', 1), ('Python', 0)]\nN+1: 4 SELECT\ngrouped: 1 SELECT");
+    for(const [from,to] of [['LEFT JOIN lessons','JOIN lessons'],['COUNT(l.id)','COUNT(*)']]){
+      const altered=queryExample.replace(from,to);assert.notEqual(altered,queryExample);
+      const bad=spawnSync('python3',['-c',altered],{encoding:'utf8',timeout:10000});
+      assert.equal(bad.status,1,bad.stderr);
+      assert.match(bad.stderr,/AssertionError/);
+    }
+    console.log('PASS: actual SQLite N+1 trace counts, left join and zero related rows, two detected mutations');
+
   } else console.log('SKIP: cache-aside example requires sqlite3');
 
 }else{
@@ -799,6 +812,20 @@ if(spawnSync('python3',['--version'],{encoding:'utf8',timeout:3000}).status===0)
     assert(fail.stderr.includes(error));
   }
   console.log('PASS: real SQLite scan/indexed result, uniqueness and two mutations');
+  const pagingExample=archIndexes.match(/## Мини-опыт: почему таблица повторяет строки на следующей странице[\s\S]*?~~~python\n([\s\S]+?)\n~~~/)?.[1];
+  assert(pagingExample);
+  const pagingRun=spawnSync('python3',['-c',pagingExample],{encoding:'utf8',timeout:10000});
+  assert.equal(pagingRun.status,0,pagingRun.stderr);
+  assert.equal(pagingRun.stdout.trim(),'first: [1, 2]\noffset after insert: [2, 3]\ncursor pages: [3, 4] [5]\ncursor result: [1, 2, 3, 4, 5]');
+  for(const to of ['WHERE (score, id) >= (?, ?)','WHERE score > ? AND id > ?']){
+    const altered=pagingExample.replace('WHERE (score, id) > (?, ?)',to);
+    assert.notEqual(altered,pagingExample);
+    const bad=spawnSync('python3',['-c',altered],{encoding:'utf8',timeout:10000});
+    assert.equal(bad.status,1,bad.stderr);
+    assert.match(bad.stderr,/AssertionError/);
+  }
+  console.log('PASS: actual SQLite keyset pagination, offset duplicate after insert, tied sort keys and two mutations');
+
 }else{
   console.log('SKIP: index exercise requires Python 3');
 }

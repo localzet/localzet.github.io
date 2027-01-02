@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 366" role="img" aria-labelledby="title desc">
+<title id="title">OFFSET и курсор после вставки перед текущей страницей</title>
+<desc id="desc">Первая страница содержит ID 1 и 2. После вставки ID 6 с меньшим баллом offset 2 возвращает ID 2 и 3. Сравнение пары (балл, ID) с (10, 2) возвращает ID 3 и 4, а повторно ID 2 не возвращается.</desc>
+<rect x="4" y="4" width="752" height="358" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" fill="#0f172a">
+<text x="30" y="37" font-size="21" font-weight="700">Новая строка сдвигает OFFSET, но не пару ключей</text>
+<text x="30" y="68" font-size="14" font-weight="700">Первая страница: ID 1 и 2</text>
+<g stroke="#cbd5e1" fill="#fff"><rect x="30" y="82" width="132" height="48" rx="8"/><rect x="172" y="82" width="132" height="48" rx="8"/><rect x="314" y="82" width="132" height="48" rx="8"/><rect x="456" y="82" width="132" height="48" rx="8"/><rect x="598" y="82" width="132" height="48" rx="8"/></g>
+<rect x="30" y="82" width="274" height="48" rx="8" fill="#ccfbf1" stroke="#047857"/>
+<g font-size="16" font-weight="700" text-anchor="middle"><text x="96" y="112">(10, 1)</text><text x="238" y="112">(10, 2)</text><text x="380" y="112">(10, 3)</text><text x="522" y="112">(20, 4)</text><text x="664" y="112">(30, 5)</text></g>
+<text x="30" y="160" font-size="14" font-weight="700">После вставки (5, 6), общий порядок сдвинулся</text>
+<g stroke="#cbd5e1" fill="#fff"><rect x="30" y="174" width="110" height="48" rx="8"/><rect x="148" y="174" width="110" height="48" rx="8"/><rect x="266" y="174" width="110" height="48" rx="8"/><rect x="384" y="174" width="110" height="48" rx="8"/><rect x="502" y="174" width="110" height="48" rx="8"/><rect x="620" y="174" width="110" height="48" rx="8"/></g>
+<rect x="266" y="174" width="110" height="48" rx="8" fill="#ffe4e6" stroke="#be123c"/>
+<g font-size="15" font-weight="700" text-anchor="middle"><text x="85" y="203">(5, 6)</text><text x="203" y="203">(10, 1)</text><text x="321" y="203" fill="#9f1239">(10, 2)</text><text x="439" y="203">(10, 3)</text><text x="557" y="203">(20, 4)</text><text x="675" y="203">(30, 5)</text></g>
+<rect x="30" y="246" width="340" height="79" rx="11" stroke="#be123c" fill="#ffe4e6"/><rect x="390" y="246" width="340" height="79" rx="11" stroke="#047857" fill="#ccfbf1"/>
+<g text-anchor="middle" font-size="15" font-weight="700"><text x="200" y="272" fill="#9f1239">OFFSET 2: ID 2, 3</text><text x="200" y="300" fill="#9f1239">ID 2 повторился</text><text x="560" y="272" fill="#065f46">Ключ &gt; (10, 2): ID 3, 4</text><text x="560" y="300" fill="#065f46">Продолжение после пары</text></g>
+<text x="380" y="345" text-anchor="middle" font-size="13" fill="#475569">Курсор не создаёт неизменяемый снимок: ID 6 перед ним не попадёт в этот проход.</text>
+</g></svg>
