@@ -1795,6 +1795,34 @@ for(const [from,to] of [['actual[identity] != memory','False'],['identity not in
 }
 console.log('PASS: IaC educational plan, drift, missing identity, unrelated object and three mutations; no real infrastructure');
 
+const pickaxeLesson=win.ATLAS_DATA.lessons.find(l=>l.id==='git-history-reading').body;
+const pickaxeLab=pickaxeLesson.match(/## Мини-опыт: меняем строку, не меняя число вхождений[\s\S]*?~~~python\n([\s\S]+?)\n~~~/)?.[1];
+assert(pickaxeLab);
+assert(win.ATLAS_LEVELS.junior['git-history-reading'].body.includes(pickaxeLab));
+if(spawnSync('git',['--version'],{encoding:'utf8'}).status===0 && spawnSync('python3',['--version'],{encoding:'utf8'}).status===0){
+ const run=spawnSync('python3',['-c',pickaxeLab],{encoding:'utf8',timeout:15000});
+ assert.equal(run.status,0,run.stderr);
+ assert.equal(run.stdout.trim(),'-S: Introduce mode\n-G: Change mode, Introduce mode\nТри снимка: проверены');
+ for(const [from,to] of [['"-S", "mode="','"-G", "mode="'],['"^mode="','"^label="']]){
+  const altered=pickaxeLab.replace(from,to);assert.notEqual(altered,pickaxeLab);
+  const bad=spawnSync('python3',['-c',altered],{encoding:'utf8',timeout:15000});
+  assert.equal(bad.status,1,bad.stderr);assert.match(bad.stderr,/AssertionError/);
+ }
+ console.log('PASS: actual Git pickaxe count vs matching changed lines, three snapshots, two mutations');
+}
+const reconcileLab=iacLesson.match(/## Мини-опыт: повторная настройка не должна менять исправный файл[\s\S]*?~~~python\n([\s\S]+?)\n~~~/)?.[1];
+assert(reconcileLab);
+assert(iacLesson.includes('devops-idempotent-config.svg'));
+const reconcileRun=spawnSync('python3',['-c',reconcileLab],{encoding:'utf8',timeout:10000});
+assert.equal(reconcileRun.status,0,reconcileRun.stderr);
+assert.equal(reconcileRun.stdout.trim(),'План: создать, записи нет\nПрименили: 1 запись; повтор: 0 записей\nДрейф найден и исправлен; чужой файл сохранён');
+for(const to of ['if apply:','if changed:']){
+ const altered=reconcileLab.replace('if apply and changed:',to);assert.notEqual(altered,reconcileLab);
+ const bad=spawnSync('python3',['-c',altered],{encoding:'utf8',timeout:10000});
+ assert.equal(bad.status,1,bad.stderr);assert.match(bad.stderr,/AssertionError/);
+}
+console.log('PASS: actual temporary configuration file, no-write plan, idempotent application, drift, two mutations');
+
 const backupLesson=win.ATLAS_DATA.lessons.find(l=>l.id==='devops-backups').body;
 const backupLab=backupLesson.match(/~~~python\n([\s\S]+?)\n~~~/)?.[1];
 assert(backupLab);

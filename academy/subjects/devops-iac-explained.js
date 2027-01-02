@@ -89,6 +89,71 @@ print("Повтор: без изменений; посторонний объе�
 
 Самопроверка: измените память db в actual с 8 на 16. Что покажет план? Почему нельзя просто изменить state вручную, чтобы скрыть отклонение? В каком случае восстановление состояния потребует также [резервной копии данных](atlas:devops-backups)?
 `;
-  if (junior) junior.body = intro + "\n## Первое знакомство\n\n" + junior.body;
-  lesson.body = intro + "\n" + lab + "\n## Дополнительные инструменты IaC\n\n" + lesson.body;
+  const reconcileLab = String.raw`## Мини-опыт: повторная настройка не должна менять исправный файл
+
+Представьте лист расписания, который регулярно сравнивают с утверждённым расписанием. Если уже всё правильно, новый лист не нужен. Если кто-то вручную изменил время, сравнение обнаружит расхождение. Такой подход называют идемпотентной настройкой: повторное применение одной цели после успешного применения не меняет результат. Для конфигурационного управления важно ещё различать «проверили» и «изменили» — лишние изменения могут вызвать ненужную перезагрузку сервиса.
+
+![Цель, проверка, изменение при отличии, повтор без записи](./assets/illustrations/devops-idempotent-config.svg)
+
+Сделаем маленький учебный управляющий скрипт Python, работающий исключительно с собственными файлами во временном каталоге. В режиме plan он сообщает, нужно ли изменение, но не пишет файл. В apply при расхождении заменяет байты; если уже совпадают, не пишет. Проверим не только содержимое, но и факт вызова записи, отсутствие посторонних изменений и повторный план.
+
+~~~python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+def reconcile(path, desired, apply, writes):
+    current = path.read_bytes() if path.exists() else None
+    changed = current != desired
+    if apply and changed:
+        path.write_bytes(desired)
+        writes.append(path.name)
+    return changed
+
+with TemporaryDirectory() as directory:
+    root = Path(directory)
+    config = root / "course.conf"
+    unrelated = root / "notes.txt"
+    unrelated.write_bytes(b"keep")
+    goal = b"rooms=3\n"
+    writes = []
+
+    assert reconcile(config, goal, False, writes) is True
+    assert not config.exists() and writes == []
+    print("План: создать, записи нет")
+
+    assert reconcile(config, goal, True, writes) is True
+    assert config.read_bytes() == goal
+    assert reconcile(config, goal, True, writes) is False
+    assert writes == ["course.conf"]
+    print("Применили: 1 запись; повтор: 0 записей")
+
+    config.write_bytes(b"rooms=1\n")
+    assert reconcile(config, goal, False, writes) is True
+    assert config.read_bytes() == b"rooms=1\n" and len(writes) == 1
+    assert reconcile(config, goal, True, writes) is True
+    assert config.read_bytes() == goal and len(writes) == 2
+    assert reconcile(config, goal, False, writes) is False
+    assert unrelated.read_bytes() == b"keep"
+    print("Дрейф найден и исправлен; чужой файл сохранён")
+~~~
+
+Ожидаемый вывод:
+
+~~~text
+План: создать, записи нет
+Применили: 1 запись; повтор: 0 записей
+Дрейф найден и исправлен; чужой файл сохранён
+~~~
+
+Отсутствующий файл обозначаем None, а пустой — b"". Они различны. Сравнение точных байтов здесь является правилом нашего условного формата. В сложных форматах одинаковое смысловое состояние может иметь разные байты (например, порядок ключей в JSON). Прежде чем нормализовать данные, определите, что действительно считается равенством.
+
+Опыт не является менеджером реальных серверов и не имитирует OpenTofu state: мы не управляем правами, владельцем, сетевыми ресурсами, символьными ссылками, блокировками или параллельными изменениями. Прямая запись здесь только для учебного каталога. Для реального безопасного обновления используйте инструменты, подходящие вашему окружению, и учитывайте [замену файла при успешной подготовке](atlas:shell-io). План может устареть, если факт изменился между проверкой и применением: непосредственно перед действием нужна новая проверка. Ничего не применяйте автоматически по одному старому отчёту.
+
+Самопроверка: замените if apply and changed: на if apply: — повтор произведёт лишнюю запись, и проверка writes обнаружит это. Затем восстановите условие и замените на if changed: — даже план начнёт писать файл; первый тест упадёт. Посмотрите выше, как связаны план и state. В Ansible многие модули поддерживают check mode и diff mode, но поддержку и поведение нужно проверять у конкретного модуля.
+
+Первоисточник: [Ansible, модуль copy](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/copy_module.html).
+
+`;
+  if (junior) junior.body = intro + "\n" + reconcileLab + "\n## Первое знакомство\n\n" + junior.body;
+  lesson.body = intro + "\n" + lab + "\n" + reconcileLab + "\n## Дополнительные инструменты IaC\n\n" + lesson.body;
 })();
