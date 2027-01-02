@@ -1535,7 +1535,11 @@ if(spawnSync('bash',['--version'],{encoding:'utf8'}).status===0){
  assert.equal(good.stdout.trim(),'Файлов: 3\nСумма: 10\nВсе имена сохранены');
  for(const [from,to] of [['-print0 >','-print >'],['cat -- "$path"','cat -- $path']]){
   const altered=pathLab.replace(from,to);assert.notEqual(altered,pathLab);
-  const bad=run(altered);assert.equal(bad.status,1,bad.stderr);
+  const bad=run(altered);
+  // A deliberately split filename must fail; cat's exact nonzero exit varies by implementation.
+  assert(!bad.error && bad.signal === null && Number.isInteger(bad.status) && bad.status > 0,bad.stderr);
+  if(from === '-print0 >') assert.equal(bad.status,1,bad.stderr);
+  else assert.match(bad.stderr,/cat:/);
   assert(!bad.stdout.includes('Все имена сохранены'));
  }
  console.log('PASS: Bash actual filenames with spaces and embedded newline, NUL records, exact arguments and two mutations');
