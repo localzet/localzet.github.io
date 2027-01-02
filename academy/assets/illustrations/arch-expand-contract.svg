@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 362" role="img" aria-labelledby="title desc">
+<title id="title">Совместимое расширение и перенос схемы</title>
+<desc id="desc">Сначала title остаётся источником истины, добавляется display_name и backfill. Старый писатель меняет title, из-за чего display_name устаревает. После остановки старых писателей повторный backfill выравнивает колонки. Только потом возможно переключение чтения.</desc>
+<rect x="4" y="4" width="752" height="354" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" fill="#0f172a">
+<text x="30" y="38" font-size="21" font-weight="700">Схема меняется по этапам, а не одним прыжком</text>
+<g fill="#fff" stroke="#cbd5e1"><rect x="24" y="62" width="712" height="66" rx="9"/><rect x="24" y="137" width="712" height="66" rx="9"/><rect x="24" y="212" width="712" height="66" rx="9"/></g>
+<g font-size="15" font-weight="700"><text x="40" y="86">Expand</text><text x="40" y="161">Migrate</text><text x="40" y="236">Switch</text></g>
+<g font-size="15"><text x="40" y="108" fill="#475569">Добавить поле</text><text x="40" y="183" fill="#475569">Старый writer</text><text x="40" y="258" fill="#475569">После остановки</text></g>
+<g text-anchor="middle" font-size="15" font-weight="700"><text x="306" y="87">title</text><text x="551" y="87">display_name</text><text x="306" y="162">title</text><text x="551" y="162">display_name</text><text x="306" y="237">title</text><text x="551" y="237">display_name</text></g>
+<g text-anchor="middle" font-size="17"><text x="306" y="112" fill="#047857">Git (истина)</text><text x="551" y="112">Git</text><text x="306" y="187" fill="#047857">Git 2 (истина)</text><text x="551" y="187" fill="#be123c">Git (устарело)</text><text x="306" y="262">Git 2</text><text x="551" y="262" fill="#047857">Git 2 (совпало)</text></g>
+<rect x="24" y="295" width="712" height="44" rx="10" stroke="#047857" fill="#ccfbf1"/>
+<text x="380" y="321" text-anchor="middle" font-size="15" font-weight="700" fill="#065f46">Остановка старых записей → backfill → сверка → смена чтения</text>
+</g></svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" role="img" aria-labelledby="title desc">
+<title id="title">Кэш, срок жизни и инвалидация</title>
+<desc id="desc">Первый запрос читает основную БД и заполняет кэш, последующее чтение использует кэш. После истечения десяти условных секунд запрос обновляет значение из БД. Собственная успешная запись в БД инвалидирует кэш.</desc>
+<rect x="4" y="4" width="752" height="342" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" fill="#0f172a">
+<text x="30" y="38" font-size="21" font-weight="700">Cache-aside: быстрый ответ — не обязательно свежий</text>
+<g font-size="14" font-weight="700" text-anchor="middle"><text x="120" y="79">Время</text><text x="330" y="79">Кэш приложения</text><text x="600" y="79">SQLite</text></g>
+<g fill="#fff" stroke="#cbd5e1"><rect x="24" y="91" width="712" height="48" rx="9"/><rect x="24" y="147" width="712" height="48" rx="9"/><rect x="24" y="203" width="712" height="48" rx="9"/><rect x="24" y="259" width="712" height="48" rx="9"/></g>
+<g font-size="15" text-anchor="middle"><text x="120" y="120">0</text><text x="330" y="120" fill="#047857">Atlas, срок до 10</text><text x="600" y="120">Atlas</text>
+<text x="120" y="176">до 10</text><text x="330" y="176" fill="#be123c">Atlas (устарел)</text><text x="600" y="176">Atlas 2</text>
+<text x="120" y="232">10</text><text x="330" y="232" fill="#047857">Atlas 2, обновлён</text><text x="600" y="232">Atlas 2</text>
+<text x="120" y="288">11</text><text x="330" y="288" fill="#047857">Удалён → Atlas 3</text><text x="600" y="288">Atlas 3 (запись)</text></g>
+<text x="380" y="327" font-size="14" text-anchor="middle" fill="#475569">Учебные условные секунды; при реальной конкуренции нужны дополнительные меры.</text>
+</g></svg>
