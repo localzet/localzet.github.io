@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" role="img" aria-labelledby="title desc">
+<title id="title">N+1 против группирующего LEFT JOIN</title>
+<desc id="desc">Первый SELECT получает три кружка, ещё три SELECT получают количество занятий. Один запрос LEFT JOIN и COUNT по ненулевому ID занятия возвращает все три кружка, включая Python без занятий.</desc>
+<rect x="4" y="4" width="752" height="342" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="Arial,sans-serif" fill="#0f172a">
+<text x="30" y="38" font-size="21" font-weight="700">Меньше запросов, тот же проверяемый результат</text>
+<rect x="24" y="65" width="346" height="206" rx="10" stroke="#cbd5e1" fill="#fff"/><rect x="390" y="65" width="346" height="206" rx="10" stroke="#047857" fill="#ccfbf1"/>
+<g text-anchor="middle" font-size="16" font-weight="700"><text x="197" y="91">N+1: 4 SELECT</text><text x="563" y="91" fill="#065f46">JOIN: 1 SELECT</text></g>
+<g text-anchor="middle" font-size="14"><text x="197" y="123">SELECT кружки</text><text x="197" y="155">SELECT занятия Linux → 2</text><text x="197" y="187">SELECT занятия Git → 1</text><text x="197" y="219">SELECT занятия Python → 0</text>
+<text x="563" y="120" font-weight="700" fill="#065f46">LEFT JOIN + COUNT(lesson.id)</text><text x="563" y="155">Linux: 2</text><text x="563" y="187">Git: 1</text><text x="563" y="219">Python: 0</text><text x="563" y="248" font-size="12" fill="#065f46">NULL не считается занятием</text></g>
+<rect x="24" y="285" width="712" height="45" rx="10" stroke="#cbd5e1" fill="#fff"/>
+<text x="380" y="312" text-anchor="middle" font-size="14" font-weight="700">Меньше SELECT ≠ автоматически меньше задержка: измеряй и проверяй контракты.</text>
+</g></svg>

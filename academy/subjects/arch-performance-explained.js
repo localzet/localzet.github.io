@@ -187,5 +187,92 @@ total source reads: 5
 Связанные темы: [DNS TTL](atlas:internet-dns), [контракты](atlas:arch-contracts), [распределённая работа](atlas:arch-distributed), [метрики](atlas:devops-observability). Для реального кэша сначала измерьте долю попаданий, длительность запросов, размер и стоимость устаревания, не увеличивайте TTL без проверки. Первоисточники: [Azure Architecture Center — Cache-aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside), [SQLite transactions](https://sqlite.org/lang_transaction.html).
 
 `;
-  lesson.body = text + "\n" + cacheLab + "\n## Другие инструменты анализа производительности\n\n" + lesson.body;
+  const queryLab = `## Мини-опыт: один запрос для списка и ещё по одному на каждую строку
+
+В школьном журнале нужно показать три кружка и количество занятий в каждом. Можно один раз взять список кружков, а затем делать отдельный запрос за числом занятий каждого кружка. На трёх строках это четыре SQL-запроса, на ста строках — сто один. Отсюда название N+1: первый запрос получает N объектов, ещё N запросов — связанные с ними значения.
+
+Проблема часто появляется при работе ORM (object-relational mapper — средство отображения объектов программы на записи БД): ленивое получение связанной коллекции может выполнить запрос, когда приложение обращается к свойству объекта. Сам факт использования ORM не означает N+1. Проверьте наблюдаемые обращения к БД. Часто помогают загрузка связанных данных порцией или агрегирование в одном запросе. Но оптимизация не должна менять смысл результата.
+
+![N+1 выполняет четыре SELECT, общий LEFT JOIN и COUNT по ключу занятий сохраняют все три кружка одним SELECT](./assets/illustrations/arch-query-n-plus-one.svg)
+
+Составляем отчёт, где кружок без занятий должен отобразиться с нулём. Обычный JOIN вернёт только строки, для которых есть соответствующая запись, а LEFT JOIN оставит и кружок без записей второй таблицы. В такой строке поле ID занятия будет NULL. COUNT(l.id) считает ненулевые значения ID занятий; COUNT(*) на этой объединённой таблице посчитает и строку без занятия, ошибочно показав 1.
+
+### Практика: измеряем число реально выполненных запросов
+
+Сохраните как query_lab.py и выполните python3 query_lab.py. Пример использует стандартный Python и реальную SQLite в оперативной памяти. Никаких внешних соединений или персональных данных. Наблюдатель SQL через set_trace_callback записывает выполненные выражения только в пределах специально подготовленных функций. Для нашего примера считаем выражения, начинающиеся с SELECT. В реальном приложении есть дополнительные источники выражений, триггеры и транзакционные команды; не переносите такой упрощённый классификатор на весь SQL без уточнений.
+
+~~~python
+import sqlite3
+from contextlib import closing
+
+def naive_report(db):
+    courses = db.execute("SELECT id, title FROM courses ORDER BY id").fetchall()
+    result = []
+    for course_id, title in courses:
+        count = db.execute(
+            "SELECT count(*) FROM lessons WHERE course_id = ?",
+            (course_id,)
+        ).fetchone()[0]
+        result.append((title, count))
+    return result
+
+def grouped_report(db):
+    return db.execute(
+        """SELECT c.title, COUNT(l.id)
+           FROM courses AS c
+           LEFT JOIN lessons AS l ON l.course_id = c.id
+           GROUP BY c.id, c.title
+           ORDER BY c.id"""
+    ).fetchall()
+
+def observe(db, fn):
+    statements = []
+    db.set_trace_callback(statements.append)
+    try:
+        result = fn(db)
+    finally:
+        db.set_trace_callback(None)
+    selects = sum(sql.lstrip().upper().startswith("SELECT")
+                  for sql in statements)
+    return result, selects
+
+with closing(sqlite3.connect(":memory:")) as db:
+    db.executescript("""
+      CREATE TABLE courses(id INTEGER PRIMARY KEY, title TEXT NOT NULL);
+      CREATE TABLE lessons(id INTEGER PRIMARY KEY, course_id INTEGER NOT NULL);
+      CREATE INDEX lessons_course ON lessons(course_id);
+      INSERT INTO courses VALUES(1, 'Linux'), (2, 'Git'), (3, 'Python');
+      INSERT INTO lessons VALUES(1, 1), (2, 1), (3, 2);
+    """)
+    expected = [("Linux", 2), ("Git", 1), ("Python", 0)]
+    naive, n = observe(db, naive_report)
+    grouped, m = observe(db, grouped_report)
+
+    assert naive == expected
+    assert grouped == expected
+    assert n == 4
+    assert m == 1
+    print("report:", grouped)
+    print("N+1:", n, "SELECT")
+    print("grouped:", m, "SELECT")
+~~~
+
+Ожидаемый вывод:
+
+~~~text
+report: [('Linux', 2), ('Git', 1), ('Python', 0)]
+N+1: 4 SELECT
+grouped: 1 SELECT
+~~~
+
+Второй вариант действительно выполнил меньше SELECT, а результат совпал со старыми правилами. Это доказательство числа запросов на конкретном учебном наборе, не доказательство ускорения в четыре раза. Один большой JOIN может прочитать больше строк, породить повторения и увеличить использование памяти; объединение нескольких связей может потребовать отдельного агрегирования, иначе счётчик размножится. Если список большой, ограничьте страницу и исследуйте план [индексов](atlas:arch-indexes), прежде чем выбирать между JOIN, несколькими запросами с порциями ID и готовым агрегатом.
+
+Для настоящего приложения смотрите число обращений на пользовательский сценарий, длительность и объём результата, проверяйте работу на пустых связях и больших выборках. Не записывайте весь SQL с пользовательскими параметрами в публичные логи: в запросах могут оказаться чувствительные данные. В нашем тесте только вымышленные названия, и observer не печатает SQL.
+
+Самопроверка: в grouped_report замените LEFT JOIN на JOIN. Кружок Python пропадёт из результата. Верните LEFT JOIN, затем замените COUNT(l.id) на COUNT(*). Теперь кружок останется, но число занятий станет неправильным. Обе мутации должны быть обнаружены; меньшее число запросов не является достаточным критерием.
+
+Связанные темы: [индексы и пагинация](atlas:arch-indexes), [контрактные проверки](atlas:arch-contracts), [наблюдаемость](atlas:devops-observability). Первоисточники: [SQLite SELECT и JOIN](https://www.sqlite.org/lang_select.html), [агрегатные функции SQLite](https://www.sqlite.org/lang_aggfunc.html), [Python sqlite3 trace callback](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.set_trace_callback).
+
+`;
+  lesson.body = text + "\n" + cacheLab + "\n" + queryLab + "\n## Другие инструменты анализа производительности\n\n" + lesson.body;
 })();
